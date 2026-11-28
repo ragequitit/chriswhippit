@@ -6880,7 +6880,7 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
     if (!rows.length) h += '<div class="gsn">' + t("gs_none") + "</div>";
     if (!GS.kind && all.length > rows.length) h += '<button type="button" class="gsmore" data-gsk="' + (kinds.length === 1 ? kinds[0] : all[0].k) + '">' + t("gs_more", num(all.length)) + "</button>";
     // Spelare utan katalog: direkt uppslag i Armory (namnet som skrivits).
-    if (!KAT && all.length < 6 && /^[a-z0-9À-ɏ'’ -]{3,40}$/i.test(q)) h += '<a class="gsr" href="#player=' + esc(q.replace(/\s+/g, "-")) + '" data-gsgo="#player=' + esc(q.replace(/\s+/g, "-")) + '"><span class="upnoi"></span><b>' + esc(t("gs_ar", q)) + "</b><small>" + t("gs_k_pl") + "</small></a>" +
+    if (!KAT && all.length < 6 && /^[\p{L}\p{M}\p{N}'’ -]{3,40}$/u.test(q)) h += '<a class="gsr" href="#player=' + esc(q.replace(/\s+/g, "-")) + '" data-gsgo="#player=' + esc(q.replace(/\s+/g, "-")) + '"><span class="upnoi"></span><b>' + esc(t("gs_ar", q)) + "</b><small>" + t("gs_k_pl") + "</small></a>" +
       '<a class="gsr" href="#guild=' + esc(q.replace(/\s+/g, "-")) + '" data-gsgo="#guild=' + esc(q.replace(/\s+/g, "-")) + '"><span class="upnoi"></span><b>' + esc(t("gs_ar_g", q)) + "</b><small>" + t("gs_k_gl") + "</small></a>";
     pop.innerHTML = h; pop.hidden = false;
   }
