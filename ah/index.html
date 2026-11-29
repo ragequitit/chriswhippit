@@ -1236,6 +1236,13 @@ body[data-home] .cols, body[data-home] #sect, body[data-home] #q, body[data-home
 .hxhead h2 { margin: 0; font: 400 24px/1.2 var(--display); color: var(--hx-fg); }
 .hxupd { display: inline-flex; align-items: center; gap: 8px; color: var(--hx-fg2); font-size: 13.5px; }
 .hxupd i { width: 8px; height: 8px; border-radius: 50%; background: #3DD68C; box-shadow: 0 0 6px rgba(61, 214, 140, .6); }
+.mgbox { display: grid; gap: 8px; } .mgbox p { margin: 0; line-height: 1.5; } .mgbox h4 { margin: 6px 0 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #9aa); }
+.mgtags { display: flex; flex-wrap: wrap; gap: 6px; } .mgtag { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line, #444); font-size: 12.5px; }
+.mgtag.bop { border-color: #a335ee88; color: #d6a4ff; } .mgtag.boe { border-color: #1eff0066; color: #8fe38f; } .mgtag.grp { border-color: #f2c14e88; color: #f2c14e; }
+.mgsteps { margin: 0; padding-left: 22px; display: grid; gap: 7px; } .mgsteps li { line-height: 1.4; } .mgsteps li div { color: var(--muted, #9aa); font-size: 13.5px; }
+.mgmats td { padding: 5px 6px; vertical-align: middle; } .mgmats .nm { white-space: normal; } .mgmats .mgq { font-weight: 700; white-space: nowrap; }
+.mgsum .tot dd { font-size: 1.15em; font-weight: 700; color: #F2C14E; } .mgnotes { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted, #9aa); display: grid; gap: 3px; }
+.mgride { font-size: 13.5px; color: var(--muted, #9aa); } .mgsum dd small { display: block; font-size: 12px; font-weight: 400; line-height: 1.35; }
 .hxtop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .hxbig { position: relative; display: grid; align-content: start; gap: 10px; min-height: 212px; padding: 18px 20px 34px; overflow: hidden; isolation: isolate; text-decoration: none; color: var(--hx-fg);
   background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 10px; transition: border-color .15s; }
@@ -1505,9 +1512,31 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
 .hxfx mark { background: none; color: var(--hx-acc); font-weight: 700; }
 .hxnw.new .ch::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--hx-acc); vertical-align: 1px; }
 @media (max-width: 1250px) { .hxrow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hxcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 900px) { .hxtop { grid-template-columns: minmax(0, 1fr); } }
+/* Mobil (Joakim 2026-11-29): de två stora rutorna står kvar bredvid varandra, kompakta; frågekorten två i bredd. */
+@media (max-width: 700px) {
+  .hxtop { gap: 8px; }
+  .hxbig { min-height: 0; gap: 6px; padding: 12px 11px 40px; }
+  .hxs { gap: 7px; }
+  .hxbig .hxlbl { font-size: 10px; letter-spacing: .06em; line-height: 1.25; }
+  .hxbig .hxit { gap: 8px; max-width: 100%; align-items: flex-start; }
+  .hxbig .hxit .ic.big { width: 34px; height: 34px; }
+  .hxbig .hxit b { font-size: 16px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .hxbig .hxpr { flex-wrap: wrap; gap: 4px 10px; }
+  .hxbig .hxpr > div + div { padding-left: 10px; }
+  .hxbig .hxpr small { font-size: 11px; } .hxbig .hxpr b { font-size: 13.5px; }
+  .hxbig .hxpr strong { order: -1; flex-basis: 100%; font-size: 27px; }
+  .hxbig p { font-size: 11.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hxbig .hxbtn { padding: 7px 10px; font-size: 13px; }
+  .hxbig .hxpic { width: 100%; opacity: .22; }
+  .hxcards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+  .hxcards > .hxcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hxcard { min-height: 96px; padding: 11px 11px 12px; }
+  .hxcard .q { font-size: 12.5px; } .hxcard > b { margin-top: 6px; padding-right: 0; font-size: 19px; } .hxcard > b.sm { font-size: 16px; }
+  .hxcard > small { padding-right: 36px; font-size: 11.5px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .hxcard .hxico { width: 40px; height: 40px; right: 8px; bottom: 8px; opacity: .9; } .hxcard .hxico.mt { width: 48px; height: 48px; right: 4px; bottom: 4px; } .hxcard .hxico.bz { width: 34px; height: 34px; }
+}
 @media (max-width: 1400px) { .hxspark { width: 110px; } }
-@media (max-width: 700px) { .hxspark { display: none; } .hxrow, .hxcards { grid-template-columns: minmax(0, 1fr); } .hxbox.wide { grid-column: auto; } .hxreg button { padding: 12px 16px; } .hxchips button { width: 40px; height: 40px; } .hxfixq { height: 36px; max-width: none; } .hxpr strong { font-size: 32px; } .hxit { max-width: 100%; } .hxit b { font-size: 20px; } .hxpic { width: 60%; opacity: .35; } }
+@media (max-width: 700px) { .hxspark { display: none; } .hxrow { grid-template-columns: minmax(0, 1fr); } .hxbox.wide { grid-column: auto; } .hxreg button { padding: 12px 16px; } .hxchips button { width: 40px; height: 40px; } .hxfixq { height: 36px; max-width: none; } .hxpr strong { font-size: 32px; } .hxit { max-width: 100%; } .hxit b { font-size: 20px; } .hxpic { width: 60%; opacity: .35; } }
 .hchips { display: flex; flex-wrap: wrap; gap: 6px; }
 .hchips a, .hchips button { all: unset; cursor: pointer; padding: 4px 11px; border: 1px solid var(--line); border-radius: 14px; color: var(--fg); font-size: 13px; }
 .hchips a:hover, .hchips button:hover { border-color: var(--gold); }
@@ -2175,7 +2204,10 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
       co_from: "Where from", co_s_all: "All", co_s_vendor: "Vendor", co_s_drop: "Drop", co_s_quest: "Quest", co_s_class: "Class", co_s_pvp: "PvP rank", co_s_other: "Other", co_s_forever: "New on Forever",
       co_missing: "%1 is missing", co_side: "Only %1 and both", co_owner: "%1 has %2 of %3 mounts (from the Armory).", co_have: "Owned", co_have_by: "%1 has it",
       co_col_name: "Name", co_col_src: "Source", co_col_where: "Where", co_col_req: "Requires", co_col_price: "Price", co_col_price_tip: "Lowest price on the AH, otherwise the vendor price", co_ah: "AH", co_vendor: "vendor",
-      co_count: "%1 shown", co_empty: "Nothing matches.", co_item: "Item", co_open_ah: "Open on the AH", rec_graph: "Price graph", rec_graph_tip: "Price, sales and history for the item this recipe makes", co_where: "Where to get it", co_price_ah: "On the AH", co_price_vendor: "Vendor price", co_pvprank: "PvP rank %1",
+      co_count: "%1 shown", co_empty: "Nothing matches.", co_item: "Item", co_open_ah: "Open on the AH", rec_graph: "Price graph", rec_graph_tip: "Price, sales and history for the item this recipe makes", co_where: "Where to get it", mg_how: "How to get it", mg_bop: "Binds when picked up", mg_boe: "Binds when equipped – can be bought and sold", mg_chain: "Quest chain", mg_mats: "Materials", mg_mat_ah: "On the AH now",
+      mg_mat_none: "not on the AH now", mg_farm: "you collect it yourself", mg_sum: "Materials on the AH", mg_sum_miss: "%1 of %2 materials on the AH", mg_gold: "Gold to pay", mg_total: "Total right now", mg_group: "Group needed", mg_lvl: "From level %1",
+      mg_ride: "Riding", mg_ride_v: "Riding %1 · level %2 · %3 at the riding trainer", mg_src: "Source", mg_open: "Open", mg_unknown: "Forever hasn't said how to get this one yet – it's new and not in any database.",
+      mg_note: "Prices are the lowest on your auction house right now. Quest steps in our own words, facts checked against Warcraft Wiki and Wowhead.", co_price_ah: "On the AH", co_price_vendor: "Vendor price", co_pvprank: "PvP rank %1",
       co_forever: "New on Forever: not in the Classic database, so the source is unknown here.", co_nosrc: "No known source in the Classic database.",
       co_place: "Place = nearest graveyard or the dungeon.",
       mode_cl: "Classes", mode_cl_tip: "Every class: beginner guide 1–60, talent calculator, spells with level and trainer cost, pet spells, class quests and trainers.", search_cl: "Search spell, quest or trainer",
@@ -9634,11 +9666,13 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
   // ---- Collections (Joakim 2026-11-17): mounts, husdjur, toys och titlar på Forever (collections.json, hamta-samlingar.js):
   // Blizzards listor och bilder, var de fås ur Classic-databasen (säljare och plats, drop med chans, quest). Pris från AH
   // när föremålet säljs där, annars säljarens pris. ✓ = spelaren som är öppen i Armory har mounten. Länk #col=m<id>. ----
+  var MG = null;   // mount-guider.json: { riding: {75: [level, koppar], 150: [...]}, m: { mountnamn: guide } }
   var CO = null, coPromise = null, coKind = "mounts", coSrc = "", coSide = false, coSel = "", coFold = false;   // coFold: vald samlings undermeny ihopfälld (klick på den igen)
   var CO_LETTER = { mounts: "m", sets: "s", pets: "p", toys: "t", titles: "x" }, CO_KIND = { m: "mounts", s: "sets", p: "pets", t: "toys", x: "titles" };
   var SET_HORDE = /^(Warlord's|General's|Champion's|Legionnaire's|Blood Guard's|Stone Guard's)/, SET_ALLY = /^(Field Marshal's|Marshal's|Lieutenant Commander's|Knight-Lieutenant's|Knight-Captain's)/;
   var CO_PVP = /^(Private|Corporal|Sergeant|Master Sergeant|Sergeant Major|Knight|Knight-Lieutenant|Knight-Captain|Knight-Champion|Lieutenant Commander|Commander|Marshal|Field Marshal|Grand Marshal|Scout|Grunt|Senior Sergeant|First Sergeant|Stone Guard|Blood Guard|Legionnaire|Centurion|Champion|Lieutenant General|General|Warlord|High Warlord)$/;
   function loadCo() {
+    var mg = coPromise ? null : fetch(DATA_BASE + "mount-guider.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     var sets = coPromise ? null : fetch(DATA_BASE + "sets.json").then(function (r) { return r.ok ? r.json() : { sets: [] }; }).catch(function () { return { sets: [] }; });
     if (!coPromise) coPromise = fetch(DATA_BASE + "collections.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
       j.titles = j.titles.filter(function (x) { return !/\[DNT\]|Test/.test(x.name); });
@@ -9648,7 +9682,7 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
           if (SET_HORDE.test(x.name)) x.faction = "HORDE"; else if (SET_ALLY.test(x.name)) x.faction = "ALLIANCE";
           return x;
         });
-        CO = j; return j;
+        return mg.then(function (g) { MG = g; CO = j; return j; });
       });
     }).catch(function (e) { coPromise = null; throw e; });
     return coPromise;
@@ -9841,12 +9875,46 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
     CO[k].forEach(function (x) { if (x.id === id) hit = x; });
     return hit ? { kind: k, x: hit } : null;
   }
+  // Guiden för en mount: text, bindning, questkedja, material (AH-pris nu, rad- och klumpsumma), guld och totalen.
+  function mgHtml(x) {
+    var g = MG && MG.m && (MG.m[x.name] || MG.m[String(x.id)]);
+    var it = x.item, rid = it && it.skill && /Riding (\d+)/.exec(it.skill), R = rid && MG && MG.riding && MG.riding[rid[1]];
+    var vend = (it && it.src || []).some(function (z) { return z.k === "vendor"; });
+    var ride = (R ? '<div class="mgride">' + t("mg_ride_v", rid[1], R[0], moneyText(R[1])) + "</div>" : "") + (vend && MG.notes && MG.notes.vendor ? '<div class="mgride">' + esc(MG.notes.vendor) + "</div>" : "");
+    if (!g) return ride ? "<div><h3>" + t("mg_ride") + "</h3>" + ride + "</div>" : "";
+    var h = '<div class="mgbox"><h3>' + t("mg_how") + "</h3>" +
+      '<div class="mgtags">' + (g.bind ? '<span class="mgtag ' + (g.bind === "BoE" ? "boe" : "bop") + '">' + t(g.bind === "BoE" ? "mg_boe" : "mg_bop") + "</span>" : "") +
+      (g.lvl ? '<span class="mgtag">' + t("mg_lvl", g.lvl) + "</span>" : "") + (g.group ? '<span class="mgtag grp">' + t("mg_group") + (g.group === true ? "" : " · " + esc(g.group)) + "</span>" : "") + "</div>" +
+      (g.how ? "<p>" + esc(g.how) + "</p>" : "");
+    var chain = "";
+    if (g.steps && g.steps.length) chain = "<h4>" + t("mg_chain") + '</h4><ol class="mgsteps">' + g.steps.map(function (st) {
+      var q = st.id && QU && QU.quests[st.id] ? '<a class="wh" href="#quest=' + st.id + '" data-goquest="' + st.id + '">' + esc(st.q) + "</a>" : "<b>" + esc(st.q) + "</b>";
+      return "<li>" + q + (st.npc || st.zone ? ' <span class="dim">· ' + esc([st.npc, st.zone].filter(Boolean).join(", ")) + "</span>" : "") + (st.do ? "<div>" + esc(st.do) + "</div>" : "") + "</li>";
+    }).join("") + "</ol>";
+    var sum = 0, have = 0, n = 0;
+    if (g.mats && g.mats.length) {
+      h += "<h4>" + t("mg_mats") + '</h4><table class="lbt mgmats"><tbody>' + g.mats.map(function (m) {
+        var id = m[0], qty = m[1], r = byId[id], nm = r && r.name || m[2] || ("#" + id), on = r && r.qty > 0 && r.min > 0;
+        if (m[4]) on = false; else { n++; if (on) { have++; sum += r.min * qty; } }
+        return '<tr><td class="nm">' + (r ? iconHtml(r) : "") + '<span class="' + qcls(r ? r.q : 1) + '"' + (r ? ' data-tip="' + id + '"' : "") + ">" + esc(nm) + "</span>" + (m[3] ? ' <small class="dim">' + esc(m[3]) + "</small>" : "") + "</td>" +
+          '<td class="mgq">×' + qty + "</td><td>" + (on ? moneyText(r.min) + (qty > 1 ? ' <small class="dim">= ' + moneyText(r.min * qty) + "</small>" : "") : '<small class="dim">' + t(m[4] ? "mg_farm" : "mg_mat_none") + "</small>") + "</td>" +
+          "<td>" + (on ? '<button class="lnk" type="button" data-upgo="' + id + '">' + t("mg_open") + "</button>" : "") + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    }
+    var gold = g.gold || 0;
+    if (sum || gold) h += '<dl class="facts mgsum">' + (sum ? "<div><dt>" + (have < n ? t("mg_sum_miss", have, n) : t("mg_sum")) + "</dt><dd>" + money(sum) + "</dd></div>" : "") +
+      (gold ? "<div><dt>" + t("mg_gold") + "</dt><dd>" + money(gold) + (g.goldNote ? ' <small class="dim">' + esc(g.goldNote) + "</small>" : "") + "</dd></div>" : "") +
+      (sum && gold ? '<div class="tot"><dt>' + t("mg_total") + "</dt><dd>" + money(sum + gold) + "</dd></div>" : "") + "</dl>";
+    h += chain;
+    if (g.notes && g.notes.length) h += '<ul class="mgnotes">' + g.notes.map(function (z) { return "<li>" + esc(z) + "</li>"; }).join("") + "</ul>";
+    return h + ride + "</div>";
+  }
   function coDetail(key) {
     var f = coFind(key);
     if (!f) { $("detail").innerHTML = '<div class="note">' + t("co_empty") + "</div>"; return; }
     if (f.kind === "sets") { setDetail(key, f.x); return; }
     coSel = key;
-    var x = f.x, it = x.item, sk = coSrcKind(x), p = coPrice(x);
+    var x = f.x, it = x.item, sk = coSrcKind(x), p = coPrice(x), mg = "";
     var trs = $("rows").children;
     for (var j = 0; j < trs.length; j++) { if (trs[j].dataset.co === key) trs[j].setAttribute("aria-selected", "true"); else trs[j].removeAttribute("aria-selected"); }
     setHash("#col=" + key);
@@ -9874,9 +9942,11 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
       (f.kind === "mounts" && coSpeed(x) ? "<div><dt>" + t("co_speed") + "</dt><dd>" + t("co_speed_v", coSpeed(x)) + "</dd></div>" : "") +
       (p[0] ? "<div><dt>" + t(p[1] === "ah" ? "co_price_ah" : "co_price_vendor") + "</dt><dd>" + money(p[0]) + "</dd></div>" : "") + "</dl>" +
       (it ? "<div><h3>" + t("co_item") + '</h3><div class="coitem"><span class="' + qcls(it.q) + '"' + (r ? ' data-tip="' + it.id + '"' : "") + ">" + esc(it.name) + "</span>" + (r ? ' <button class="lnk" type="button" data-upgo="' + it.id + '">' + t("co_open_ah") + "</button>" : "") + "</div></div>" : "") +
-      (src ? "<div><h3>" + t("co_where") + '</h3><ul class="huwhere">' + src + "</ul></div>" : '<div class="note">' + t(sk === "forever" ? "co_forever" : "co_nosrc") + "</div>") +
+      (f.kind === "mounts" ? (mg = mgHtml(x)) : "") +
+      (src ? "<div><h3>" + t("co_where") + '</h3><ul class="huwhere">' + src + "</ul></div>" : mg && /mgbox/.test(mg) ? "" : '<div class="note">' + t(f.kind === "mounts" && sk === "forever" ? "mg_unknown" : sk === "forever" ? "co_forever" : "co_nosrc") + "</div>") +
       (x.desc && f.kind !== "titles" ? '<div class="note">' + esc(x.desc) + "</div>" : "") +
-      '<div class="note">' + t("co_place") + "</div>";   // källorna i About, kvar: hur platsen väljs (Joakim 2026-11-18)
+      (mg && /mgmats/.test(mg) ? '<div class="note">' + t("mg_note") + "</div>" : "") +
+      (src && /co_s_drop|<b>Drop/.test(src) ? '<div class="note">' + t("co_place") + "</div>" : "");   // källorna i About, kvar: hur platsen väljs (Joakim 2026-11-18)
     m3Auto();
   }
   // ===== Classes (Joakim 2026-11-19) ==================================================================================
