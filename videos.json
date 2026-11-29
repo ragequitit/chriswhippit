@@ -1,5 +1,5 @@
 {
- "t": "2026-11-29T16:29:03.440Z",
+ "t": "2026-11-29T22:51:54.453Z",
  "videos": [
   {
    "id": "Nr9WO5r5ZMA",
@@ -38,10 +38,10 @@
   }
  ],
  "counts": {
-  "chriswhippit": 4643,
+  "chriswhippit": 4644,
   "whippitsson": 534,
   "figgwhipp": 2848,
-  "whippitextra": 152
+  "whippitextra": 153
  },
  "subs": {
   "chriswhippit": 299000,
@@ -544,7 +544,7 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244657000,
+   "views": 244663000,
    "avgViews": 11000,
    "avgSample": 9,
    "uploads30": 50
