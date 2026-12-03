@@ -1,12 +1,12 @@
 {
- "t": "2026-12-02T04:19:04.134Z",
+ "t": "2026-12-03T04:15:25.597Z",
  "videos": [
   {
-   "id": "5vnvyPg2UBg",
-   "title": "VI SHREDDAR PENGAR i Shred A Billion med UfoSXM",
+   "id": "j3wzumJ_Ghk",
+   "title": "VILKEN FLAGGA ÄR DET? i Moon Sweepers med UfoSXM",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
-   "at": "2026-12-01T05:30:39Z"
+   "at": "2026-12-02T05:30:11Z"
   },
   {
    "id": "ovvCVYa17WU",
@@ -16,11 +16,11 @@
    "at": "2026-11-30T05:30:35Z"
   },
   {
-   "id": "ryEvHVjjmDM",
-   "title": "LIVSFARLIGT ELDSTUNT i Waterpark Simulator med UfoSXM",
+   "id": "5vnvyPg2UBg",
+   "title": "VI SHREDDAR PENGAR i Shred A Billion med UfoSXM",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
-   "at": "2026-11-30T05:30:05Z"
+   "at": "2026-12-01T05:30:39Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -38,10 +38,10 @@
   }
  ],
  "counts": {
-  "chriswhippit": 4652,
+  "chriswhippit": 4656,
   "whippitsson": 534,
   "figgwhipp": 2848,
-  "whippitextra": 157
+  "whippitextra": 164
  },
  "subs": {
   "chriswhippit": 299000,
@@ -544,25 +544,25 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244702000,
-   "avgViews": 12000,
-   "avgSample": 9,
+   "views": 244720000,
+   "avgViews": 11000,
+   "avgSample": 10,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50381000,
+   "views": 50382000,
    "avgViews": 20000,
    "avgSample": 5,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97283000,
+   "views": 97285000,
    "avgViews": 0,
    "avgSample": 0,
    "uploads30": 0
   },
   "whippitextra": {
-   "views": 341000,
+   "views": 346000,
    "avgViews": 1300,
    "avgSample": 10,
    "uploads30": 50
