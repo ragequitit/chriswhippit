@@ -1323,7 +1323,7 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
 .dgtabs button:focus-visible { outline: 2px solid var(--edge); outline-offset: -2px; }
 .dgtabs b { margin-left: 7px; padding: 1px 7px; border-radius: 9px; background: rgba(255, 255, 255, .09); font: 600 12px/1.5 var(--body); color: var(--fg); vertical-align: 2px; }
 #list.dgqon { display: none; }
-.dgqt { table-layout: fixed; } .dgqt th.nm { width: 40%; } .dgqt th.lv { width: 64px; } .dgqt th.rw { width: 160px; } .dgqt th.wr { text-align: left; }
+.dgqt { table-layout: fixed; } .dgqt th.nm { width: 34%; } .dgqt th.rq, .dgqt th.lv { width: 78px; } .dgqt td.rq { font-weight: 600; } .dgqt td.lv { color: var(--grey); } .dgqt tr.dgqsub td:first-child { overflow: visible; } .dgqt th.rw { width: 130px; } .dgqt th.wr { text-align: left; }
 .dgqt td { padding-top: 7px; padding-bottom: 7px; } .dgqt td.nm { width: auto; font-size: 15px; }
 .dgqt td.wr { text-align: left; white-space: normal; } .dgqt td.wr b { font-weight: 600; margin-right: 4px; }
 .dgqt td.rw img { float: none; margin: 0 0 0 5px; vertical-align: middle; } .dgqt .qmc { white-space: nowrap; }
@@ -1332,7 +1332,7 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
 .dgqt tr[aria-selected=true] td { background: rgba(67, 218, 209, .08); } .dgqt tr[aria-selected=true] td:first-child { box-shadow: inset 3px 0 0 var(--edge); }
 @media (max-width: 760px) {
   .dgtabs button { padding: 11px 12px; font-size: 16px; }
-  .dgqt th.rw, .dgqt td.rw { display: none; } .dgqt th.nm { width: 44%; } .dgqt th.lv { width: 44px; } .dgqt td.nm { white-space: normal; }
+  .dgqt th.rw, .dgqt td.rw, .dgqt th.lv, .dgqt td.lv { display: none; } .dgqt th.nm { width: 42%; } .dgqt th.rq { width: 56px; } .dgqt td.nm { white-space: normal; }
   .dgqt td, .dgqt th { padding-left: 6px; padding-right: 6px; } .dgqt td.wr b { display: block; margin: 0 0 4px; }
 }
 #list.dg td, #list.dg th { padding-top: 7px; padding-bottom: 7px; } #list.dg tbody tr[data-dgitem] { cursor: pointer; }
@@ -2290,7 +2290,7 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
       dg_fv: "Seen in Forever · %1 kills logged", dg_cl: "Classic 1.12 list (may be outdated in Forever)", dg_fv_tip: "Seen in %1 of the logged kills", dg_logged: "Logged in Forever", dg_logged_n: "%1 of %2 bosses",
       dg_lv: "Level %1", dg_browse: "Browse dungeons", dg_find: "Find a dungeon…", dg_all_lv: "All levels", dg_find_none: "No dungeon matches.", dg_crumb: "Dungeons",
       dgq_tab: "Quests", dgq_tab_loot: "Bosses & loot", dgq_n: "%1 quests", dgq_n1: "1 quest", col_pickup: "Pick up", col_reward: "Reward", dgq_after: "After: %1", dgq_parts: "Last part of a chain", dgq_inside: "inside %1",
-      dgq_item: "Item: %1", dgq_item_tip: "This quest starts from an item", dgq_g_in: "Inside the dungeon or from a drop", dgq_g_none: "Place not known yet", dgq_req: "Requires level %1",
+      dgq_item: "Item: %1", dgq_item_tip: "This quest starts from an item", dgq_g_in: "Inside the dungeon or from a drop", dgq_g_none: "Place not known yet", dgq_col_req: "Req. level", dgq_col_req_tip: "The level you must be to pick up the quest", dgq_col_lvl: "Quest level", dgq_col_lvl_tip: "The quest's own level: how hard it is",
       dgq_new: "Where these quests are picked up isn't known yet: they are new in Forever.", dgq_none: "No %1 quests for this dungeon.", dgq_other: "%1 has %2: switch market at the top to see them.",
       dg_meta_lv: "Level %1", dg_n_players: "%1 players", dg_n_bosses: "%1 bosses", dg_n_drops: "%1 drops", dg_bosses_h: "Bosses", dg_bosses_s: "Choose a boss to see their loot", dg_loot: "Loot",
       dg_n_items: "%1 items", dg_this: "This boss", dg_allb: "All bosses (%1)", dg_types: "All item types", dg_other: "Other", col_slot: "Slot", col_drop2: "Drop chance",
@@ -6028,7 +6028,7 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
         if (ta || tb) return ta && tb ? (a.g < b.g ? -1 : 1) : ta ? 1 : -1;   // zonerna först, sedan inne i dungeonen, sist okänd plats
         return zn[b.g] - zn[a.g] || a.g.localeCompare(b.g);
       }
-      return (a.q[2] || 99) - (b.q[2] || 99) || a.q[0].localeCompare(b.q[0]);
+      return (a.q[3] || 99) - (b.q[3] || 99) || (a.q[2] || 99) - (b.q[2] || 99) || a.q[0].localeCompare(b.q[0]);   // kravlevel först: det du kan ta tidigast
     });
     L.zn = zn; L.other = other;
     return (dgQL[key] = L);
@@ -6073,12 +6073,12 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
       var q = x.q, done = quDone(x.id), prev = q[12] > 0 ? QU.quests[q[12]] : null, cls = q[15] ? classNames(q[15]) : "";
       if (heads && x.g !== grp) {
         grp = x.g;
-        h += '<tr class="dgqsub"><td colspan="3"><b>' + (x.zone ? zoA(x.zone) : t(x.g === "~in" ? "dgq_g_in" : "dgq_g_none")) + '</b> <span class="dim">' + L.zn[x.g] + '</span></td><td class="rw"></td></tr>';   // egen cell för Reward: den göms på telefon
+        h += '<tr class="dgqsub"><td colspan="2"><b>' + (x.zone ? zoA(x.zone) : t(x.g === "~in" ? "dgq_g_in" : "dgq_g_none")) + '</b> <span class="dim">' + L.zn[x.g] + '</span></td><td class="lv"></td><td class="wr"></td><td class="rw"></td></tr>';   // egna celler för Quest level och Reward: de göms på telefon
       }
       h += '<tr tabindex="0" data-dgq="' + x.id + '"' + (x.id === dgQuest ? ' aria-selected="true"' : "") + (done ? ' class="qdone"' : "") + '><td class="nm">' +
         (done ? '<span class="qok" title="' + esc(t("qu_done_by", quPlayer.name)) + '">✓</span> ' : "") + esc(q[0]) + (q[6] ? ' <span class="tag el">' + t("qu_elite") + "</span>" : "") +
         (cls ? ' <span class="tag">' + esc(cls) + "</span>" : "") + (q[14] ? ' <span class="tag">' + esc(skillName(q[14][0])) + " " + q[14][1] + "</span>" : "") +
-        (prev ? '<small class="quz">' + esc(prev[0] === q[0] ? t("dgq_parts") : t("dgq_after", prev[0])) + "</small>" : "") + '</td><td class="lv"' + (q[3] ? ' title="' + esc(t("dgq_req", q[3])) + '"' : "") + ">" +
+        (prev ? '<small class="quz">' + esc(prev[0] === q[0] ? t("dgq_parts") : t("dgq_after", prev[0])) + "</small>" : "") + '</td><td class="rq">' + (q[3] || DASH) + '</td><td class="lv">' +
         (q[2] ? (q[4] ? "~" : "") + q[2] : DASH) + '</td><td class="wr">' + dgQWhere(x) + '</td><td class="rw">' + (q[7] ? '<span class="dim">' + num(q[7]) + " XP</span>" : "") + dgQIcons(q) + "</td></tr>";
     });
     return h;
@@ -6098,7 +6098,7 @@ body[data-mode=dg] .left .scroll { padding: 12px 14px 0 16px; box-sizing: border
     dgQChunks(d, L);
     var gs = Object.keys(L.zn);
     return hd + (gs.length === 1 && gs[0] === "~none" ? '<div class="note">' + t("dgq_new") + "</div>" : "") +
-      '<table class="dgqt"><thead><tr><th class="nm">' + t("col_quest") + '</th><th class="lv">' + t("col_lvl") + '</th><th class="wr">' + t("col_pickup") + '</th><th class="rw">' + t("col_reward") + '</th></tr></thead><tbody id="dgqrows">' + dgQRows(L) + "</tbody></table>";
+      '<table class="dgqt"><thead><tr><th class="nm">' + t("col_quest") + '</th><th class="rq" title="' + esc(t("dgq_col_req_tip")) + '">' + t("dgq_col_req") + '</th><th class="lv" title="' + esc(t("dgq_col_lvl_tip")) + '">' + t("dgq_col_lvl") + '</th><th class="wr">' + t("col_pickup") + '</th><th class="rw">' + t("col_reward") + '</th></tr></thead><tbody id="dgqrows">' + dgQRows(L) + "</tbody></table>";
   }
   function dgQMark() {
     var tb = $("dgqrows"); if (!tb) return;
