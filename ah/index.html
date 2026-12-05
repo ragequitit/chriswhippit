@@ -2083,13 +2083,14 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var ok = rg ? mkHas(mkNear(rg, hp[0], hp[1])) : mkHas(k);
       bs[i].disabled = !ok;
     }
-    $("mktFa").textContent = hp[1] === "alliance" ? "Alliance" : hp[1] === "blackwater" ? "Blackwater" : "Horde";
+    // Knappen visar alltid din sida, aldrig "Blackwater" (Joakim 2026-12-05: det finns bara två factions; det neutrala
+    // huset väljs i underflikarna och syns där).
+    $("mktFa").textContent = sd === "alliance" ? "Alliance" : "Horde";
     $("mktRs").textContent = MK_RSN[hp[0]] || "PvP";
     $("mktRs").className = "rt " + hp[0];
     $("mktRg").textContent = hp[2].toUpperCase();
     var ic = $("mktIcon");
-    if (hp[1] === "blackwater") { ic.removeAttribute("data-icon"); ic.src = "https://render.worldofwarcraft.com/classic1x-eu/icons/56/inv_misc_coin_02.jpg"; ic.classList.add("bw"); }
-    else { ic.classList.remove("bw"); ic.setAttribute("data-icon", "faction-" + hp[1] + ".png"); if (ASSET_BASE) ic.src = ASSET_BASE + "icons/faction-" + hp[1] + ".png"; }
+    ic.classList.remove("bw"); ic.setAttribute("data-icon", "faction-" + sd + ".png"); if (ASSET_BASE) ic.src = ASSET_BASE + "icons/faction-" + sd + ".png";
   }
   // Underflikarna under Auction house (Joakim 2026-11-19): ditt faction-AH, Blackwater, andra sidan, Trading. Trading
   // räknar alltid på ditt faction-AH; underfliken för huset gäller bara Auction house-fliken.
