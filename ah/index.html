@@ -1573,7 +1573,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
    och rubriken överst, kategorierna i rader som rullar i sidled (.mcatrow, görs i JS) och tonar i kanten där det finns mer
    (data-sx). ≤ 760 px dessutom: kant till kant, sidhuvudet i två rader (Style-valet i sidfoten), flikarna med ikon över
    text, klickytor minst 44 px. ≤ 520 px: kolumner som inte ryms döljs. Granskning 2026-11-21: nio granskare. */
-.mbar, .mwatch { display: none; }
+.mbar, .mwatch, #ahsub .sh { display: none; }
 /* spelstats som hopfällbar sektion (bara på touch/mobil, mobStats i JS) */
 .mstats { margin: 0; } .mstats > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 40px; font-family: var(--display); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
 .mstats > summary::-webkit-details-marker { display: none; }
@@ -1729,6 +1729,9 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   body[data-home] { padding-bottom: env(safe-area-inset-bottom, 0px); }
   body[data-home] .mqbar, .bar > .mwatch { display: none; }
   .qmtoast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  /* husflikarna: Horde, Neutral, Alliance i stället för "… Auction House", så alla tre ryms på raden */
+  #ahsub .lg { display: none; } #ahsub .sh { display: inline; }
+  #ahsub button { padding: 0 10px; gap: 6px; } #ahsub .fi { width: 20px; height: 20px; }
   /* kategorierna: bara namnen, rena antal döljs (mcnt sätts i mobCats) */
   .cats .mcnt { display: none; }
   /* startsidan: "Updated …" i liten text ovanför rubriken i stället för en egen rad under */
@@ -2070,9 +2073,10 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var on = /^(ah|tr|de|fx)$/.test(mode); el.hidden = !on; if (!on) return;
     var cur = subKey(), fi = function (fa) { return ASSET_BASE ? '<img class="fi" src="' + ASSET_BASE + "icons/faction-" + fa + '.png" alt="">' : ""; };
     var b = function (k, html, tip) { return '<button type="button" data-sub="' + k + '" aria-pressed="' + (cur === k) + '" title="' + esc(tip || "") + '">' + html + "</button>"; };
-    el.innerHTML = b("own", fi(side) + "<span>" + esc(ahName(side)) + "</span>", t("sub_own_tip")) +
-      b("bw", '<img class="fi bw" src="' + RICON + 'inv_misc_coin_02.jpg" alt=""><span>' + esc(ahName("blackwater")) + "</span>", t("sub_bw_tip")) +
-      b("other", fi(otherSide()) + "<span>" + esc(ahName(otherSide())) + "</span>", t("sub_other_tip")) +
+    var nm = function (fa) { return '<span class="lg">' + esc(ahName(fa)) + '</span><span class="sh">' + esc(fa === "blackwater" ? t("sub_bw_short") : fa === "alliance" ? "Alliance" : "Horde") + "</span>"; };   // kort namn i telefonen (Joakim 2026-12-05)
+    el.innerHTML = b("own", fi(side) + nm(side), t("sub_own_tip")) +
+      b("bw", '<img class="fi bw" src="' + RICON + 'inv_misc_coin_02.jpg" alt="">' + nm("blackwater"), t("sub_bw_tip")) +
+      b("other", fi(otherSide()) + nm(otherSide()), t("sub_other_tip")) +
       b("tr", (ASSET_BASE ? '<img class="fi" src="' + ASSET_BASE + 'icons/nav-trading.png" alt="">' : "") + "<span>" + t("mode_tr") + "</span>", t("mode_tr_tip"));
   }
   // Tradings vyer (Joakim 2026-11-19): cheap = Sell at usual, bs = Buy / sell (bara tydliga mönster), vend = Vendor pays more.
@@ -2379,7 +2383,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       style_lbl: "Style", style_orig: "Original", style_atlas: "Atlas",
       mode_ah: "Auction house", mode_ah_tip: "All items, like the in-game auction house", mode_tr: "Trading",
       mode_tr_tip: "Where the price moves: cheap versus usual, the best time of day to buy and sell, disenchant and Horde ⇄ Alliance. Every + is profit after the 5% cut.",
-      sub_ah: "Auction House", sub_bw: "Blackwater Auction House", sub_own_tip: "Your side's auction house", sub_bw_tip: "The neutral auction house in Booty Bay, Gadgetzan and Everlook: both sides, 15% cut",
+      sub_ah: "Auction House", sub_bw: "Blackwater Auction House", sub_bw_short: "Neutral", sub_own_tip: "Your side's auction house", sub_bw_tip: "The neutral auction house in Booty Bay, Gadgetzan and Everlook: both sides, 15% cut",
       sub_other_tip: "The other side's auction house: look, compare, or shop via Blackwater",
       col_usual_p: "Sell at usual", col_usual_p_tip: "Buy at today's price, sell at the usual price these days: profit after the auction house's 5% cut. Grey minus = dearer than usual right now.",
       usual_pos: "Buy now at %1, sell at the usual price %2: +%3% after the auction house's 5% cut", usual_neg: "%1% above the usual price (%2): a time to sell, not to buy",
