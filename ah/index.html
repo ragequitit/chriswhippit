@@ -1746,6 +1746,11 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   .cltal .ttree { flex: none; scroll-snap-align: start; }
   /* luft mellan linjen och flikens rubrik när ingen underrad står överst (Classes, Quests …; Joakim 2026-12-05) */
   body:not([data-home]) .bar:not(:has(> .subrow:not([hidden]))) { padding-top: 12px; }
+  /* Quests: inget "Check a player" (Joakim 2026-12-05), zonerna i en lista */
+  .qplayer label, .qplayer select, .qplayer .qptip { display: none; }
+  .qplayer { padding-bottom: 6px; }
+  .cats > .mzsel { width: 100%; height: 44px; margin: 2px 0 6px; padding: 0 10px; border-radius: 5px; border: 1px solid var(--line); background: var(--inset); color: var(--fg); font: inherit; font-size: 16px; }
+  .mcatrow[hidden] { display: none; }
   /* kategorierna: bara namnen, rena antal döljs (mcnt sätts i mobCats) */
   .cats .mcnt { display: none; }
   /* startsidan: "Updated …" i liten text ovanför rubriken i stället för en egen rad under */
@@ -1878,6 +1883,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var D = null, rows = [], view = [], shown = 0, PAGE = 60;
+  function pageSize() { return mode === "qu" && window.matchMedia("(max-width: 760px)").matches ? 15 : PAGE; }   // Quests i telefonen: 15 åt gången (Joakim 2026-12-05)
   var sortKey = "day", sortDir = -1, showAll = false, selId = null, query = "";
   // Läget (Joakim 2026-11-16): "ah" = vanligt auktionshus med förklarande text, "tr" = Trading, en aktiesida med billigt/dyrt
   // mot vanligt, dygnshandel och bästa tid. Trading visar bara stapelbart med minst TR_MIN ute (gear och tunna varor svänger
@@ -2413,7 +2419,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       gone_tag: "left out", f_usual: "Usual price", f_gear: "Sold one by one, like gear and recipes: the cheapest price, no percent (prices differ in gold).",
       empty: "No item matches the search.", more: "Show more (%1 more)", count: "%1 items",
       tab_item: "Item", tab_watch: "My list", pick: "Pick an item in the list.",
-      foot3: "Data from Blizzard's API and the game client", about: "About", about_close: "Close", nav_back: "‹ Back", nav_fwd: "Forward ›", m_list: "‹ Back", m_back_aria: "Back to the list", m_more: "More", m_stats: "Item details",
+      foot3: "Data from Blizzard's API and the game client", about: "About", about_close: "Close", nav_back: "‹ Back", nav_fwd: "Forward ›", m_list: "‹ Back", m_back_aria: "Back to the list", m_more: "More", m_allzones: "All zones", m_stats: "Item details",
       about_src_h: "Sources", about_legal_h: "Legal", about_data_h: "Data",
       about_s1: "Blizzard's API: auction prices, characters, guilds, quests, rewards and creature portraits.",
       about_s2: "The game client via <a href=\"https://github.com/Kruithne/wow.export\" target=\"_blank\" rel=\"noopener\">wow.export</a>: zone maps, flight paths, dungeon portals.",
@@ -3928,7 +3934,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var av = a[ck] || 0, bv = b[ck] || 0;
       return cd * (av - bv) || b.gph - a.gph || a.id - b.id;
     });
-    shown = Math.min(PAGE, view.length);
+    shown = Math.min(pageSize(), view.length);
   }
   function gaRow(r) {
     var name = (r.r ? iconHtml(r.r) : "") + "<span" + (r.r ? ' data-tip="' + r.id + '"' : "") + ' class="' + qcls(r.q) + '">' + esc(r.name) + "</span>" + ndPin(r.id);
@@ -4411,7 +4417,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var opts = quPlayerOptions(), cur = quPlayer ? quPlayer.slug : "";
     var h = '<div class="qplayer"><label for="quPlayer">' + t("qu_check") + '</label><select id="quPlayer"><option value="">' + t("qu_nobody") + "</option>" +
       opts.map(function (o) { return '<option value="' + esc(o.slug) + '"' + (o.slug === cur ? " selected" : "") + ">" + esc(o.label) + "</option>"; }).join("") + "</select>" +
-      (quPlayer ? (quPlayer.set ? '<button class="chip' + (quHideDone ? " on" : "") + '" type="button" data-quhide="1" aria-pressed="' + quHideDone + '">' + t("qu_hide", num(quPlayer.n)) + "</button>" : '<span class="dim">' + t("ar_loading") + "</span>") : (opts.length ? "" : '<small class="dim">' + t("qu_check_tip") + "</small>")) +
+      (quPlayer ? (quPlayer.set ? '<button class="chip' + (quHideDone ? " on" : "") + '" type="button" data-quhide="1" aria-pressed="' + quHideDone + '">' + t("qu_hide", num(quPlayer.n)) + "</button>" : '<span class="dim">' + t("ar_loading") + "</span>") : (opts.length ? "" : '<small class="dim qptip">' + t("qu_check_tip") + "</small>")) +
       '<small class="dim">' + t(myFaction() === "A" ? "qu_fac_a" : "qu_fac_h") + "</small>" +
       '<button class="chip' + (qmOv ? " on" : "") + '" type="button" data-qmov="1" aria-pressed="' + qmOv + '" title="' + t("qm_map_tip") + '">+ ' + t("hu_map") + "</button></div>";
     h += "<h2>" + t("qu_zones") + "</h2>";
@@ -4446,7 +4452,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       if (!av !== !bv) return av ? -1 : 1;
       return cd * (av - bv) || a.qid - b.qid;
     });
-    shown = Math.min(PAGE, view.length);
+    shown = Math.min(pageSize(), view.length);
   }
   function quRow(r) {
     var done = quDone(r.qid), bi = r.bestId && byId[r.bestId];
@@ -5991,7 +5997,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         });
       }
     }
-    shown = Math.min(PAGE, view.length);   // sida för sida som övriga lägen; draw() och visa fler klarar boss- och rubrikraderna (granskning 2026-11-18)
+    shown = Math.min(pageSize(), view.length);   // sida för sida som övriga lägen; draw() och visa fler klarar boss- och rubrikraderna (granskning 2026-11-18)
   }
   function dgRow(r) {
     if (r.hd) return '<tr class="bosshd" data-dgboss="' + r.boss.id + '" data-dgmap="' + r.d.map + '"><td colspan="4"><b>' + esc(r.boss.name) + '</b> <span class="dim">' + (r.boss.lvl ? t("dg_boss_lvl", r.boss.lvl) : "") + (query ? " · " + esc(r.d.name) : "") + (r.n ? " · " + t("dg_n_items", r.n) : " · " + t("dg_noloot")) + "</span></td></tr>";
@@ -6508,7 +6514,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         if (!av !== !bv) return av ? -1 : 1;
         return cd * (av - bv) || a.rid - b.rid;
       });
-      shown = Math.min(PAGE, view.length);
+      shown = Math.min(pageSize(), view.length);
       draw();
       return;
     }
@@ -6539,7 +6545,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       if (!av !== !bv) return av ? -1 : 1;   // saknat värde sist, åt båda hållen
       return dir * (av - bv) || a.id - b.id;
     });
-    shown = Math.min(PAGE, view.length);
+    shown = Math.min(pageSize(), view.length);
     draw();
   }
 
@@ -6862,7 +6868,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   var drawn = null;
   function drawMore() {
     var from = shown;
-    shown = Math.min(view.length, shown + PAGE);
+    shown = Math.min(view.length, shown + pageSize());
     if (shown === from) return;
     if (mode === "ar" || !drawn || drawn.view !== view || drawn.mode !== mode || drawn.n !== from || drawn.sk !== sortKey || drawn.sd !== sortDir) { draw(); return; }
     var html = "";
@@ -8184,6 +8190,28 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
           row.appendChild(k);
         } else { row = null; rows = {}; }
       });
+      if (MOB7.matches && mode === "qu" && !cats.querySelector(":scope > .mzsel")) {   // Quests: zonerna i en lista i stället för en rad som rullar (Joakim 2026-12-05)
+        var zr = Array.prototype.filter.call(cats.querySelectorAll(":scope > .mcatrow"), function (r) { return r.querySelector(":scope > .cat[data-cat]:not(.sub):not(.sub2)"); })[0];
+        if (zr) {
+          var zb = Array.prototype.slice.call(zr.querySelectorAll(":scope > .cat[data-cat]:not(.sub):not(.sub2)")), sel = document.createElement("select"), cur = "";
+          sel.className = "mzsel"; sel.setAttribute("aria-label", t("qu_zones"));
+          var o0 = document.createElement("option"); o0.value = ""; o0.textContent = t("m_allzones"); sel.appendChild(o0);
+          zb.forEach(function (b) {
+            var o = document.createElement("option"), nm = b.querySelector("em.nm"), sp = b.querySelector(":scope > span");
+            o.value = b.getAttribute("data-cat"); o.textContent = (nm ? nm.textContent : b.textContent).trim() + (sp ? "  ·  " + sp.textContent.replace(/[▾▸]/g, "").trim() : "");
+            sel.appendChild(o);
+            if (b.getAttribute("aria-pressed") === "true" || cats.querySelector('.cat.sub[data-cat="' + b.getAttribute("data-cat") + '"]')) cur = o.value;   // vald zon (även när en underkategori är vald)
+          });
+          sel.value = cur;
+          sel.addEventListener("change", function () {
+            var v = sel.value;
+            if (v) { var b = cats.querySelector('.cat[data-cat="' + v + '"]:not(.sub):not(.sub2)'); if (b) b.click(); return; }
+            for (var k = 0; k < 2 && catSel >= 0; k++) { var tb = cats.querySelector('.cat[data-cat="' + catSel + '"]:not(.sub):not(.sub2)'); if (!tb) break; tb.click(); }   // "All zones": klick på den valda tills inget är valt
+          });
+          zr.hidden = true;
+          cats.insertBefore(sel, zr);
+        }
+      }
       Array.prototype.forEach.call(cats.querySelectorAll(".cat > span"), function (sp) { if (/^[\d\s,.\u00a0\u202f]+$/.test(sp.textContent)) sp.classList.add("mcnt"); });   // rena antal döljs på telefon (Joakim 2026-12-05: "ingen kollar hur många som finns")
       Array.prototype.forEach.call(cats.querySelectorAll(":scope > .mcatrow, :scope > #dglist"), function (r) {
         var on = r.querySelector('.cat[aria-pressed="true"]');
@@ -8929,7 +8957,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       else d = (a.max - b.max) || (a.min - b.min);
       return d * dir || (huIsRare(b) - huIsRare(a)) || a.name.localeCompare(b.name);
     });
-    shown = Math.min(PAGE, view.length);
+    shown = Math.min(pageSize(), view.length);
   }
   function huRow(r) {
     var b = r.hu, f = HU.families[b.fam] || {}, rare = huIsRare(b);
@@ -9607,7 +9635,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var d = k === "name" ? a.r.name.localeCompare(b.r.name) : k === "lvl" ? a.o.ilvl - b.o.ilvl : k === "min" ? a.r.min - b.r.min : k === "val" ? a.o.value - b.o.value : k === "pct" ? a.profit / a.r.min - b.profit / b.r.min : a.profit - b.profit;
       return d * dir || b.profit - a.profit;
     });
-    shown = Math.min(PAGE, view.length);
+    shown = Math.min(pageSize(), view.length);
   }
   function deRow(x) {
     var r = x.r, o = x.o;
@@ -9765,7 +9793,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         : k === "profit" ? nz(x.profit) - nz(y.profit) : k === "day" ? (x.d[x.rs] || 0) - (y.d[y.rs] || 0) : k === "rise" ? x.rise - y.rise : nz(x.gap) - nz(y.gap);
       return d * dir || nz(y.profit) - nz(x.profit);
     });
-    shown = Math.min(PAGE, view.length);
+    shown = Math.min(pageSize(), view.length);
   }
   // Gear: samma vara med exakt samma suffix på båda sidor (priset är den billigaste listningen av just den).
   function fxGearRow(id, k, mi, oi) {
@@ -10162,7 +10190,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       else d = x.name.localeCompare(y.name);
       return d * dir || x.name.localeCompare(y.name);
     });
-    shown = Math.min(PAGE, view.length);
+    shown = Math.min(pageSize(), view.length);
   }
   function coRow(r) {
     if (r.co.items) return setRow(r.co);
@@ -10490,7 +10518,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         return d * dir || (x.l || 1) - (y.l || 1) || x.n.localeCompare(y.n) || x.r - y.r;
       });
     } else view = [];
-    shown = Math.min(PAGE, view.length);
+    shown = Math.min(pageSize(), view.length);
   }
   function clRow(r) {
     if (r.q) {
