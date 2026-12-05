@@ -1581,6 +1581,12 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
 .dgwtip { margin: 2px 0 4px; }
 .dgfvpic { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); margin: 6px 0 4px; }
 .wtip.inl { position: static; pointer-events: auto; max-width: none; min-width: 0; width: auto; box-shadow: none; margin-top: 4px; }
+/* touch: tooltipen som ruta mitt på skärmen (tipPinOpen i JS) */
+.tipbk { position: fixed; inset: 0; z-index: 61; background: rgba(0, 0, 0, .65); } .tipbk[hidden] { display: none; }
+.wtip.pin { z-index: 62; background: #0b0d1a; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, calc(100vw - 32px)); max-width: none; min-width: 0; max-height: min(78vh, 640px); overflow: auto; overscroll-behavior: contain; pointer-events: auto; padding: 14px 16px 16px; font-size: 14px; border-color: var(--edge); }
+.wtip.pin .tipx { all: unset; float: right; cursor: pointer; width: 40px; height: 40px; margin: -10px -12px 0 6px; display: grid; place-items: center; font-size: 26px; line-height: 1; color: #ccc; }
+.wtip.pin .tipic { float: left; width: 52px; height: 52px; margin: 0 12px 6px 0; border-radius: 6px; border: 1px solid #8a8a8a; }
+.wtip.pin .tipgo { display: flex; justify-content: center; align-items: center; width: 100%; height: 44px; margin-top: 12px; clear: both; }
 @media (max-width: 1100px) {
   .win { overflow: clip; }   /* clip i stället för hidden: Tillbaka-raden kan stå kvar överst (sticky) */
   /* kategorierna: panelerna (spelarval, filter) i full bredd, knapparna i rader som rullar i sidled */
@@ -1625,6 +1631,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   .huzbig .huz::after, .huzbig .zod::after { content: ""; position: absolute; inset: -12px; }
 }
 @media (max-width: 1100px) and (hover: none) {   /* touch: hover-färgen ska inte fastna på raden man tryckte */
+  .home:focus-visible { outline: none; }   /* ringen stod kvar runt boken efter ett tryck */
   tbody tr:hover { background: transparent; }
   #rows tr:nth-child(even):not(.exp):hover { background: var(--alt); }
   tbody tr[aria-selected=true]:hover, #rows tr[aria-selected=true]:nth-child(even):hover { background: var(--sel); }
@@ -1702,18 +1709,32 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   td { border-bottom-color: rgba(255, 255, 255, .06); }   /* radlinjen syns på telefon */
   .qplayer select, .dgtools select, .crq, .seg .lbl input { font-size: 16px; }   /* iPhone zoomar inte in i fält med 16 px */
   :root { --q3: #2f8df0; --q4: #b45ff5; }   /* blå/lila varunamn läsbara på telefon (kontrast ≥ 4,5:1) */
-  /* bottennavigering: fem flikar fast i underkanten (mobNav i JS), resten i rutan "More" ovanför */
-  .mode, [data-appearance=atlas] .mode { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); border-bottom: 0; border-top: 1px solid var(--bronze); overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  /* flikraden överst i sidhuvudet (mobNav flyttar den dit), fem flikar + More som fäller ut resten under raden (Joakim 2026-12-05) */
+  .top > .mode, [data-appearance=atlas] .top > .mode { order: 1; flex: 1 0 100%; margin: 0 -10px; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .mode button, [data-appearance=atlas] .mode button { flex: 1 1 0; min-width: 0; height: 56px; padding: 4px 2px 2px; font-size: 11px; letter-spacing: 0; }
   .mode button > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mode button[aria-pressed=true], [data-appearance=atlas] .mode button[aria-pressed=true] { box-shadow: inset 0 3px 0 var(--edge); }
   .mode .mdots { display: block; height: 28px; font-size: 26px; line-height: 26px; }
-  body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
+  .top > .gs { order: 3; }
   .subrow { margin-top: 0; } .sub2 { margin-top: -8px; }
-  .qmtoast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
-  .mmore { position: fixed; left: 8px; right: 8px; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); z-index: 29; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; background: #1B140F; border: 1px solid #7A5739; border-radius: 8px; box-shadow: 0 12px 30px rgba(0, 0, 0, .55); }
-  [data-appearance=atlas] .mmore { background: #142130; border-color: #3F5D6E; }
+  .top > .mmore { order: 2; flex: 1 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; padding: 8px; background: #1B140F; border: 1px solid #7A5739; border-radius: 8px; }
+  [data-appearance=atlas] .top > .mmore { background: #142130; border-color: #3F5D6E; }
   .mmore[hidden] { display: none; }
+  .mmore .mstar { display: block; width: 28px; text-align: center; font-size: 22px; line-height: 28px; color: var(--gold); }
+  /* sökfältet med knappen fast i underkanten (mqBar i JS); stjärnan bredvid är borta, My list ligger i More */
+  .mqbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); background: #17120F; border-top: 1px solid var(--bronze); box-shadow: 0 -6px 18px rgba(0, 0, 0, .45); }
+  [data-appearance=atlas] .mqbar { background: #121B26; }
+  .mqbar #q, [data-appearance=atlas] .mqbar #q { flex: 1 1 auto; min-width: 0; height: 44px; font-size: 16px; margin: 0; }
+  .mqbar #qbtn { flex: none; height: 44px; margin: 0; }
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  body[data-home] { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body[data-home] .mqbar, .bar > .mwatch { display: none; }
+  .qmtoast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  /* kategorierna: bara namnen, rena antal döljs (mcnt sätts i mobCats) */
+  .cats .mcnt { display: none; }
+  /* startsidan: "Updated …" i liten text ovanför rubriken i stället för en egen rad under */
+  .homev { padding-top: 10px; }
+  .hxhead { flex-direction: column-reverse; align-items: flex-start; gap: 2px; }
+  .hxupd { font-size: 12px; gap: 6px; } .hxupd i { width: 6px; height: 6px; }
   .mmore button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--fg); background: linear-gradient(#1F1813, #161210); }
   .mmore button[aria-pressed=true] { color: var(--edge); background: var(--sel); border-color: var(--edge); }
   .mmore .ai { display: block; width: 28px; height: 28px; object-fit: contain; } .mmore .mi { display: none; } .mmore .ai:not([src]) { visibility: hidden; }
@@ -2223,7 +2244,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       ar_qunknown: "This quest is not in the Classic quest database (new on Forever?).",
       mode_co: "Collections", mode_co_tip: "Mounts, companions, toys and titles on Forever: where they come from and what they cost.", search_co: "Search mount, pet, toy, title, NPC or zone",
       co_kinds: "Collections", co_k_sets: "Gear sets", co_k1_sets: "Gear set", co_col_cls: "Class", co_col_pieces: "Pieces", co_set_any: "Any class", co_set_pieces: "%1 pieces",
-      co_set_bonus: "Set bonuses", co_set_parts: "Pieces", co_set_on_ah: "%1 of %2 on the AH", co_set_ah_sum: "On the AH now", co_set_note: "Pieces, stats and set bonuses from Blizzard's API for Forever. Hover a piece for its tooltip; prices from the latest AH scan.",
+      co_set_bonus: "Set bonuses", co_set_parts: "Pieces", co_set_on_ah: "%1 of %2 on the AH", co_set_ah_sum: "On the AH now", co_set_note: "Pieces, stats and set bonuses from Blizzard's API for Forever. Hover a piece for its tooltip; prices from the latest AH scan.", co_set_note_t: "Pieces, stats and set bonuses from Blizzard's API for Forever. Tap a piece to see its stats; prices from the latest AH scan.",
       co_set_ilvl: "Item level %1", co_k_mounts: "Mounts", co_k_pets: "Companions", co_k_toys: "Toys", co_k_titles: "Titles", co_k1_mounts: "Mount", co_k1_pets: "Companion", co_k1_toys: "Toy", co_k1_titles: "Title",
       co_from: "Where from", co_s_all: "All", co_s_vendor: "Vendor", co_s_drop: "Drop", co_s_quest: "Quest", co_s_class: "Class", co_s_pvp: "PvP rank", co_s_other: "Other", co_s_forever: "New on Forever",
       co_missing: "%1 is missing", co_side: "Only %1 and both", co_owner: "%1 has %2 of %3 mounts (from the Armory).", co_have: "Owned", co_have_by: "%1 has it",
@@ -6428,6 +6449,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         .catch(function () { if (mode === "cr") $("detail").innerHTML = '<div class="note">' + t("cr_fail") + "</div>"; });   // bytt flik under laddningen: rita inget (granskning 2026-11-18)
       return;
     }
+    $("q").placeholder = t("search_ph");   // AH/Trading: en länk eller bakåt hit lämnade förra flikens text kvar
     if (keep && selId && byId[selId]) { select(selId, false); return; }
     var want = +hashParams().item;
     if (fromNav && want && byId[want]) { catFromHash(hp0, cats.length); drawCats(); refresh(); select(want, true); return; }   // bakåt/framåt: visa varan i kategorin den valdes i, rör inte sökningen
@@ -6515,13 +6537,48 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (!tipFiles[n]) tipFiles[n] = fetch(TIP_BASE + n + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
     return tipFiles[n];
   }
+  // Touch (Joakim 2026-12-05): tryck på en vara/utrustning öppnar tooltipen som ruta mitt på skärmen, med ikon, stäng-knapp och
+  // "Open on the AH" när varan finns där. Samma innehåll som hover-rutan (tipAt), placeTip lägger på det runt omkring.
+  var tipPin = false, tipPinId = 0, tipPinImg = "", tipBack = null, TIP_TAP = "[data-tip], [data-settip], [data-artip], [data-dgtip]";
+  function tipPinDeco() {
+    tipBox.classList.add("pin");
+    tipBox.style.left = ""; tipBox.style.top = "";
+    if (!tipBox.querySelector(".tipx")) {
+      tipBox.insertAdjacentHTML("afterbegin", '<button type="button" class="tipx" aria-label="' + esc(t("about_close")) + '">×</button>' + (tipPinImg ? '<img class="tipic" src="' + esc(tipPinImg) + '" alt="">' : ""));
+      if (tipPinId && byId[tipPinId] && !((mode === "ah" || mode === "tr") && selId === tipPinId && document.body.classList.contains("mdet"))) tipBox.insertAdjacentHTML("beforeend", '<button type="button" class="wowbtn tipgo" data-upgo="' + tipPinId + '">' + t("co_open_ah") + "</button>");
+    }
+    if (!tipBack) { tipBack = document.createElement("div"); tipBack.className = "tipbk"; document.body.appendChild(tipBack); tipBack.addEventListener("click", hideTip); }
+    tipBack.hidden = false;
+  }
+  function tipPinOpen(el) {
+    var id = 0, x = null;
+    if (el.hasAttribute("data-tip")) id = +el.getAttribute("data-tip");
+    else if (el.hasAttribute("data-settip") && SET_SHOW) { x = SET_SHOW.items[+el.getAttribute("data-settip")]; id = x ? x.id : 0; }
+    else if (el.hasAttribute("data-artip") && arData && arData.items) { x = (el.closest("[data-cmpb]") && arCmp ? arCmp.b : arData).items[+el.getAttribute("data-artip")]; id = x ? x.id : 0; }
+    else if (el.hasAttribute("data-dgtip")) id = +el.getAttribute("data-dgtip");
+    var img = el.tagName === "IMG" ? el : el.querySelector("img");
+    if (!img && el.parentNode) { var pi = el.parentNode.querySelector(":scope > img.ic"); if (pi) img = pi; }   // varans rubrik: ikonen ligger bredvid
+    hideTip(); tipPin = true; tipPinId = id; tipPinImg = img ? img.src : "";
+    tipAt({ target: el });
+  }
+  document.addEventListener("click", function (e) {
+    if (!NOHOVER.matches || !e.target.closest || e.target.closest(".wtip")) return;
+    var el = e.target.closest(TIP_TAP);
+    if (!el || el.closest("a[href], button, label, input, select, tr[tabindex], tr[data-id], [data-upgo], [data-gorec], [data-recgo], [data-gobeast], [data-copy], [data-hxp]")) return;   // rader, länkar och knappar gör sitt eget
+    e.preventDefault(); e.stopPropagation();
+    tipPinOpen(el);
+  }, true);
+  document.addEventListener("click", function (e) { if (tipPin && e.target.closest && e.target.closest(".wtip.pin .tipx, .wtip.pin .tipgo")) setTimeout(hideTip, 0); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && tipPin) hideTip(); });
+  window.addEventListener("popstate", function () { if (tipPin) hideTip(); });
   function placeTip() {
+    if (tipPin) { tipPinDeco(); return; }
     var w = tipBox.offsetWidth, h = tipBox.offsetHeight, x = tipX + 16, y = tipY + 18;
     if (x + w > window.innerWidth - 8) x = Math.max(8, tipX - w - 12);
     if (y + h > window.innerHeight - 8) y = Math.max(8, tipY - h - 12);
     tipBox.style.left = x + "px"; tipBox.style.top = y + "px";
   }
-  function hideTip() { tipId = 0; if (tipBox) tipBox.hidden = true; }
+  function hideTip() { tipId = 0; tipPin = false; if (tipBox) { tipBox.hidden = true; tipBox.classList.remove("pin"); } if (tipBack) tipBack.hidden = true; }
   function showTip(id) {
     if (!TIP_BASE || id === tipId) return;
     tipId = id;
@@ -6536,8 +6593,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       placeTip();
     });
   }
-  document.addEventListener("mouseover", function (e) {
-    if (NOHOVER.matches) return;   // touch: tryck ger ett låtsas-mouseover som skulle lämna tooltipen hängande
+  document.addEventListener("mouseover", function (e) { if (!NOHOVER.matches) tipAt(e); });   // touch: tryck ger ett låtsas-mouseover som skulle lämna tooltipen hängande (där öppnar trycket rutan i stället)
+  function tipAt(e) {
     var el = e.target && e.target.closest ? e.target.closest("[data-tip]") : null;
     if (el && el.closest("[data-hxp]")) { hideTip(); return; }   // pris-tooltipen (startsidan, Rising) visas i stället
     if (el) showTip(+el.getAttribute("data-tip"));
@@ -6590,12 +6647,12 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         }
       } else if (tipId) hideTip();
     }
-  });
+  }
   document.addEventListener("mousemove", function (e) {
     tipX = e.clientX; tipY = e.clientY;
     if (tipBox && !tipBox.hidden) placeTip();
   });
-  document.addEventListener("scroll", hideTip, true);
+  document.addEventListener("scroll", function () { if (!tipPin) hideTip(); }, true);   // rutan på touch står kvar när man rullar i den
 
   function iconHtml(r, big) {
     if (!ICON_BASE || !r || !r.ic) return "";
@@ -7995,7 +8052,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   // rullar i sidled tonar i kanten (data-sx), Style-valet står i sidfoten på telefon (mobApp).
   var MOB = window.matchMedia("(max-width: 1100px)"), MOB7 = window.matchMedia("(max-width: 760px)"), mobY = 0, mobN = 0, mobArm = null;
   var MOB_ROW = "tr[data-id], tr[data-rid], tr[data-qid], tr[data-hu], tr[data-co], tr[data-de], tr[data-fx], tr[data-dgitem], tr[data-dgq], tr[data-clsp], tr[data-clq], tr[data-cltr], tr[data-arrec]";
-  var MOB_OPEN = ".cat[data-ga], [data-qmov], [data-dewatch], tr[data-dgboss], [data-dgpick], [data-upgo], [data-gobeast], [data-gorec], [data-recgo], #mWatch";
+  var MOB_OPEN = ".cat[data-ga], [data-qmov], [data-dewatch], tr[data-dgboss], [data-dgpick], [data-upgo], [data-gobeast], [data-gorec], [data-recgo], #mWatch, #mWatch2";
   var MOB_DEEP = /^#(item|recipe|quest|beast|col|fx|de|npc|node|gather)=|&(item|sp|cq|tr|boss|spot)=|&dq=\d/;
   function mobState(md, d) { try { history.replaceState(Object.assign({}, history.state, { i: navPos, md: md, d: d || 0 }), ""); } catch (e) {} }
   function mobTop() {   // detaljrutan överst på skärmen
@@ -8091,6 +8148,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
           row.appendChild(k);
         } else { row = null; rows = {}; }
       });
+      Array.prototype.forEach.call(cats.querySelectorAll(".cat > span"), function (sp) { if (/^[\d\s,.\u00a0\u202f]+$/.test(sp.textContent)) sp.classList.add("mcnt"); });   // rena antal döljs på telefon (Joakim 2026-12-05: "ingen kollar hur många som finns")
       Array.prototype.forEach.call(cats.querySelectorAll(":scope > .mcatrow, :scope > #dglist"), function (r) {
         var on = r.querySelector('.cat[aria-pressed="true"]');
         if (on) r.scrollLeft = Math.max(0, on.offsetLeft - 8);
@@ -8123,24 +8181,41 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       if (MOB7.matches) { if (appsel.parentNode !== foot) foot.insertBefore(appsel, foot.firstChild); }
       else if (appsel.parentNode !== appHome) appHome.insertBefore(appsel, appNext);
     }
-    // Bottennavigering på telefon (Joakim 2026-11-21): Auction, Crafting, Armory, Ranks, Quests fast i underkanten så tummen når
-    // dem och de syns i detaljvyn; Dungeons, Hunter pets, Collections, Classes i rutan "More". På datorn flyttas allt tillbaka.
-    var modeEl = document.querySelector(".mode"), mMore = null, mMoreBox = null, MOB_MORE = ["modeDg", "modeHu", "modeCo", "modeCl"], MOB_SHORT = { modeAh: "Auction", modeCr: "Crafting", modeLb: "Ranks" }, mobLbl = {};
+    // Flikraden på telefon (Joakim 2026-11-21, flyttad överst 2026-12-05: "det är det man väljer först"): Auction, Crafting, Armory,
+    // Ranks, Quests och "More" direkt under sidhuvudet; More fäller ut Dungeons, Hunter pets, Collections, Classes och My list.
+    // Sökfältet med Search-knappen ligger i stället fast i underkanten (mqBar). På datorn flyttas allt tillbaka.
+    var modeEl = document.querySelector(".mode"), modeHome = modeEl ? modeEl.parentNode : null, modeNext = modeEl ? modeEl.nextElementSibling : null, mqBar = null;
+    var mMore = null, mMoreBox = null, MOB_MORE = ["modeDg", "modeHu", "modeCo", "modeCl"], MOB_SHORT = { modeAh: "Auction", modeCr: "Crafting", modeLb: "Ranks" }, MOB_MORE_SHORT = { modeHu: "Pets", modeCo: "Collection" }, mobLbl = {};
+    function mobKb() {   // tangentbordet uppe: sökraden följer med upp (visualViewport)
+      if (!mqBar) return;
+      var vv = window.visualViewport, off = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+      mqBar.style.transform = off > 1 ? "translateY(" + (-Math.round(off)) + "px)" : "";
+    }
+    if (window.visualViewport) { window.visualViewport.addEventListener("resize", mobKb); window.visualViewport.addEventListener("scroll", mobKb); }
     function mobShort() { Object.keys(MOB_SHORT).forEach(function (id) { var sp = $(id) && $(id).querySelector("span"); if (sp && sp.textContent !== MOB_SHORT[id]) { if (!(id in mobLbl)) mobLbl[id] = sp.textContent; sp.textContent = MOB_SHORT[id]; } }); }
     function mobMoreSync() {
       if (!mMore) return;
       var on = mMoreBox.querySelector('button[aria-pressed="true"]');
       mMore.setAttribute("aria-pressed", on ? "true" : "false");
-      mMore.lastElementChild.textContent = on ? on.querySelector("span").textContent : t("m_more");
+      mMore.lastElementChild.textContent = on ? MOB_MORE_SHORT[on.id] || on.querySelector("span").textContent : t("m_more");
     }
     function mobMoreOpen(open) { if (!mMore) return; mMoreBox.hidden = !open; mMore.setAttribute("aria-expanded", open ? "true" : "false"); }
     function mobNav() {
       if (!modeEl) return;
       if (MOB7.matches) {
         if (mMore) return;
+        var top = document.querySelector(".top");
+        top.insertBefore(modeEl, top.querySelector(".gs"));   // flikraden överst, under bok + marknad
         mMoreBox = document.createElement("div"); mMoreBox.className = "mmore"; mMoreBox.hidden = true; mMoreBox.setAttribute("role", "group");
         MOB_MORE.forEach(function (id) { var b = $(id); if (b) mMoreBox.appendChild(b); });
-        document.body.appendChild(mMoreBox);
+        var wl = document.createElement("button"); wl.type = "button"; wl.id = "mWatch2"; wl.innerHTML = '<span class="mstar" aria-hidden="true">★</span><span>' + esc(t("tab_watch")) + "</span>";
+        wl.addEventListener("click", function () { showTab("watch"); });   // My list: stjärnan bredvid sökfältet är borta på telefon
+        mMoreBox.appendChild(wl);
+        modeEl.insertAdjacentElement("afterend", mMoreBox);
+        mqBar = document.createElement("div"); mqBar.className = "mqbar";
+        mqBar.appendChild($("q")); mqBar.appendChild($("qbtn"));
+        document.querySelector(".bar").appendChild(mqBar);   // i .bar, så .bar #q-reglerna gäller; position: fixed i CSS
+        mobKb();
         mMore = document.createElement("button"); mMore.type = "button"; mMore.id = "mMore"; mMore.setAttribute("aria-pressed", "false"); mMore.setAttribute("aria-expanded", "false"); mMore.setAttribute("aria-haspopup", "true");
         mMore.innerHTML = '<span class="mdots" aria-hidden="true">⋯</span><span></span>';
         modeEl.appendChild(mMore);
@@ -8151,8 +8226,10 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         mobMoreSync();
       } else if (mMore) {
         MOB_MORE.forEach(function (id) { var b = $(id); if (b) modeEl.appendChild(b); });   // de fyra sista, i samma ordning som förut
-        Object.keys(mobLbl).forEach(function (id) { var sp = $(id) && $(id).querySelector("span"); if (sp) sp.textContent = mobLbl[id]; });
+        Object.keys(mobLbl).forEach(function (id) { var sp = $(id) && $(id).querySelector("span"); if (sp) sp.textContent = sp.getAttribute("data-t") ? t(sp.getAttribute("data-t")) : mobLbl[id]; });   // data-t: den sparade texten kunde vara från före översättningen
         mMore.remove(); mMoreBox.remove(); mMore = null; mMoreBox = null; mobLbl = {};
+        if (modeHome) modeHome.insertBefore(modeEl, modeNext && modeNext.parentNode === modeHome ? modeNext : null);
+        if (mqBar) { var bar0 = document.querySelector(".bar"), mw0 = $("mWatch"); bar0.insertBefore($("q"), mw0); bar0.insertBefore($("qbtn"), mw0); mqBar.remove(); mqBar = null; }
       }
     }
     document.addEventListener("click", function (e) { if (mMore && !mMoreBox.hidden && e.target.closest && !e.target.closest("#mMore, .mmore")) mobMoreOpen(false); }, true);
@@ -10125,7 +10202,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       (p[0] ? "<div><dt>" + t("co_set_ah_sum") + "</dt><dd>" + money(p[0]) + ' <small class="dim">' + t("co_set_on_ah", p[2], x.items.length) + "</small></dd></div>" : "") + "</dl>" +
       (bonus ? "<div><h3>" + t("co_set_bonus") + '</h3><ul class="setbon">' + bonus + "</ul></div>" : "") +
       "<div><h3>" + t("co_set_parts") + '</h3><ul class="setparts">' + parts + "</ul></div></div></div>" +
-      '<div class="note">' + t("co_set_note") + "</div>";
+      '<div class="note">' + t(NOHOVER.matches ? "co_set_note_t" : "co_set_note") + "</div>";
   }
   function coFind(key) {
     var k = CO_KIND[(key || "").charAt(0)], id = +(key || "").slice(1), hit = null;
