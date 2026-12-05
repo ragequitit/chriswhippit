@@ -1573,7 +1573,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
    och rubriken överst, kategorierna i rader som rullar i sidled (.mcatrow, görs i JS) och tonar i kanten där det finns mer
    (data-sx). ≤ 760 px dessutom: kant till kant, sidhuvudet i två rader (Style-valet i sidfoten), flikarna med ikon över
    text, klickytor minst 44 px. ≤ 520 px: kolumner som inte ryms döljs. Granskning 2026-11-21: nio granskare. */
-.mbar, .mwatch, #ahsub .sh { display: none; }
+.mbar, .mwatch, #ahsub .sh, .mlbsel { display: none; }
 /* spelstats som hopfällbar sektion (bara på touch/mobil, mobStats i JS) */
 .mstats { margin: 0; } .mstats > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 40px; font-family: var(--display); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
 .mstats > summary::-webkit-details-marker { display: none; }
@@ -1753,6 +1753,10 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   .mcatrow[hidden] { display: none; }
   /* Leaderboards: antalet spelare/guilds står redan under rubriken (Joakim 2026-12-05) */
   .cats .lbtot { display: none; }
+  #lbsub .mlboff { display: none; }
+  #lbsub .lbsegs { gap: 12px; flex-wrap: nowrap; padding: 4px 0; }
+  .mlbsel { display: inline-flex; align-items: center; gap: 6px; color: var(--grey); font-size: 13px; white-space: nowrap; }
+  .mlbsel select { height: 40px; max-width: 150px; padding: 0 8px; border-radius: 5px; border: 1px solid var(--line); background: var(--inset); color: var(--fg); font: inherit; font-size: 16px; }
   .lbt tr[hidden] { display: none; }
   .mlbmore { width: 100%; margin-top: 8px; }
   /* kategorierna: bara namnen, rena antal döljs (mcnt sätts i mobCats) */
@@ -2423,7 +2427,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       gone_tag: "left out", f_usual: "Usual price", f_gear: "Sold one by one, like gear and recipes: the cheapest price, no percent (prices differ in gold).",
       empty: "No item matches the search.", more: "Show more (%1 more)", count: "%1 items",
       tab_item: "Item", tab_watch: "My list", pick: "Pick an item in the list.",
-      foot3: "Data from Blizzard's API and the game client", about: "About", about_close: "Close", nav_back: "‹ Back", nav_fwd: "Forward ›", m_list: "‹ Back", m_back_aria: "Back to the list", m_more: "More", m_allzones: "All zones", m_stats: "Item details",
+      foot3: "Data from Blizzard's API and the game client", about: "About", about_close: "Close", nav_back: "‹ Back", nav_fwd: "Forward ›", m_list: "‹ Back", m_back_aria: "Back to the list", m_more: "More", m_allzones: "All zones", mlb_fa: "Faction", mlb_rs: "Realm", m_show_rng: "Show %1–%2 of %3", m_stats: "Item details",
       about_src_h: "Sources", about_legal_h: "Legal", about_data_h: "Data",
       about_s1: "Blizzard's API: auction prices, characters, guilds, quests, rewards and creature portraits.",
       about_s2: "The game client via <a href=\"https://github.com/Kruithne/wow.export\" target=\"_blank\" rel=\"noopener\">wow.export</a>: zone maps, flight paths, dungeon portals.",
@@ -4419,9 +4423,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   }
   function quCats() {
     var opts = quPlayerOptions(), cur = quPlayer ? quPlayer.slug : "";
-    var h = '<div class="qplayer"><label for="quPlayer">' + t("qu_check") + '</label><select id="quPlayer"><option value="">' + t("qu_nobody") + "</option>" +
-      opts.map(function (o) { return '<option value="' + esc(o.slug) + '"' + (o.slug === cur ? " selected" : "") + ">" + esc(o.label) + "</option>"; }).join("") + "</select>" +
-      (quPlayer ? (quPlayer.set ? '<button class="chip' + (quHideDone ? " on" : "") + '" type="button" data-quhide="1" aria-pressed="' + quHideDone + '">' + t("qu_hide", num(quPlayer.n)) + "</button>" : '<span class="dim">' + t("ar_loading") + "</span>") : (opts.length ? "" : '<small class="dim qptip">' + t("qu_check_tip") + "</small>")) +
+    var h = '<div class="qplayer">' +   // "Check a player" borttaget (Joakim 2026-12-05: ingen kollar andras quests här)
+      (quPlayer ? (quPlayer.set ? '<button class="chip' + (quHideDone ? " on" : "") + '" type="button" data-quhide="1" aria-pressed="' + quHideDone + '">' + t("qu_hide", num(quPlayer.n)) + "</button>" : '<span class="dim">' + t("ar_loading") + "</span>") : (opts.length ? "" : "")) +
       '<small class="dim">' + t(myFaction() === "A" ? "qu_fac_a" : "qu_fac_h") + "</small>" +
       '<button class="chip' + (qmOv ? " on" : "") + '" type="button" data-qmov="1" aria-pressed="' + qmOv + '" title="' + t("qm_map_tip") + '">+ ' + t("hu_map") + "</button></div>";
     h += "<h2>" + t("qu_zones") + "</h2>";
@@ -8254,13 +8257,30 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         tb.dataset.mpg = "1";
         var n = MOB_LBN, btn = document.createElement("button");
         btn.type = "button"; btn.className = "more mlbmore";
-        var show = function () { for (var i = 0; i < rs.length; i++) rs[i].hidden = i >= n; btn.hidden = n >= rs.length; btn.textContent = t("more", num(rs.length - n)); };
+        var show = function () { for (var i = 0; i < rs.length; i++) rs[i].hidden = i >= n; btn.hidden = n >= rs.length; btn.textContent = t("m_show_rng", n + 1, Math.min(n + MOB_LBN, rs.length), rs.length); };   // "Show 16–30 of 100"
         btn.addEventListener("click", function () { n += MOB_LBN; show(); });
         tb.insertAdjacentElement("afterend", btn);
         show();
       });
     }
     new MutationObserver(mobLbPage).observe($("armory"), { childList: true, subtree: true });
+    // Topplistornas filter i telefonen: Faction och Realm som två listor i stället för segmentraden (Joakim 2026-12-05). Listan
+    // trycker på samma knapp som förut (den ligger kvar dold), så filtret fungerar som vanligt.
+    function mobLbSel() {
+      var el = $("lbsub");
+      if (!el || !MOB7.matches || el.hidden || el.querySelector(".mlbsel")) return;
+      var segs = el.querySelector(".lbsegs"); if (!segs) return;
+      [["data-lbfa", "mlb_fa"], ["data-lbrs", "mlb_rs"]].forEach(function (g) {
+        var bs = el.querySelectorAll("[" + g[0] + "]"); if (!bs.length) return;
+        var seg = bs[0].closest(".seg"), wrap = document.createElement("label"), sel = document.createElement("select");
+        seg.classList.add("mlboff");
+        Array.prototype.forEach.call(bs, function (b) { var o = document.createElement("option"); o.value = b.getAttribute(g[0]); o.textContent = (g[0] === "data-lbfa" ? b.title : "") || b.textContent.trim(); if (b.getAttribute("aria-pressed") === "true") o.selected = true; sel.appendChild(o); });   // Realm: PvP / Normal / All realms, kort så raden ryms
+        sel.addEventListener("change", function () { var b = el.querySelector("[" + g[0] + '="' + sel.value + '"]'); if (b) b.click(); });
+        wrap.className = "mlbsel"; wrap.innerHTML = "<span>" + esc(t(g[1])) + "</span>"; wrap.appendChild(sel);
+        segs.insertBefore(wrap, seg);
+      });
+    }
+    new MutationObserver(mobLbSel).observe($("lbsub"), { childList: true });
     // Style-valet (Original/Atlas) flyttar till sidfoten på telefon, så sidhuvudet blir två rader.
     var appsel = document.querySelector(".top .appsel"), appNext = appsel ? appsel.nextElementSibling : null, appHome = appsel ? appsel.parentNode : null, foot = document.querySelector(".foot");
     function mobApp() {
@@ -8320,7 +8340,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       }
     }
     document.addEventListener("click", function (e) { if (mMore && !mMoreBox.hidden && e.target.closest && !e.target.closest("#mMore, .mmore")) mobMoreOpen(false); }, true);
-    function mob7() { mobApp(); mobNav(); mobSxLater(); }
+    function mob7() { mobApp(); mobNav(); mobSxLater(); if (typeof mobLbSel === "function") mobLbSel(); }
     // Kolumner som döljs på telefon, efter rubrikernas sorteringsnyckel (data-k).
     var MOB_HIDE = { cr: ["skill", "cost"], ga: ["skill", "units"], hu: ["speed", "zone"], tr: ["cat", "qty"], de: ["lvl"] };
     function mobCols() {
@@ -8846,7 +8866,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     Promise.all([loadQuests(), loadXIcons(), loadDungeons().catch(function () {})]).then(function () {
       if (mode !== "qu") return;
       drawCats(); refresh(); if (!keep) toTop();
-      if (saved && !quPlayer) setQuPlayer(saved);
+      // den sparade spelaren läses inte längre in: listan att välja bort hen med är borttagen (Joakim 2026-12-05)
       if (npc) { if (!keep) { npcDetail(npc); showTab("item"); } return; }   // ny data: NPC-rutan har inga priser och ligger kvar
       if (keep && qmOv) return;
       if (want && QU.quests[want] && (!restore || view.some(function (r) { return r.qid === want; }))) { selectQuest(want, !restore && !keep); if (!restore && !keep) showTab("item"); } else if (view[0]) selectQuest(view[0].qid, false);
@@ -9287,7 +9307,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var bars = function (o, title, ic) {
       var ks = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }), mx = o[ks[0]] || 1, tot = ks.reduce(function (a, k) { return a + o[k]; }, 0);
       if (!ks.length) return "";
-      return "<h3>" + title + ' <small class="dim">' + num(tot) + "</small></h3>" + '<div class="lbbars">' + ks.map(function (k) {
+      return "<h3>" + title + "</h3>" + '<div class="lbbars">' + ks.map(function (k) {
         return '<div class="lbb"><span class="nm">' + ic(k) + '<b style="color:' + (CLASS_COL[k] || "inherit") + '">' + esc(k) + '</b></span><span class="lbfill"><i style="width:' + (o[k] / mx * 100).toFixed(1) + "%;background:" + (CLASS_COL[k] || "#c9a24a") + '"></i></span><em>' + num(o[k]) + " · " + Math.round(o[k] / tot * 100) + "%</em></div>";
       }).join("") + "</div>";
     };
