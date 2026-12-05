@@ -1622,10 +1622,15 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   body.mdet .mbar { align-items: center; gap: 8px; }
   .mbar .mttl { flex: 1 1 auto; min-width: 0; font: 500 16px/1.2 var(--display); color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mbar .navb { padding: 0 14px; }
-  /* rader som rullar i sidled tonar i den kant där det finns mer (data-sx sätts i JS) */
-  [data-sx=start] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
-  [data-sx=mid] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 44px), transparent); }
-  [data-sx=end] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
+  /* rader som rullar i sidled: en pil i den kant där det finns mer (data-sx sätts i JS; Joakim 2026-12-05 "en pil åt höger så
+     man förstår att man kan scrolla"). Pilen står kvar i kanten (sticky) med en toning i radens bakgrund (--sxbg). */
+  .cats { --sxbg: var(--inset); } .mode { --sxbg: #17120F; } .subrow { --sxbg: #130F0D; } .sub2 { --sxbg: #100D0B; } .cltal .ttrees { --sxbg: #120d09; }
+  [data-appearance=atlas] .mode { --sxbg: #121B26; } [data-appearance=atlas] .subrow { --sxbg: #0F1821; } [data-appearance=atlas] .sub2 { --sxbg: #0C131A; } [data-appearance=atlas] .cltal .ttrees { --sxbg: #0E151E; }
+  [data-sx=start]::after, [data-sx=mid]::after, [data-sx=mid]::before, [data-sx=end]::before {
+    position: sticky; z-index: 2; flex: none; align-self: stretch; display: flex; align-items: center; width: 40px; pointer-events: none;
+    font: 700 26px/1 var(--body); color: var(--edge); text-shadow: 0 1px 3px rgba(0, 0, 0, .8); }
+  [data-sx=start]::after, [data-sx=mid]::after { content: "›"; order: 9999; right: 0; margin-left: -40px; justify-content: flex-end; padding-right: 2px; background: linear-gradient(90deg, transparent, var(--sxbg) 70%); }
+  [data-sx=mid]::before, [data-sx=end]::before { content: "‹"; order: -9999; left: 0; margin-right: -40px; justify-content: flex-start; padding-left: 2px; background: linear-gradient(270deg, transparent, var(--sxbg) 70%); }
   .qmk::after { content: ""; position: absolute; inset: -14px; }   /* kartmarkörerna: ~36 px träffyta */
   .huz.one { width: 9px; height: 9px; margin: -5.5px 0 0 -5.5px; box-shadow: 0 0 0 3px rgba(240, 192, 64, .32), 0 0 6px rgba(0, 0, 0, .8); }   /* smal karta: mindre prickar, träffytan via ::after (Joakim 2026-12-03) */
   .huzbig .huz::after, .huzbig .zod::after { content: ""; position: absolute; inset: -12px; }
@@ -1739,6 +1744,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   .cltal .ttrees, body[data-mode=cl] .ttrees { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 2px; }
   .cltal .ttrees::-webkit-scrollbar { display: none; }
   .cltal .ttree { flex: none; scroll-snap-align: start; }
+  /* luft mellan linjen och flikens rubrik när ingen underrad står överst (Classes, Quests …; Joakim 2026-12-05) */
+  body:not([data-home]) .bar:not(:has(> .subrow:not([hidden]))) { padding-top: 12px; }
   /* kategorierna: bara namnen, rena antal döljs (mcnt sätts i mobCats) */
   .cats .mcnt { display: none; }
   /* startsidan: "Updated …" i liten text ovanför rubriken i stället för en egen rad under */
