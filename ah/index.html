@@ -1751,6 +1751,10 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   .qplayer { padding-bottom: 6px; }
   .cats > .mzsel { width: 100%; height: 44px; margin: 2px 0 6px; padding: 0 10px; border-radius: 5px; border: 1px solid var(--line); background: var(--inset); color: var(--fg); font: inherit; font-size: 16px; }
   .mcatrow[hidden] { display: none; }
+  /* Leaderboards: antalet spelare/guilds står redan under rubriken (Joakim 2026-12-05) */
+  .cats .lbtot { display: none; }
+  .lbt tr[hidden] { display: none; }
+  .mlbmore { width: 100%; margin-top: 8px; }
   /* kategorierna: bara namnen, rena antal döljs (mcnt sätts i mobCats) */
   .cats .mcnt { display: none; }
   /* startsidan: "Updated …" i liten text ovanför rubriken i stället för en egen rad under */
@@ -8239,6 +8243,24 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     new MutationObserver(mobSxLater).observe(document.querySelector(".bar"), { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-pressed", "hidden"] });
     window.addEventListener("resize", mobSxLater);
     new MutationObserver(mobSxLater).observe($("armory"), { childList: true });   // talangträden ritas i #armory: kanttoningen när raden är ny
+    // Topplistorna i telefonen: 15 rader åt gången, "Show more" visar 15 till (Joakim 2026-12-05).
+    var MOB_LBN = 15;
+    function mobLbPage() {
+      if (!MOB7.matches) return;
+      Array.prototype.forEach.call(document.querySelectorAll("#armory table.lbt"), function (tb) {
+        if (tb.dataset.mpg) return;
+        var rs = tb.tBodies[0] ? tb.tBodies[0].rows : [];
+        if (rs.length <= MOB_LBN + 3) return;   // korta listor visas hela
+        tb.dataset.mpg = "1";
+        var n = MOB_LBN, btn = document.createElement("button");
+        btn.type = "button"; btn.className = "more mlbmore";
+        var show = function () { for (var i = 0; i < rs.length; i++) rs[i].hidden = i >= n; btn.hidden = n >= rs.length; btn.textContent = t("more", num(rs.length - n)); };
+        btn.addEventListener("click", function () { n += MOB_LBN; show(); });
+        tb.insertAdjacentElement("afterend", btn);
+        show();
+      });
+    }
+    new MutationObserver(mobLbPage).observe($("armory"), { childList: true, subtree: true });
     // Style-valet (Original/Atlas) flyttar till sidfoten på telefon, så sidhuvudet blir två rader.
     var appsel = document.querySelector(".top .appsel"), appNext = appsel ? appsel.nextElementSibling : null, appHome = appsel ? appsel.parentNode : null, foot = document.querySelector(".foot");
     function mobApp() {
@@ -9275,7 +9297,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var apAny = !KAT || KAT.players.some(function (p) { return p.ap > 0; });   // Forever ger inga achievement points (2026-11-20)
     return "<h2>" + t("lb_cats") + "</h2>" + LB.filter(function (b) { return b[0] !== "ach" || apAny || arLb === "ach"; }).map(function (b) {
       return '<button class="cat" type="button" data-lb="' + b[0] + '" aria-pressed="' + (b[0] === arLb) + '"><img class="ci" src="' + (b[0] === "ilvl" && ASSET_BASE ? ASSET_BASE + "icons/nav-leaderboards.png" : RICON + (LB_ICON[b[0]] || "inv_misc_questionmark") + ".jpg") + '" alt="" onerror="this.style.visibility=\'hidden\'"><em class="nm">' + t(b[3] === "s" ? "lb_server" : b[2]) + "</em></button>" + (b[0] === arLb && !lbFold ? lbSubHtml : "");
-    }).join("") + (KAT ? '<div class="dim" style="padding:8px 10px;font-size:12px">' + num(KAT.players.length) + " " + t("gs_k_pl").toLowerCase() + " · " + num(KAT.guilds.length) + " " + t("gs_k_gl").toLowerCase() + "</div>" : "");
+    }).join("") + (KAT ? '<div class="dim lbtot" style="padding:8px 10px;font-size:12px">' + num(KAT.players.length) + " " + t("gs_k_pl").toLowerCase() + " · " + num(KAT.guilds.length) + " " + t("gs_k_gl").toLowerCase() + "</div>" : "");
   }
   // Underlistan i adressen (#top=pvp&s=rank, buggjakt 2026-11-20): bakåt, kopierad länk och mittenklick visar samma lista.
   function lbSubOf(b) { return b === "pvp" ? lbPvp : b === "pve" ? String(lbPve) : b === "quests" ? String(lbQuest) : b === "travel" ? String(lbTravel) : b === "fish" ? lbFish : b === "prog" ? lbProg : b === "gath" ? lbGath : b === "titles" ? lbTitle : b === "achc" ? lbAchc : b === "rep" ? lbRep : ""; }
