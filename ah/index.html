@@ -1630,6 +1630,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   .huz.one { width: 9px; height: 9px; margin: -5.5px 0 0 -5.5px; box-shadow: 0 0 0 3px rgba(240, 192, 64, .32), 0 0 6px rgba(0, 0, 0, .8); }   /* smal karta: mindre prickar, träffytan via ::after (Joakim 2026-12-03) */
   .huzbig .huz::after, .huzbig .zod::after { content: ""; position: absolute; inset: -12px; }
 }
+@media (hover: none) { [data-tal] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }   /* håll fingret på en talang: ingen kopiera-meny */
 @media (max-width: 1100px) and (hover: none) {   /* touch: hover-färgen ska inte fastna på raden man tryckte */
   .home:focus-visible { outline: none; }   /* ringen stod kvar runt boken efter ett tryck */
   tbody tr:hover { background: transparent; }
@@ -1732,6 +1733,12 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   /* husflikarna: Horde, Neutral, Alliance i stället för "… Auction House", så alla tre ryms på raden */
   #ahsub .lg { display: none; } #ahsub .sh { display: inline; }
   #ahsub button { padding: 0 10px; gap: 6px; } #ahsub .fi { width: 20px; height: 20px; }
+  /* Classes (Joakim 2026-12-05): ras-ansiktena bort ur spalten, talangträden bredvid varandra och rutan rullar i sidled */
+  .cats .clraces, .cats .clrh { display: none; }
+  .cltal .talwrap { width: auto; }
+  .cltal .ttrees, body[data-mode=cl] .ttrees { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 2px; }
+  .cltal .ttrees::-webkit-scrollbar { display: none; }
+  .cltal .ttree { flex: none; scroll-snap-align: start; }
   /* kategorierna: bara namnen, rena antal döljs (mcnt sätts i mobCats) */
   .cats .mcnt { display: none; }
   /* startsidan: "Updated …" i liten text ovanför rubriken i stället för en egen rad under */
@@ -2334,7 +2341,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       ar_level: "Level %1 %2 %3", ar_guild: "Guild", ar_player: "Player", ar_picnote: "Picture by Blizzard – may be out of date.", ro_ilvl: "iLvl", ar_tal: "Talents", ar_qa: "Quests in progress", qa_zones: "in %1 zones", qa_none: "No quests in the quest log.", qa_other: "Other", qa_est: "Level estimated (new in Forever)",
       qa_note: "Color = quest level against the character's level, as in the quest log.", ar_ach: "Achievements", ach_pts: "%1 points", ach_none: "No achievements yet.",
       tal_char: "%1's talents", tal_plan: "Plan your own", tal_left: "%1 points left", tal_lvl: "Requires level %1", tal_reset: "Reset", tal_copy: "Copy %1's", tal_used: "%1 points spent",
-      tal_rank: "Rank %1/%2", tal_next: "Next rank:", tal_req_pts: "Requires %1 points in %2 talents", tal_req: "Requires %1 points in %2", tal_hint: "Click: add a point · Right-click: remove.",
+      tal_rank: "Rank %1/%2", tal_next: "Next rank:", tal_req_pts: "Requires %1 points in %2 talents", tal_req: "Requires %1 points in %2", tal_hint: "Click: add a point · Right-click: remove.", tal_hint_t: "Tap: add a point · Hold: remove.",
       tal_noicons: "Talent icons come from the game and are still being collected.", tal_nocls: "No talent data for this class.", rep_area: "Area", rep_name: "Name", rep_standing: "Standing", cmp: "Compare", cmp_tip: "Compare with another player side by side", cmp_with: "Compare with", cmp_ph: "First Last", cmp_go: "Compare", cmp_same: "Pick another player", cmp_swap: "Swap", cmp_close: "Close comparison", cmp_close_tip: "Back to %1", cmp_gear: "Equipment", cmp_score: "Who's ahead", cmp_stats: "Stats, PvP and professions", cmp_note: "Rows where one of you is ahead. Green = more.", cmp_power: "Power", ar_forget: "Remove", ar_forget_tip: "Remove from Recent", ro_seen: "Seen", ro_seen_tip: "Last login (Blizzard)", ro_now: "now", ro_h: "%1 h ago", ro_d: "%1 d ago", ro_only: "Show only %1s", ro_all: "Show all classes", ro_shown: "%1 of %2 members", ar_picnote_tip: "Rendered by Blizzard: it can lag behind the gear or show the wrong character.", st_primary: "Primary Attributes", st_defense: "Defense", st_combat: "Combat", st_ap: "Attack Power", st_sp: "Spell Power", st_parry: "Parry", st_block: "Block", st_rcrit: "Ranged crit",
       ar_craft: "Known recipes", ar_sells: "Sells for", ar_cost: "Cost", ar_profit: "Profit", ar_noprice: "no price", ar_nofr: "Recipe names are not available right now.", ar_ilvl: "Item level",
       ar_crafters: "Who can craft what", ar_crafters_load: "Loading professions… %1 / %2", ar_crafters_q: "Recipe name, e.g. Bolt of Woolen Cloth", ar_nobody: "Nobody in the guild knows a recipe with that name.",
@@ -3258,7 +3265,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       '<div class="talinfo">' + (plan ? "<span>" + t("tal_left", TAL_MAX - used) + "</span><span>" + t("tal_lvl", used ? used + 9 : 10) + '</span><button type="button" class="lnk" data-talreset="1">' + t("tal_reset") + '</button><button type="button" class="lnk" data-talcopy="1">' + t("tal_copy", esc(d.name)) + "</button>"
         : "<span>" + t("tal_used", used) + "</span>") + "</div></div>";
     return '<div class="talpanel cls-' + esc((d.cls || "").toLowerCase()) + '">' + head + '<div class="ttrees">' + tc.c.trees.map(function (tr, ti) { return talTreeHtml(tr, ti, ranks, plan); }).join("") + "</div>" +
-      '<div class="note">' + (plan ? t("tal_hint") + " " : "") + (noIc ? t("tal_noicons") : "") + "</div></div>";
+      '<div class="note">' + (plan ? talHint() + " " : "") + (noIc ? t("tal_noicons") : "") + "</div></div>";
   }
   function talSave(cid, ranks) { try { localStorage.setItem(TAL_KEY + cid, JSON.stringify(ranks)); } catch (e) {} }
   function talTip(id) {
@@ -3274,7 +3281,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     n.req.forEach(function (rid) { var r = talById(tc.c, rid); if (r && (ranks[rid] || 0) < r.n.max) h += '<div class="ln"><span class="neg">' + t("tal_req", r.n.max, esc(r.n.name)) + "</span></div>"; });
     h += '<div class="ln"><span class="tipy">' + esc(n.desc[Math.max(0, rk - 1)] || "") + "</span></div>";
     if (rk > 0 && rk < n.max) h += '<div class="ln"><span>' + t("tal_next") + '</span></div><div class="ln"><span class="tipy">' + esc(n.desc[rk] || "") + "</span></div>";
-    if (plan) h += '<div class="ln"><span class="dim">' + t("tal_hint") + "</span></div>";
+    if (plan) h += '<div class="ln"><span class="dim">' + talHint() + "</span></div>";
     return h;
   }
   function talClick(id, remove) {
@@ -8038,6 +8045,24 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     }
   });
   $("tabItem").addEventListener("click", function () { showTab("item"); });
+  // Touch (Joakim 2026-12-05): håll fingret på en talang i en halv sekund = ta bort en poäng. Skickar samma contextmenu som
+  // högerklicket; telefonens egen (Android) och klicket efter släppet stoppas så poängen inte tas bort två gånger eller läggs tillbaka.
+  function talHint() { return t(window.matchMedia("(hover: none)").matches ? "tal_hint_t" : "tal_hint"); }
+  var talHold = 0, talHeld = false, talHoldAt = 0, talHoldXY = null;
+  function talHoldStop() { clearTimeout(talHold); talHold = 0; if (talHeld) { talHeld = false; talHoldAt = Date.now(); } }
+  document.addEventListener("touchstart", function (e) {
+    talHoldStop();
+    var el = e.target.closest && e.target.closest("[data-tal]");
+    if (!el || e.touches.length !== 1) return;
+    talHoldXY = [e.touches[0].clientX, e.touches[0].clientY];
+    talHold = setTimeout(function () { talHold = 0; talHeld = true; el.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true })); if (navigator.vibrate) navigator.vibrate(15); }, 500);
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) { if (talHold && talHoldXY && e.touches[0] && (Math.abs(e.touches[0].clientX - talHoldXY[0]) > 10 || Math.abs(e.touches[0].clientY - talHoldXY[1]) > 10)) { clearTimeout(talHold); talHold = 0; } }, { passive: true });
+  document.addEventListener("touchend", talHoldStop, { passive: true });
+  document.addEventListener("touchcancel", talHoldStop, { passive: true });
+  ["click", "contextmenu"].forEach(function (ty) {
+    document.addEventListener(ty, function (e) { if (e.isTrusted && (talHeld || Date.now() - talHoldAt < 900) && e.target.closest && e.target.closest("[data-tal]")) { e.preventDefault(); e.stopPropagation(); } }, true);
+  });
   document.addEventListener("contextmenu", function (e) {
     var tnb = e.target.closest && e.target.closest("[data-tal]");
     if (tnb && mode === "cl") { e.preventDefault(); clTalClick(+tnb.dataset.tal, true); return; }
@@ -8164,7 +8189,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     }
     new MutationObserver(mobCats).observe(cats, { childList: true });
     // Rader som rullar i sidled tonar i den kant där det finns mer (data-sx), och den valda underfliken rullas i bild.
-    var MOB_SX = ".mode, .subrow, .mcatrow, #dglist", sxRaf = 0;
+    var MOB_SX = ".mode, .subrow, .mcatrow, #dglist, .cltal .ttrees", sxRaf = 0;
     function mobSx(el) { var m = el.scrollWidth - el.clientWidth - 1; el.setAttribute("data-sx", m <= 0 ? "none" : el.scrollLeft <= 1 ? "start" : el.scrollLeft >= m ? "end" : "mid"); }
     function mobSxLater() {
       if (!MOB.matches || sxRaf) return;
@@ -8178,6 +8203,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     document.addEventListener("scroll", function (e) { if (MOB.matches && e.target && e.target.matches && e.target.matches(MOB_SX)) mobSx(e.target); }, true);
     new MutationObserver(mobSxLater).observe(document.querySelector(".bar"), { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-pressed", "hidden"] });
     window.addEventListener("resize", mobSxLater);
+    new MutationObserver(mobSxLater).observe($("armory"), { childList: true });   // talangträden ritas i #armory: kanttoningen när raden är ny
     // Style-valet (Original/Atlas) flyttar till sidfoten på telefon, så sidhuvudet blir två rader.
     var appsel = document.querySelector(".top .appsel"), appNext = appsel ? appsel.nextElementSibling : null, appHome = appsel ? appsel.parentNode : null, foot = document.querySelector(".foot");
     function mobApp() {
@@ -10686,7 +10712,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (!tc) return '<div class="talpanel"><div class="note">' + t("tal_nocls") + "</div></div>";
     var used = talTotal(tc.c, clRanks);
     var head = '<div class="talhd"><div class="talinfo"><span>' + t("tal_left", TAL_MAX - used) + "</span><span>" + t("tal_lvl", used ? used + 9 : 10) + "</span>" +
-      '<button type="button" class="lnk" data-clreset="1">' + t("tal_reset") + '</button><button type="button" class="lnk" data-copyany="' + esc(clHash()) + '" title="' + t("copy_link") + '">' + t("copy_link") + "</button>" + (kgC() ? kgLvHtml("kgLv") : "") + '</div><span class="talhint">' + t("tal_hint") + "</span></div>";
+      '<button type="button" class="lnk" data-clreset="1">' + t("tal_reset") + '</button><button type="button" class="lnk" data-copyany="' + esc(clHash()) + '" title="' + t("copy_link") + '">' + t("copy_link") + "</button>" + (kgC() ? kgLvHtml("kgLv") : "") + '</div><span class="talhint">' + talHint() + "</span></div>";
     return '<div class="talpanel cltal cls-' + clSel + '"><div class="talwrap">' + head + '<div class="ttrees">' + tc.c.trees.map(function (tr, ti) { return talTreeHtml(tr, ti, clRanks, true); }).join("") + "</div></div></div>";
   }
   function clTalClick(id, remove) {
@@ -10708,7 +10734,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     n.req.forEach(function (rid) { var r = talById(tc.c, rid); if (r && (ranks[rid] || 0) < r.n.max) h += '<div class="ln"><span class="neg">' + t("tal_req", r.n.max, esc(r.n.name)) + "</span></div>"; });
     h += '<div class="ln"><span class="tipy">' + esc(n.desc[Math.max(0, rk - 1)] || "") + "</span></div>";
     if (rk > 0 && rk < n.max) h += '<div class="ln"><span>' + t("tal_next") + '</span></div><div class="ln"><span class="tipy">' + esc(n.desc[rk] || "") + "</span></div>";
-    h += '<div class="ln"><span class="dim">' + t("tal_hint") + "</span></div>";
+    h += '<div class="ln"><span class="dim">' + talHint() + "</span></div>";
     return h;
   }
   // Högerrutan
