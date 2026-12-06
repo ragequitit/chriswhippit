@@ -1,26 +1,26 @@
 {
- "t": "2026-12-06T02:16:09.846Z",
+ "t": "2026-12-06T10:49:53.517Z",
  "videos": [
+  {
+   "id": "ZcQZb-482nQ",
+   "title": "GTA 6 #11: JAGAR TRÄSKMONSTRET i Grand Theft Auto VI",
+   "channel": "ChrisWhippit",
+   "handle": "@chriswhippit",
+   "at": "2026-12-06T05:30:35Z"
+  },
+  {
+   "id": "SaXCA2Dgbec",
+   "title": "Whippit och Mammaspelar gör BARN i Minecraft",
+   "channel": "Whippit",
+   "handle": "@whippitextra",
+   "at": "2026-12-05T05:30:28Z"
+  },
   {
    "id": "rbNuJgzDPfA",
    "title": "GTA 6 #10: VI HÄMTAR LUCIA i fängelset i Grand Theft Auto VI",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
    "at": "2026-12-05T05:30:31Z"
-  },
-  {
-   "id": "SeH8DifBk44",
-   "title": "DET BRINNER, JNX i Minecraft med Jnx",
-   "channel": "Whippit",
-   "handle": "@whippitextra",
-   "at": "2026-12-04T05:30:19Z"
-  },
-  {
-   "id": "J-A-roWLC3o",
-   "title": "JAG FICK GULDBLOCKET i How They Built the Pyramids med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-04T05:30:01Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -30,15 +30,15 @@
    "at": "2026-10-10T04:30:24Z"
   },
   {
-   "id": "SaXCA2Dgbec",
-   "title": "Whippit och Mammaspelar gör BARN i Minecraft",
+   "id": "-SHono0eEXU",
+   "title": "VEM CRAFTAR FÖRST? i Minecraft med Mammaspelar och Pappaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-05T05:30:28Z"
+   "at": "2026-12-06T05:30:09Z"
   }
  ],
  "counts": {
-  "chriswhippit": 4663,
+  "chriswhippit": 4664,
   "whippitsson": 534,
   "figgwhipp": 2849,
   "whippitextra": 170
@@ -87,6 +87,12 @@
  },
  "seriesVids": {
   "minecraft": [
+   {
+    "id": "-SHono0eEXU",
+    "title": "VEM CRAFTAR FÖRST? i Minecraft med Mammaspelar och Pappaspelar",
+    "at": "2026-12-06T05:30:09Z",
+    "list": ""
+   },
    {
     "id": "SaXCA2Dgbec",
     "title": "Whippit och Mammaspelar gör BARN i Minecraft",
@@ -152,15 +158,15 @@
     "title": "SHULKER FARM i THE END i Minecraft med Pappaspelar",
     "at": "2026-11-24T05:30:18Z",
     "list": ""
-   },
-   {
-    "id": "mWPElAk6lAg",
-    "title": "Vi BOTAR en zombie i Minecraft med Mammaspelar",
-    "at": "2026-11-23T05:30:03Z",
-    "list": ""
    }
   ],
   "gta-5": [
+   {
+    "id": "ZcQZb-482nQ",
+    "title": "GTA 6 #11: JAGAR TRÄSKMONSTRET i Grand Theft Auto VI",
+    "at": "2026-12-06T05:30:35Z",
+    "list": ""
+   },
    {
     "id": "rbNuJgzDPfA",
     "title": "GTA 6 #10: VI HÄMTAR LUCIA i fängelset i Grand Theft Auto VI",
@@ -225,12 +231,6 @@
     "id": "pJp3hJT1Y3k",
     "title": "PIMPAR NYA SUPERBILEN TURISMO OMAGGIO FÖR 4 MILJONER I GTA 5",
     "at": "2023-12-23T08:00:24Z",
-    "list": "PLpinm9x4zUokXmRLV02nlqJUlFDnRn9vB"
-   },
-   {
-    "id": "W-8nQvhgVWQ",
-    "title": "GTA 5 UPDATE & CHOP SHOP DLC - 7 MILJONER FÖR NY BIL OCH SALVAGE-YARD",
-    "at": "2023-12-20T05:00:18Z",
     "list": "PLpinm9x4zUokXmRLV02nlqJUlFDnRn9vB"
    }
   ],
@@ -544,9 +544,9 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244777000,
-   "avgViews": 6200,
-   "avgSample": 9,
+   "views": 244790000,
+   "avgViews": 6100,
+   "avgSample": 10,
    "uploads30": 50
   },
   "whippitsson": {
@@ -556,13 +556,13 @@
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97290000,
+   "views": 97292000,
    "avgViews": 0,
    "avgSample": 0,
    "uploads30": 1
   },
   "whippitextra": {
-   "views": 353000,
+   "views": 355000,
    "avgViews": 1300,
    "avgSample": 12,
    "uploads30": 50
