@@ -1,5 +1,5 @@
 {
- "t": "2026-12-06T10:49:53.517Z",
+ "t": "2026-12-06T19:14:02.356Z",
  "videos": [
   {
    "id": "ZcQZb-482nQ",
@@ -38,10 +38,10 @@
   }
  ],
  "counts": {
-  "chriswhippit": 4664,
+  "chriswhippit": 4667,
   "whippitsson": 534,
-  "figgwhipp": 2849,
-  "whippitextra": 170
+  "figgwhipp": 2852,
+  "whippitextra": 171
  },
  "subs": {
   "chriswhippit": 299000,
@@ -204,12 +204,6 @@
     "list": ""
    },
    {
-    "id": "pK3_kPNOdv4",
-    "title": "GTA 6 #4: Dyker efter GULDSKATTER i havet",
-    "at": "2026-11-22T05:30:17Z",
-    "list": ""
-   },
-   {
     "id": "EPaaedOzFYs",
     "title": "GTA 5 *JUL-UPDATE* SÅ FÅR NI 125'000 SNABBT & GRATIS",
     "at": "2023-12-29T08:00:07Z",
@@ -231,6 +225,12 @@
     "id": "pJp3hJT1Y3k",
     "title": "PIMPAR NYA SUPERBILEN TURISMO OMAGGIO FÖR 4 MILJONER I GTA 5",
     "at": "2023-12-23T08:00:24Z",
+    "list": "PLpinm9x4zUokXmRLV02nlqJUlFDnRn9vB"
+   },
+   {
+    "id": "W-8nQvhgVWQ",
+    "title": "GTA 5 UPDATE & CHOP SHOP DLC - 7 MILJONER FÖR NY BIL OCH SALVAGE-YARD",
+    "at": "2023-12-20T05:00:18Z",
     "list": "PLpinm9x4zUokXmRLV02nlqJUlFDnRn9vB"
    }
   ],
@@ -544,9 +544,9 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244790000,
-   "avgViews": 6100,
-   "avgSample": 10,
+   "views": 244796000,
+   "avgViews": 5800,
+   "avgSample": 9,
    "uploads30": 50
   },
   "whippitsson": {
@@ -556,10 +556,10 @@
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97292000,
+   "views": 97294000,
    "avgViews": 0,
    "avgSample": 0,
-   "uploads30": 1
+   "uploads30": 4
   },
   "whippitextra": {
    "views": 355000,
