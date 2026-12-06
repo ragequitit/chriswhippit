@@ -1574,7 +1574,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
    (data-sx). ≤ 760 px dessutom: kant till kant, sidhuvudet i två rader (Style-valet i sidfoten), flikarna med ikon över
    text, klickytor minst 44 px. ≤ 520 px: kolumner som inte ryms döljs. Granskning 2026-11-21: nio granskare. */
 .mbar, .mwatch, #ahsub .sh, .mlbsel { display: none; }
-/* spelstats som hopfällbar sektion (bara på touch/mobil, mobStats i JS) */
+/* spelstats som hopfällbar sektion i varans och receptets ruta (mobStats i JS): hopfälld på touch/mobil, öppen på dator */
+#mstats:empty { display: none; }
 .mstats { margin: 0; } .mstats > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 40px; font-family: var(--display); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
 .mstats > summary::-webkit-details-marker { display: none; }
 .mstats > summary::before { content: "›"; font-size: 20px; line-height: 1; transition: transform .15s; } .mstats[open] > summary::before { transform: rotate(90deg); }
@@ -6561,9 +6562,29 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   // ikonerna (tips/<id % 100>.json, från Wowhead via build.js); utan ikoner (Claude-sidan) finns ingen tooltip.
   var TIP_BASE = ICON_BASE ? ICON_BASE.replace(/icons\/$/, "tips/") : "";
   var tipBox = null, tipFiles = {}, tipId = 0, tipX = 0, tipY = 0, NOHOVER = window.matchMedia("(hover: none)");
-  function mobStats(id) {   // touch/mobil (Joakim 2026-11-21): tooltipens stats (rustning, skada, kravnivå) som hopfällbar sektion i rutan
-    if (!$("mstats") || !TIP_BASE) return;
-    tipFile(id % 100).then(function (m) { var h = m && m[id], b = $("mstats"); if (b && h && selId === id) b.innerHTML = '<details class="mstats"><summary>' + t("m_stats") + '</summary><div class="wtip inl">' + h + "</div></details>"; });
+  // Tooltipens stats (rustning, skada, effekter, kravnivå) som sektion i varans och receptets ruta. Touch/mobil (Joakim
+  // 2026-11-21): hopfälld. Dator (Joakim 2026-12-06: "kan inte se vad den har för abilities och stats"): öppen, utan
+  // namnraden och Sell Price som redan står i rutan, och inte alls när bara "Crafting Reagent" blir kvar.
+  function statsTrim(h) {
+    var d = document.createElement("div");
+    d.innerHTML = h;
+    var ln = d.querySelectorAll(".ln");
+    if (ln.length && ln[0].querySelector("b")) ln[0].remove();
+    for (var i = 1; i < ln.length; i++) if (/^Sell Price:/.test(ln[i].textContent)) ln[i].remove();
+    var left = d.querySelectorAll(".ln");
+    if (!left.length || (left.length === 1 && /^(Crafting Reagent|Requires Level \d+)$/.test(left[0].textContent.trim()))) return "";
+    return d.innerHTML;
+  }
+  function mobStats(id) {
+    var b = $("mstats");
+    if (!b || !TIP_BASE) return;
+    b.setAttribute("data-for", id);
+    tipFile(id % 100).then(function (m) {
+      var h = m && m[id], b = $("mstats"), touch = MOB.matches || NOHOVER.matches;
+      if (!b || !h || +b.getAttribute("data-for") !== id) return;
+      if (!touch) h = statsTrim(h);
+      if (h) b.innerHTML = '<details class="mstats"' + (touch ? "" : " open") + "><summary>" + t("m_stats") + '</summary><div class="wtip inl">' + h + "</div></details>";
+    });
   }
   function tipFile(n) {
     if (!tipFiles[n]) tipFiles[n] = fetch(TIP_BASE + n + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
@@ -7094,7 +7115,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     return       '<div class="strip"><button class="lnk" type="button" data-copyr="' + r.rid + '" title="' + t("copy_link") + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 9.5l3-3M5 11l-1 1a2.5 2.5 0 01-3.5-3.5l2-2A2.5 2.5 0 016 6M11 5l1-1a2.5 2.5 0 013.5 3.5l-2 2A2.5 2.5 0 0110 10"/></svg>' + t("copy_link") + "</button>" +
       (out ? '<button class="lnk" type="button" data-upgo="' + rc.item + '" title="' + esc(t("rec_graph_tip")) + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 14.5h13M3 11l3.5-4 3 2.5L14 4"/></svg>' + t("rec_graph") + "</button>" : "") +
       (out ? iconHtml(out, true) : "") + '<h2 data-tip="' + rc.item + '" class="' + qcls(q) + '">' + (out ? '<a class="wh rgo" href="#item=' + rc.item + '" data-upgo="' + rc.item + '">' + esc(rc.name) + "</a>" : esc(rc.name)) + "</h2><small>" + esc(RECEPT.profs[rc.prof]) + " · " + (rc.skill ? t("requires", rc.skill + " (" + tierName(rc.skill) + ")") : esc(rc.cat || "") + " · " + t("skill_unknown")) + (learn ? " · " + esc(learn) : "") + "</small></div>" +
-      '<dl class="facts">' + facts + "</dl>" +
+      '<dl class="facts">' + facts + "</dl>" + (rc.item ? '<div id="mstats"></div>' : "") +
       (r.miss ? '<div class="note">' + t("missing_n", r.miss) + "</div>" : "") + (!r.sell ? '<div class="note">' + t("not_on_ah") + "</div>" : "") +
       '<div><div class="h3row"><h3>' + t("reagents") + "</h3>" + starAll + '</div><div class="scroll"><table class="steps reag"><thead><tr><th></th><th style="text-align:left">' + t("reagents") + "</th><th>" + t("col_qty_s") + "</th><th>" + t("col_each") + "</th><th>" + t("col_total") + "</th></tr></thead><tbody>" + reag + "</tbody></table></div></div>" +
       "<div><h3>" + t(onlyDrop ? "src_h_drop" : "src_h") + "</h3>" + (srcs ? '<dl class="srcs">' + srcs + "</dl>" : '<div class="note">' + t("src_none") + "</div>") + "</div>";   // källorna står i About
@@ -7108,6 +7129,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var trs = $("rows").children;
     for (var j = 0; j < trs.length; j++) { if (+trs[j].dataset.rid === rid) trs[j].setAttribute("aria-selected", "true"); else trs[j].removeAttribute("aria-selected"); }
     $("detail").innerHTML = recipeHtml(r);
+    if (r.rc.item) mobStats(r.rc.item);
     if (scroll && window.matchMedia("(max-width: 1100px)").matches) $("tabItem").scrollIntoView({ block: "start", behavior: "smooth" });
   }
   // Vald kategori i adressen (buggjakt 2026-11-20): bakåt till en vara eller ett recept visar samma lista som när den valdes.
@@ -7141,7 +7163,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     $("detail").innerHTML =
       '<div class="strip">' + starHtml(r.id, t(watched(r.id) ? "star_lbl_on" : "star_lbl_add")) +
       '<button class="lnk" type="button" data-copy="' + r.id + '" title="' + t("copy_link") + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 9.5l3-3M5 11l-1 1a2.5 2.5 0 01-3.5-3.5l2-2A2.5 2.5 0 016 6M11 5l1-1a2.5 2.5 0 013.5 3.5l-2 2A2.5 2.5 0 0110 10"/></svg>' + t("copy_link") + "</button>" + iconHtml(r, true) + '<h2 data-tip="' + r.id + '" class="' + qcls(r.q) + '">' + name + "</h2><small>" + t("item_n", r.id) + "</small></div>" +
-      '<dl class="facts">' + facts + "</dl>" + (MOB.matches || NOHOVER.matches ? '<div id="mstats"></div>' : "") + '<div id="ndfarm" style="display:contents"></div>' +
+      '<dl class="facts">' + facts + '</dl><div id="mstats"></div><div id="ndfarm" style="display:contents"></div>' +
       '<div><h3 class="row">' + t("per_scan") + rangeHtml() + '</h3><div id="chartBox"><div class="note">' + t("hist_loading") + "</div></div>" +
       '<div class="legend"><span><i style="background:#d6a83b"></i>' + t("col_min") + '</span><span><i style="background:#7ea2d6"></i>' + t("lg_qty") + "</span></div>" +
       '<div class="read" id="read">' + t("hover") + "</div></div>" +
