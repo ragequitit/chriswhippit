@@ -1,6 +1,13 @@
 {
- "t": "2026-12-06T19:14:02.356Z",
+ "t": "2026-12-07T10:29:42.788Z",
  "videos": [
+  {
+   "id": "UkFAznr3go4",
+   "title": "VÅR FÖRSTA IRON FARM i Minecraft med Mammaspelar",
+   "channel": "Whippit",
+   "handle": "@whippitextra",
+   "at": "2026-12-07T05:30:39Z"
+  },
   {
    "id": "ZcQZb-482nQ",
    "title": "GTA 6 #11: JAGAR TRÄSKMONSTRET i Grand Theft Auto VI",
@@ -9,18 +16,11 @@
    "at": "2026-12-06T05:30:35Z"
   },
   {
-   "id": "SaXCA2Dgbec",
-   "title": "Whippit och Mammaspelar gör BARN i Minecraft",
-   "channel": "Whippit",
-   "handle": "@whippitextra",
-   "at": "2026-12-05T05:30:28Z"
-  },
-  {
-   "id": "rbNuJgzDPfA",
-   "title": "GTA 6 #10: VI HÄMTAR LUCIA i fängelset i Grand Theft Auto VI",
+   "id": "VhxIwEfCeek",
+   "title": "Vi kommer SÅ HÖGT UPP i Brick by Brick med UfoSXM",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
-   "at": "2026-12-05T05:30:31Z"
+   "at": "2026-12-07T05:30:13Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -88,6 +88,12 @@
  "seriesVids": {
   "minecraft": [
    {
+    "id": "UkFAznr3go4",
+    "title": "VÅR FÖRSTA IRON FARM i Minecraft med Mammaspelar",
+    "at": "2026-12-07T05:30:39Z",
+    "list": ""
+   },
+   {
     "id": "-SHono0eEXU",
     "title": "VEM CRAFTAR FÖRST? i Minecraft med Mammaspelar och Pappaspelar",
     "at": "2026-12-06T05:30:09Z",
@@ -151,12 +157,6 @@
     "id": "m8svh01CPsY",
     "title": "PAPPA DÖR 8 GÅNGER i Minecraft med Pappaspelar",
     "at": "2026-11-25T05:30:10Z",
-    "list": ""
-   },
-   {
-    "id": "hFEn2PaiK8I",
-    "title": "SHULKER FARM i THE END i Minecraft med Pappaspelar",
-    "at": "2026-11-24T05:30:18Z",
     "list": ""
    }
   ],
@@ -544,26 +544,26 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244796000,
-   "avgViews": 5800,
-   "avgSample": 9,
+   "views": 244810000,
+   "avgViews": 5600,
+   "avgSample": 10,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50384000,
+   "views": 50385000,
    "avgViews": 20000,
    "avgSample": 5,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97294000,
+   "views": 97297000,
    "avgViews": 0,
    "avgSample": 0,
    "uploads30": 4
   },
   "whippitextra": {
    "views": 355000,
-   "avgViews": 1300,
+   "avgViews": 1400,
    "avgSample": 12,
    "uploads30": 50
   }
