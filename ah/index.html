@@ -6970,7 +6970,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var mx = L + (m - t0) / span * (W - L - R);
       var dd = new Date(m * 1000), mid = !hours || dd.getHours() === 0;
       s += '<line x1="' + mx + '" x2="' + mx + '" y1="' + TOP + '" y2="' + (QY + QH) + '" stroke="#2a313b" stroke-width="1"' + (mid ? ' stroke-dasharray="2 3"' : ' stroke-opacity=".5"') + "/>";
-      if (mx - lastX > 40 && mx + 3 + 54 <= W) {
+      if (mx - lastX > 62 && mx + 3 + 54 <= W) {
         var lbl = hours ? (dd.getHours() < 10 ? "0" : "") + dd.getHours() + ":00" : dd.getDate() + "/" + (dd.getMonth() + 1);
         s += '<text x="' + (mx + 3) + '" y="' + (H - 4) + '" font-size="19" font-weight="600" fill="#b9aea1">' + lbl + "</text>";
         lastX = mx;
@@ -7030,6 +7030,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var gw = (W - L - R) / Math.max(days.length, 4);
     var bw = Math.min(22, Math.floor((gw - 10) / 2));
     var x0 = L + ((W - L - R) - days.length * gw) / 2;
+    var lblStep = Math.max(1, Math.ceil(62 / gw));
     var s = '<svg class="chart chart2" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + t("dayday") + '">';
     [maxP / 2, maxP].forEach(function (p) {
       var yy = BASE - p / maxP * BH;
@@ -7042,8 +7043,12 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var hm = dd.m ? Math.max(1, dd.m / maxP * BH) : 0, he = dd.e ? Math.max(1, dd.e / maxP * BH) : 0;
       if (hm) s += '<rect x="' + (cx - bw - 1) + '" y="' + (BASE - hm) + '" width="' + bw + '" height="' + hm + '" fill="#d6a83b" fill-opacity=".9"/>';
       if (he) s += '<rect x="' + (cx + 1) + '" y="' + (BASE - he) + '" width="' + bw + '" height="' + he + '" fill="#a1a1a1" fill-opacity=".9"/>';
-      var label = (dd.key % 100) + "/" + Math.floor(dd.key / 100 % 100);
-      s += '<text x="' + cx + '" y="' + (H - 4) + '" text-anchor="middle" font-size="19" font-weight="600" fill="#b9aea1">' + label + "</text>";
+      // Datum under staplarna: så glest att de inte går i varandra ("30/11" är ca 55 bred), räknat bakifrån så att
+      // senaste dagen alltid har sitt datum. Hover visar ändå varje dag.
+      if ((days.length - 1 - n) % lblStep === 0) {
+        var label = (dd.key % 100) + "/" + Math.floor(dd.key / 100 % 100);
+        s += '<text x="' + Math.min(cx, W - 29) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="19" font-weight="600" fill="#b9aea1">' + label + "</text>";
+      }
       s += '<rect class="dhit" data-n="' + n + '" x="' + (x0 + n * gw) + '" y="' + TOP + '" width="' + gw + '" height="' + (BASE - TOP) + '" fill="transparent"/>';
     });
     return s + "</svg>";
@@ -10008,7 +10013,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     for (var m = d.getTime() / 1000; m < t1; m += stepS) {
       var mx = x(m), dd = new Date(m * 1000), mid = !hours || dd.getHours() === 0;
       s += '<line x1="' + mx + '" x2="' + mx + '" y1="' + TOP + '" y2="' + (TOP + PH) + '" stroke="#2a313b" stroke-width="1"' + (mid ? ' stroke-dasharray="2 3"' : ' stroke-opacity=".5"') + "/>";
-      if (mx - lastX > 40 && mx + 3 + 54 <= W) {
+      if (mx - lastX > 62 && mx + 3 + 54 <= W) {
         s += '<text x="' + (mx + 3) + '" y="' + (H - 4) + '" font-size="19" font-weight="600" fill="#b9aea1">' + (hours ? (dd.getHours() < 10 ? "0" : "") + dd.getHours() + ":00" : dd.getDate() + "/" + (dd.getMonth() + 1)) + "</text>";
         lastX = mx;
       }
@@ -10073,7 +10078,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         var hh = v[bi] ? Math.max(1, Math.min(v[bi], maxP) / maxP * BH) : 0;
         if (hh) s += '<rect x="' + (cx - 1.5 * bw - 1 + f * (bw + 1)).toFixed(1) + '" y="' + (BASE - hh) + '" width="' + bw + '" height="' + hh + '" fill="' + FX_COL[f] + '" fill-opacity=".9"/>';
       });
-      if (cx - lastX > 44) { s += '<text x="' + cx + '" y="' + (H - 4) + '" text-anchor="middle" font-size="19" font-weight="600" fill="#b9aea1">' + (dd.key % 100) + "/" + Math.floor(dd.key / 100 % 100) + "</text>"; lastX = cx; }
+      if (cx - lastX > 62) { s += '<text x="' + cx + '" y="' + (H - 4) + '" text-anchor="middle" font-size="19" font-weight="600" fill="#b9aea1">' + (dd.key % 100) + "/" + Math.floor(dd.key / 100 % 100) + "</text>"; lastX = cx; }
       s += '<rect class="dhit" data-n="' + n + '" x="' + (x0 + n * gw) + '" y="' + TOP + '" width="' + gw + '" height="' + (BASE - TOP) + '" fill="transparent"/>';
     });
     return s + "</svg>";
