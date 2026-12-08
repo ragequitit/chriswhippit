@@ -1,12 +1,12 @@
 {
- "t": "2026-12-08T00:00:15.506Z",
+ "t": "2026-12-08T10:50:37.268Z",
  "videos": [
   {
-   "id": "UkFAznr3go4",
-   "title": "VÅR FÖRSTA IRON FARM i Minecraft med Mammaspelar",
-   "channel": "Whippit",
-   "handle": "@whippitextra",
-   "at": "2026-12-07T05:30:39Z"
+   "id": "PLR_LMz7w_o",
+   "title": "HELT AUTOMATISKT i How They Built the Pyramids med UfoSXM",
+   "channel": "ChrisWhippit",
+   "handle": "@chriswhippit",
+   "at": "2026-12-08T05:30:06Z"
   },
   {
    "id": "ZcQZb-482nQ",
@@ -30,11 +30,11 @@
    "at": "2026-10-10T04:30:24Z"
   },
   {
-   "id": "-SHono0eEXU",
-   "title": "VEM CRAFTAR FÖRST? i Minecraft med Mammaspelar och Pappaspelar",
+   "id": "UkFAznr3go4",
+   "title": "VÅR FÖRSTA IRON FARM i Minecraft med Mammaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-06T05:30:09Z"
+   "at": "2026-12-07T05:30:39Z"
   }
  ],
  "counts": {
@@ -544,9 +544,9 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244816000,
-   "avgViews": 5100,
-   "avgSample": 9,
+   "views": 244825000,
+   "avgViews": 5200,
+   "avgSample": 10,
    "uploads30": 50
   },
   "whippitsson": {
@@ -556,15 +556,15 @@
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97299000,
+   "views": 97301000,
    "avgViews": 0,
    "avgSample": 0,
    "uploads30": 7
   },
   "whippitextra": {
-   "views": 358000,
-   "avgViews": 1300,
-   "avgSample": 11,
+   "views": 359000,
+   "avgViews": 1400,
+   "avgSample": 12,
    "uploads30": 50
   }
  }
