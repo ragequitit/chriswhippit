@@ -1,6 +1,13 @@
 {
- "t": "2026-12-09T22:22:29.062Z",
+ "t": "2026-12-10T10:46:36.394Z",
  "videos": [
+  {
+   "id": "H2ck_4lPjYo",
+   "title": "REGNBÅGSBANAN med lucky blocks i Minecraft med Jnx",
+   "channel": "Whippit",
+   "handle": "@whippitextra",
+   "at": "2026-12-10T05:30:27Z"
+  },
   {
    "id": "qt6NJ_13ZW8",
    "title": "HUR KOMMER JAG UPP ur hålet i A Game About Digging A Hole Together med UfoSXM",
@@ -9,18 +16,11 @@
    "at": "2026-12-09T05:30:08Z"
   },
   {
-   "id": "VhxIwEfCeek",
-   "title": "Vi kommer SÅ HÖGT UPP i Brick by Brick med UfoSXM",
+   "id": "3t04fZSnQgE",
+   "title": "Vi SHREDDAR MILJARDER i Shred A Billion med UfoSXM",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
-   "at": "2026-12-07T05:30:13Z"
-  },
-  {
-   "id": "PLR_LMz7w_o",
-   "title": "HELT AUTOMATISKT i How They Built the Pyramids med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-08T05:30:06Z"
+   "at": "2026-12-10T05:30:27Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -88,6 +88,12 @@
  "seriesVids": {
   "minecraft": [
    {
+    "id": "H2ck_4lPjYo",
+    "title": "REGNBÅGSBANAN med lucky blocks i Minecraft med Jnx",
+    "at": "2026-12-10T05:30:27Z",
+    "list": ""
+   },
+   {
     "id": "UkFAznr3go4",
     "title": "VÅR FÖRSTA IRON FARM i Minecraft med Mammaspelar",
     "at": "2026-12-07T05:30:39Z",
@@ -152,12 +158,6 @@
     "title": "DET ÄR EN GROP i Minecraft med Mammaspelar och Pappaspelar",
     "at": "2026-11-26T05:30:33Z",
     "list": ""
-   },
-   {
-    "id": "m8svh01CPsY",
-    "title": "PAPPA DÖR 8 GÅNGER i Minecraft med Pappaspelar",
-    "at": "2026-11-25T05:30:10Z",
-    "list": ""
    }
   ],
   "gta-5": [
@@ -183,12 +183,6 @@
     "id": "WRTBcQNjn-c",
     "title": "GTA 6 #8: Vi spelar ETT SPEL I SPELET i Grand Theft Auto VI",
     "at": "2026-11-27T16:00:21Z",
-    "list": ""
-   },
-   {
-    "id": "MzEioHgEmsA",
-    "title": "GTA 6 #7: Vi skaffar vårt första vapen",
-    "at": "2026-11-25T05:30:32Z",
     "list": ""
    },
    {
@@ -231,6 +225,12 @@
     "id": "pTPbmnXIQ_c",
     "title": "EMIL FLYGER RÄTT UT FRÅN RACET | GTA V med Sowi & figgehn",
     "at": "2023-08-21T04:00:32Z",
+    "list": "PLpinm9x4zUokXmRLV02nlqJUlFDnRn9vB"
+   },
+   {
+    "id": "wxyFr079LtM",
+    "title": "WHIPPIT SKRATTAR ÅT FIGGEHN MEN KÖR FEL SJÄLV | GTA V med Sowi",
+    "at": "2023-08-12T07:00:34Z",
     "list": "PLpinm9x4zUokXmRLV02nlqJUlFDnRn9vB"
    }
   ],
@@ -544,8 +544,8 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244848000,
-   "avgViews": 5100,
+   "views": 244858000,
+   "avgViews": 4600,
    "avgSample": 9,
    "uploads30": 50
   },
@@ -556,13 +556,13 @@
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97306000,
+   "views": 97308000,
    "avgViews": 0,
    "avgSample": 0,
    "uploads30": 13
   },
   "whippitextra": {
-   "views": 366000,
+   "views": 368000,
    "avgViews": 1400,
    "avgSample": 12,
    "uploads30": 50
