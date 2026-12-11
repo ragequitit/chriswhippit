@@ -790,6 +790,7 @@ td.nm, .watch td:first-child { text-align: left; white-space: nowrap; max-width:
 .qplayer .chip { justify-self: start; padding-left: 0; }
 #list tr.qdone td { opacity: .5; } .qok { color: var(--green); font-weight: 700; font-size: 15px; }
 .wtip .tipy { color: #ffd100; }
+.wtip .cltip .ln { display: flex; } .wtip .cltip .clic { width: 18px; height: 18px; border-radius: 3px; vertical-align: -4px; margin-right: 6px; } .wtip .cltip .tipy { white-space: pre-line; max-width: 300px; margin-top: 4px; }
 .tag.el { color: #f0a040; border-color: rgba(240, 160, 64, .55); }
 #list tr.bosshd td { text-align: left; padding-top: 14px; padding-bottom: 6px; border-bottom: 1px solid var(--bronze); color: var(--gold); font-family: var(--display); font-size: 14.5px; background: none; cursor: default; }
 #list tr.fvhd td { text-align: left; padding: 6px 8px 4px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--green); background: none; cursor: default; }
@@ -2025,8 +2026,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   window.addEventListener("popstate", function () { mobPopHash = location.hash; });
   window.addEventListener("popstate", function (e) {
     // Steg utan position (en vanlig #-länk eller adress inskriven för hand) är ett nytt steg framåt: det får nästa position.
-    var si = e.state && e.state.i;
-    if (typeof si === "number") { navPos = si; if (si > navMax) navMax = si; }
+    var si = e.state && e.state.i, fresh = typeof si !== "number";   // fresh: en klickad #-länk (startsidans kort), inte bakåt/framåt
+    if (!fresh) { navPos = si; if (si > navMax) navMax = si; }
     else { navPos++; navMax = navPos; try { history.replaceState({ i: navPos }, ""); } catch (e2) {} }
     navDraw();
     if (location.hash === "#about") { aboutOpen(); return; }
@@ -2041,7 +2042,9 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     // Marknaden följer med bakåt/framåt (buggjakt 2026-11-20): adresser för varor, recept och handel bär &m= (saknas = EU PvP Horde).
     var mkN = /^#(item|recipe|fx|de|gather|skillup)=|^#(farm|fish)(?:[=&]|$)|^#tab=(ah|tr|cr|fx|de)\b/.test(location.hash) ? (+hashParams().m || 113) : 0;
     if (mkN && mkN !== house && mkHas(mkN)) { switchHouse(mkN, true); return; }
-    load(D, false, true);
+    // En klickad länk (Rising right now, Most traded ... Joakim 2026-12-08: "då vill jag komma dit direkt") ritas som en
+    // adress man kommer till utifrån: varan söks fram och visas i rutan. Bakåt/framåt behåller kategori och sökning.
+    load(D, false, !fresh);
   });
   var HP0 = hashParams();
   // Alla marknader (markets.js, 2026-11-18): EU = Blizzards hus-id, US 1000+, KR 2000+, TW 3000+. Trion per realmtyp
@@ -2223,7 +2226,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       hu_speed_note: "A tamed pet keeps its attack speed: 1.0–1.3 is fast, 2.0 is normal. Health, damage and armor come from the family.",
       eko_h: "Gold on the auction house", eko_listed: "Listed right now", eko_day: "Sold per day", eko_week: "vs 7 days ago", eko_days: "%1 days of data", eko_loading: "Loading…",
       eko_note: "Listed = market price × quantity on the auction house right now. Sold per day = estimated sales × market price. Real gold on the server cannot be measured; the auction house is the best proxy.",
-      lb_gath: "Professions", lb_pve: "PvE", lb_pve_kills: "Most kills", lb_pve_creat: "Creatures killed", lb_pve_dg: "Dungeons entered", lb_pve_raid: "Raids entered", lb_pve_q: "Quests completed", lb_pve_deaths: "Most deaths", lb_pve_crit: "Critters killed",
+      lb_gath: "Professions", lb_pve: "PvE", lb_pve_kills: "Most kills", lb_pve_creat: "Creatures killed", lb_pve_dg: "Dungeons entered", lb_pve_raid: "Raids entered", lb_pve_raidboss: "Raid bosses killed", lb_pve_raid_note: "20- and 40-player raids only: the game counts Upper Blackrock Spire and Forever's 10-player dungeons as raids too. Counted from the next catalog fetch.", lb_pve_raidboss_note: "Different raid bosses killed; the small number is kills on the final boss.", lb_pve_q: "Quests completed", lb_pve_deaths: "Most deaths", lb_pve_crit: "Critters killed",
       lb_pve_note: "From Blizzard's character statistics, fetched for level 60s once a week.",
       lb_pvp: "PvP", lb_pvp_bg: "Battlegrounds played", lb_pvp_bgw: "Battlegrounds won", lb_pvp_bgs: "Battlegrounds", lb_bg_all: "All battlegrounds", lb_bg_w: "Wins", lb_bg_p: "Played", lb_bg_r: "Win rate", lb_bg_wins: "Wins: %1",
       lb_bg_note: "Wins and games per battleground from Blizzard's PvP summary, for every player in the catalog. Ties: higher win rate first. Players are being filled in over the next few nights, most honorable kills first.", lb_pvp_kb: "Killing blows", lb_pvp_wkb: "World killing blows", lb_pvp_whk: "World honorable kills", lb_pvp_duel: "Duels won",
@@ -2986,12 +2989,25 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   }
   // Spelarens placeringar på topplistorna (Joakim 2026-11-19): en rad per lista, liten text, klick öppnar listan. Räknas
   // bland alla i katalogen (båda sidor, alla realms) med samma sortering som listorna (värde, sedan level, sedan ilvl).
+  // PvE-värdet per lista: 7 = kills per död (minst 1000 kills), 3 = raider (bara spelare hämtade med den nya räkningen, gv 4,
+  // annars 0: siffran var 10-mannainstanser), 8 = olika raidbossar dödade ur bk (Raid bosses killed, Joakim 2026-12-11).
+  var RAID_INST = null;   // byggs vid första anropet: LB_BOSSES står längre ner i filen
+  function raidInst() { if (!RAID_INST) { RAID_INST = { "Barrow Deeps": 1, "Hyjal Summit": 1, "Mount Hyjal": 1, "Naxxramas": 1 }; LB_BOSSES.forEach(function (r) { RAID_INST[r[0]] = 1; }); } return RAID_INST; }
+  function raidBosses(p) { var n = 0, R = raidInst(); if (p.bk) for (var k in p.bk) if (R[k]) n += p.bk[k][0] || 0; return n; }
+  function raidFinal(p) { var n = 0, R = raidInst(); if (p.bk) for (var k in p.bk) if (R[k]) n += p.bk[k][1] || 0; return n; }
+  function pveVal(p, i) {
+    if (i === 8) return raidBosses(p);
+    if (!p.pve) return 0;
+    if (i === 7) return p.pve[0] >= 1000 ? Math.round(p.pve[0] / Math.max(1, p.pve[5])) : 0;
+    if (i === 3) return (p.gv || 0) >= 4 ? p.pve[3] || 0 : 0;
+    return p.pve[i] || 0;
+  }
   function lbMeDefs() {
-    var pve = ["lb_pve_kills", "lb_pve_creat", "lb_pve_dg", "lb_pve_raid", "lb_pve_q", "lb_pve_deaths", "lb_pve_crit", "lb_pve_kpd"];
+    var pve = ["lb_pve_kills", "lb_pve_creat", "lb_pve_dg", "lb_pve_raid", "lb_pve_q", "lb_pve_deaths", "lb_pve_crit", "lb_pve_kpd", "lb_pve_raidboss"];
     var d = [["ilvl", "", "lb_ilvl", function (p) { return p.il || 0; }], ["ach", "", "lb_ach", function (p) { return p.ap || 0; }]];
     LB_PVP.forEach(function (c) { d.push(["pvp", c[0], c[0] === "bgs" ? function () { return t("lb_bg_wins", t("lb_bg_all")); } : c[1], c[2]]); });
     bgMaps().forEach(function (m) { d.push(["pvp", "bgs:" + m[0], function () { return t("lb_bg_wins", m[1]); }, function (p) { return bgWins(p, String(m[0])); }]); });
-    pve.forEach(function (k, i) { d.push(["pve", i, k, function (p) { if (!p.pve) return 0; return i === 7 ? (p.pve[0] >= 1000 ? Math.round(p.pve[0] / Math.max(1, p.pve[5])) : 0) : p.pve[i] || 0; }]); });
+    pve.forEach(function (k, i) { d.push(["pve", i, k, function (p) { return pveVal(p, i); }]); });
     d.push(["quests", 1, "lb_quests_aband", function (p) { return p.pve ? p.pve[7] || 0 : 0; }]);
     [["lb_travel_fl", 0], ["lb_travel_po", 1], ["lb_travel_su", 2], ["lb_travel_hs", 3]].forEach(function (x) { d.push(["travel", x[1], x[0], function (p) { return p.tr ? p.tr[x[1]] || 0 : 0; }]); });
     [["lb_fish_n", "n", 0], ["lb_fish_k", "k", 1], ["lb_fish_s", "s", 2]].forEach(function (x) { d.push(["fish", x[1], ["lb_fish", x[0]], function (p) { return p.fish ? p.fish[x[2]] || 0 : 0; }]); });
@@ -3007,14 +3023,15 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var L = d.statList || [];
     if (L.length) {
       var pe = [0, 0, 0, 0, 0, 0, 0, 0], pv = [0, 0, 0, 0, 0, 0, 0, 0], tr = [0, 0, 0, 0], fish = [0, 0, 0];
-      var PE = [/^Total kills$/i, /^Creatures killed$/i, /^Total 5-player dungeons entered$/i, /raids entered$/i, /^Quests completed$/i, /^Total deaths$/i, /^Critters killed$/i, /^Quests abandoned$/i];
+      var PE = [/^Total kills$/i, /^Creatures killed$/i, /^Total 5-player dungeons entered$/i, /^Total (?:20|40)-player raids entered$/i, /^Quests completed$/i, /^Total deaths$/i, /^Critters killed$/i, /^Quests abandoned$/i];   // raids: bara 20/40-man, som hamta-katalog.js
       var PV = [/^Battlegrounds played$/i, /^Battlegrounds won$/i, /^Total Killing Blows$/i, /^World Killing Blows$/i, /^Duels won$/i, /^Duels lost$/i, /^World Honorable Kills$/i, /^Battleground Honorable Kills$/i];
       var TR = [/^Flight paths taken$/i, /^Mage Portals taken$/i, /^Summons accepted$/i, /times hearthed$/i];
       L.forEach(function (x) {
         var nm = x[1] || "", q = x[2] || 0;
         if (/^fish(?:es)?\b.*caught/i.test(nm)) fish[0] = q; else if (/different fish/i.test(nm)) fish[1] = q; else if (/^fishing skill/i.test(nm)) fish[2] = q;
-        else { PE.forEach(function (re, i) { if (re.test(nm)) pe[i] = q; }); PV.forEach(function (re, i) { if (re.test(nm)) pv[i] = q; }); TR.forEach(function (re, i) { if (re.test(nm)) tr[i] = q; }); }
+        else { PE.forEach(function (re, i) { if (re.test(nm)) pe[i] = (i === 3 ? pe[i] : 0) + q; }); PV.forEach(function (re, i) { if (re.test(nm)) pv[i] = q; }); TR.forEach(function (re, i) { if (re.test(nm)) tr[i] = q; }); }
       });
+      me.gv = 4;   // live-siffran räknar raids på det nya sättet
       var any = function (a) { return a.some(function (v) { return v > 0; }); };
       me.pve = any(pe) ? pe : 0; me.pv2 = any(pv) ? pv : 0; me.tr = any(tr) ? tr : 0; me.fish = any(fish) ? fish : 0;
     }
@@ -6485,7 +6502,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     $("q").placeholder = t("search_ph");   // AH/Trading: en länk eller bakåt hit lämnade förra flikens text kvar
     if (keep && selId && byId[selId]) { select(selId, false); return; }
     var want = +hashParams().item;
-    if (fromNav && want && byId[want]) { catFromHash(hp0, cats.length); drawCats(); refresh(); select(want, true); return; }   // bakåt/framåt: visa varan i kategorin den valdes i, rör inte sökningen
+    if (fromNav && want && byId[want]) { catFromHash(hp0, cats.length); drawCats(); refresh(); select(want, true); showTab("item"); return; }   // bakåt/framåt: visa varan i kategorin den valdes i, rör inte sökningen; fliken Item, inte My list (2026-12-08)
     if (!keep && want && byId[want]) {   // länk till en vara: sök fram den och visa den
       if (hp0.c != null) { catFromHash(hp0, cats.length); drawCats(); }
       query = byId[want].name.toLowerCase(); $("q").value = byId[want].name; qAuto = query; refresh();
@@ -6661,6 +6678,12 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         tipBox.innerHTML = "<div class=\"mtip" + (mbg ? " hasbg" : "") + "\"" + (mbg ? " style=\"--pbg:url(" + esc(mbg) + ")\"" : "") + "><img src=\"" + esc(em.getAttribute("data-mountimg")) + "\" alt=\"\"><b>" + esc(em.getAttribute("data-mountname") || "") + "</b></div>";
         tipBox.hidden = false; placeTip();
         return;
+      }
+      // Klasser: hovra en spellrad = samma innehåll som högerrutan (Joakim 2026-12-11), utan klick.
+      var esp = e.target && e.target.closest && mode === "cl" ? e.target.closest("tr[data-clsp]") : null;
+      if (esp) {
+        var sh = clSpTip(+esp.dataset.clsp);
+        if (sh) { tipId = -1; if (!tipBox) { tipBox = document.createElement("div"); tipBox.className = "wtip"; document.body.appendChild(tipBox); } tipBox.innerHTML = sh; tipBox.hidden = false; placeTip(); return; }
       }
       var ekg = e.target && e.target.closest && mode === "cl" ? e.target.closest("[data-kgtip]") : null;
       if (ekg) {
@@ -9353,7 +9376,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function lbSetSub(b, sv) {
     sv = String(sv);
     if (b === "pvp") { if (sv === "bg" || sv === "bgw") sv = "bgs"; if (LB_PVP.some(function (c) { return c[0] === sv; }) || /^bgs:\d+$/.test(sv)) lbPvp = sv; }
-    else if (b === "pve") { if (+sv >= 0 && +sv <= 7) lbPve = +sv; }
+    else if (b === "pve") { if (+sv >= 0 && +sv <= 8) lbPve = +sv; }   // 8 = Raid bosses killed (2026-12-11)
     else if (b === "quests") lbQuest = +sv || 0; else if (b === "travel") lbTravel = +sv || 0;
     else if (b === "fish") { if (/^[nks]$/.test(sv)) lbFish = sv; }
     else if (b === "prog") lbProg = sv === "raids" ? "raids" : "dungeons";
@@ -9459,16 +9482,16 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         }).join("") + "</tbody></table>" + (gp2.length ? "" : '<div class="note">' + t("lb_prog_none") + "</div>") + '<div class="note">' + t("lb_pve_note") + "</div>";
     } else if (def[0] === "pve") {
       var echip = function (c, i) { return lbSub("data-lbpve", i, lbPve === i, t(c)); };
-      var PVE = ["lb_pve_kills", "lb_pve_creat", "lb_pve_dg", "lb_pve_raid", "lb_pve_q", "lb_pve_deaths", "lb_pve_crit", "lb_pve_kpd"];
-      var pveV = function (p) { return lbPve === 7 ? (p.pve[0] >= 1000 ? Math.round(p.pve[0] / Math.max(1, p.pve[5])) : 0) : p.pve[lbPve]; };
+      var PVE = ["lb_pve_kills", "lb_pve_creat", "lb_pve_dg", "lb_pve_raid", "lb_pve_q", "lb_pve_deaths", "lb_pve_crit", "lb_pve_kpd", "lb_pve_raidboss"];
+      var pveV = function (p) { return pveVal(p, lbPve); };
       lbSubHtml = PVE.map(echip).join("");
-      var ep = KAT.players.filter(function (p) { return faOk(p) && p.pve && pveV(p) > 0; }).sort(function (a, b) { return pveV(b) - pveV(a) || b.pve[0] - a.pve[0]; }).slice(0, 100);
+      var ep = KAT.players.filter(function (p) { return faOk(p) && (p.pve || p.bk) && pveV(p) > 0; }).sort(function (a, b) { return pveV(b) - pveV(a) || (lbPve === 8 ? raidFinal(b) - raidFinal(a) : 0) || (b.pve ? b.pve[0] : 0) - (a.pve ? a.pve[0] : 0); }).slice(0, 100);
       h += '<table class="lbt"><thead><tr><th>#</th><th class="nm">' + t("lb_player") + "</th>" + lbRaceTh() + "<th>" + t("col_lvl") + '</th><th class="hide-s">' + t("lb_guild") + "</th><th>" + t(PVE[lbPve]) + "</th></tr></thead><tbody>" +
         ep.map(function (p, i) {
           var full = p.n + (p.sn ? " " + p.sn : "");
           return '<tr><td class="lbn' + (i < 3 ? " top" + (i + 1) : "") + '">' + (i + 1) + '</td><td class="nm">' + lbIc(p, i < 3 ? i : -1) + '<a href="#player=' + esc(p.s) + '" data-ar="char" data-slug="' + esc(p.s) + '" style="color:' + (CLASS_COL[p.c] || "inherit") + '">' + esc(full) + "</a></td>" + lbRace(p) + "<td>" + p.lv + "</td>" +
-            '<td class="hide-s gl">' + (p.g ? '<a class="dim" href="#guild=' + esc(p.g) + '" data-ar="guild" data-slug="' + esc(p.g) + '">&lt;' + esc(p.gn) + "&gt;</a>" : "") + "</td><td><b>" + num(pveV(p)) + "</b>" + (lbPve === 7 ? ' <small class="dim">' + num(p.pve[0]) + " / " + num(p.pve[5]) + "</small>" : "") + "</td></tr>";
-        }).join("") + "</tbody></table>" + (ep.length ? "" : '<div class="note">' + t("lb_prog_none") + "</div>") + '<div class="note">' + (lbPve === 7 ? t("lb_min_kills") + ". " : "") + t("lb_pve_note") + "</div>";
+            '<td class="hide-s gl">' + (p.g ? '<a class="dim" href="#guild=' + esc(p.g) + '" data-ar="guild" data-slug="' + esc(p.g) + '">&lt;' + esc(p.gn) + "&gt;</a>" : "") + "</td><td><b>" + num(pveV(p)) + "</b>" + (lbPve === 7 ? ' <small class="dim">' + num(p.pve[0]) + " / " + num(p.pve[5]) + "</small>" : lbPve === 8 ? ' <small class="dim">' + num(raidFinal(p)) + "</small>" : "") + "</td></tr>";
+        }).join("") + "</tbody></table>" + (ep.length ? "" : '<div class="note">' + t("lb_prog_none") + "</div>") + '<div class="note">' + (lbPve === 7 ? t("lb_min_kills") + ". " : lbPve === 3 ? t("lb_pve_raid_note") + " " : lbPve === 8 ? t("lb_pve_raidboss_note") + " " : "") + t("lb_pve_note") + "</div>";
     } else if (def[0] === "pvp" && /^bgs/.test(lbPvp)) {
       var bgId = lbPvp.indexOf(":") > 0 ? lbPvp.split(":")[1] : "", maps = bgMaps();
       var bchip = function (k, lbl, ic, n) { return '<button class="cat sub2" type="button" data-lbpvp="' + esc(k) + '" aria-pressed="' + (lbPvp === k) + '">' + (ic ? '<img class="ci" src="' + RICON + ic + '.jpg" alt="" onerror="this.style.visibility=\'hidden\'">' : "") + '<em class="nm">' + lbl + "</em>" + (n != null ? "<span>" + num(n) + "</span>" : "") + "</button>"; };
@@ -10884,6 +10907,24 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var n2 = $("clArmNote"); if (n2) n2.innerHTML = t("cl_load_ok", '<a class="wh" href="#player=' + esc(d.slug) + '" data-ar="char" data-slug="' + esc(d.slug) + '">' + esc(d.name + " " + d.surname) + "</a>", d.level || "", talSummary(d) || "0");
     }).catch(function (e) { var n2 = $("clArmNote"); if (n2) n2.textContent = t(e && e.message === "404" ? "ar_notfound" : "ar_fail"); });
   }
+  // Fakta om en spell (nivå, kostnad, kraft, cast, räckvidd, cooldown, skola): högerrutan och hover-tooltipen visar samma.
+  function clSpFacts(s) {
+    var facts = [[t("col_lvl"), s.l || 1], [t("cl_col_cost"), clCost(s)]];
+    if (s.p && (s.p[0] || s.p[2])) facts.push([t("cl_power"), (s.p[2] ? s.p[2] + "% " : s.p[0] + " ") + esc(s.p[1])]);
+    if (s.ct) facts.push([t("cl_cast"), esc(s.ct)]);
+    if (s.rg) facts.push([t("cl_range"), s.rg + " yd"]);
+    if (s.cd) facts.push([t("cl_cd"), s.cd >= 60 ? (Math.round(s.cd / 6) / 10) + " min" : s.cd + " sec"]);
+    if (s.sc && s.sc !== "Physical") facts.push([t("cl_school"), esc(s.sc)]);
+    return facts;
+  }
+  function clSpTip(id) {
+    var f = clFind(id); if (!f) return "";
+    var s = f.sp, n = clName();
+    var sub = '<span style="color:' + clCol(n) + '">' + n + "</span>" + (f.pet ? " · " + esc(f.pet) : s.ln ? " · " + esc(s.ln) : "") + (s.r ? " · " + t("cl_rank", s.r) : "") + (s.pa ? " · " + t("cl_passive") : "");
+    return '<div class="cltip"><div class="ln"><b>' + clIcon(s) + esc(s.n) + '</b></div><div class="ln c"><span>' + sub + "</span></div>" +
+      clSpFacts(s).map(function (x) { return '<div class="ln"><span class="dim">' + x[0] + '</span><span class="r">' + x[1] + "</span></div>"; }).join("") +
+      (s.d ? '<div class="ln"><span class="tipy">' + esc(s.d) + "</span></div>" : "") + "</div>";
+  }
   function clSpDetail(id) {
     var f = clFind(id); if (!f) { clSp = 0; $("detail").innerHTML = clOverview(); return; }
     var s = f.sp, c = clC(), n = clName();
@@ -10891,12 +10932,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var trs = $("rows").children;
     for (var j = 0; j < trs.length; j++) { if (+trs[j].dataset.clsp === id) trs[j].setAttribute("aria-selected", "true"); else trs[j].removeAttribute("aria-selected"); }
     setHash(clHash());
-    var facts = [[t("col_lvl"), s.l || 1], [t("cl_col_cost"), clCost(s)]];
-    if (s.p && (s.p[0] || s.p[2])) facts.push([t("cl_power"), (s.p[2] ? s.p[2] + "% " : s.p[0] + " ") + esc(s.p[1])]);
-    if (s.ct) facts.push([t("cl_cast"), esc(s.ct)]);
-    if (s.rg) facts.push([t("cl_range"), s.rg + " yd"]);
-    if (s.cd) facts.push([t("cl_cd"), s.cd >= 60 ? (Math.round(s.cd / 6) / 10) + " min" : s.cd + " sec"]);
-    if (s.sc && s.sc !== "Physical") facts.push([t("cl_school"), esc(s.sc)]);
+    var facts = clSpFacts(s);
     var pool = f.pet ? (c.pets.filter(function (p) { return p.name === f.pet; })[0] || { spells: [] }).spells : c.spells;
     var ranks = pool.filter(function (x) { return x.n === s.n; }).sort(function (a, b) { return a.r - b.r || (a.l || 1) - (b.l || 1); });
     var ranksHtml = ranks.length > 1 ? "<div><h3>" + t("cl_ranks") + '</h3><ul class="clranks">' + ranks.map(function (x) {
