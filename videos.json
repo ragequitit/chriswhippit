@@ -1,19 +1,19 @@
 {
- "t": "2026-12-11T04:20:02.806Z",
+ "t": "2026-12-11T21:21:37.465Z",
  "videos": [
+  {
+   "id": "ZJ5O7Ig7CNI",
+   "title": "Vi bygger en KATAPULT i How They Built the Pyramids med UfoSXM",
+   "channel": "ChrisWhippit",
+   "handle": "@chriswhippit",
+   "at": "2026-12-11T05:30:39Z"
+  },
   {
    "id": "H2ck_4lPjYo",
    "title": "REGNBÅGSBANAN med lucky blocks i Minecraft med Jnx",
    "channel": "Whippit",
    "handle": "@whippitextra",
    "at": "2026-12-10T05:30:27Z"
-  },
-  {
-   "id": "qt6NJ_13ZW8",
-   "title": "HUR KOMMER JAG UPP ur hålet i A Game About Digging A Hole Together med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-09T05:30:08Z"
   },
   {
    "id": "3t04fZSnQgE",
@@ -30,18 +30,18 @@
    "at": "2026-10-10T04:30:24Z"
   },
   {
-   "id": "UkFAznr3go4",
-   "title": "VÅR FÖRSTA IRON FARM i Minecraft med Mammaspelar",
+   "id": "AhuVY3qz3yU",
+   "title": "Först att BREEDA TVÅ FÅR i Minecraft med Mammaspelar och Pappaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-07T05:30:39Z"
+   "at": "2026-12-11T05:30:13Z"
   }
  ],
  "counts": {
-  "chriswhippit": 4679,
+  "chriswhippit": 4681,
   "whippitsson": 534,
-  "figgwhipp": 2864,
-  "whippitextra": 179
+  "figgwhipp": 2867,
+  "whippitextra": 180
  },
  "subs": {
   "chriswhippit": 299000,
@@ -87,6 +87,12 @@
  },
  "seriesVids": {
   "minecraft": [
+   {
+    "id": "AhuVY3qz3yU",
+    "title": "Först att BREEDA TVÅ FÅR i Minecraft med Mammaspelar och Pappaspelar",
+    "at": "2026-12-11T05:30:13Z",
+    "list": ""
+   },
    {
     "id": "H2ck_4lPjYo",
     "title": "REGNBÅGSBANAN med lucky blocks i Minecraft med Jnx",
@@ -151,12 +157,6 @@
     "id": "k1zmwc9fJf0",
     "title": "SVÄRDET ÄR SÅ STORT i Minecraft med Jnx",
     "at": "2026-11-27T05:30:02Z",
-    "list": ""
-   },
-   {
-    "id": "KT5FopSICPk",
-    "title": "DET ÄR EN GROP i Minecraft med Mammaspelar och Pappaspelar",
-    "at": "2026-11-26T05:30:33Z",
     "list": ""
    }
   ],
@@ -544,25 +544,25 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244874000,
-   "avgViews": 4700,
+   "views": 244879000,
+   "avgViews": 4600,
    "avgSample": 8,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50386000,
+   "views": 50387000,
    "avgViews": 18000,
    "avgSample": 4,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97311000,
+   "views": 97312000,
    "avgViews": 0,
    "avgSample": 0,
-   "uploads30": 16
+   "uploads30": 19
   },
   "whippitextra": {
-   "views": 369000,
+   "views": 371000,
    "avgViews": 1400,
    "avgSample": 12,
    "uploads30": 50
