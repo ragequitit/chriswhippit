@@ -1,12 +1,12 @@
 {
- "t": "2026-12-11T21:21:37.465Z",
+ "t": "2026-12-12T11:28:16.264Z",
  "videos": [
   {
-   "id": "ZJ5O7Ig7CNI",
-   "title": "Vi bygger en KATAPULT i How They Built the Pyramids med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-11T05:30:39Z"
+   "id": "60SM6ApMwCw",
+   "title": "Portalen HAMNADE I FARMEN i Minecraft med Mammaspelar",
+   "channel": "Whippit",
+   "handle": "@whippitextra",
+   "at": "2026-12-12T05:30:27Z"
   },
   {
    "id": "H2ck_4lPjYo",
@@ -16,11 +16,11 @@
    "at": "2026-12-10T05:30:27Z"
   },
   {
-   "id": "3t04fZSnQgE",
-   "title": "Vi SHREDDAR MILJARDER i Shred A Billion med UfoSXM",
+   "id": "ZJ5O7Ig7CNI",
+   "title": "Vi bygger en KATAPULT i How They Built the Pyramids med UfoSXM",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
-   "at": "2026-12-10T05:30:27Z"
+   "at": "2026-12-11T05:30:39Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -40,7 +40,7 @@
  "counts": {
   "chriswhippit": 4681,
   "whippitsson": 534,
-  "figgwhipp": 2867,
+  "figgwhipp": 2868,
   "whippitextra": 180
  },
  "subs": {
@@ -87,6 +87,12 @@
  },
  "seriesVids": {
   "minecraft": [
+   {
+    "id": "60SM6ApMwCw",
+    "title": "Portalen HAMNADE I FARMEN i Minecraft med Mammaspelar",
+    "at": "2026-12-12T05:30:27Z",
+    "list": ""
+   },
    {
     "id": "AhuVY3qz3yU",
     "title": "Först att BREEDA TVÅ FÅR i Minecraft med Mammaspelar och Pappaspelar",
@@ -151,12 +157,6 @@
     "id": "DXoD5p5bwJQ",
     "title": "2 SNIFFERÄGG i sanden i Minecraft med Mammaspelar",
     "at": "2026-11-28T05:30:22Z",
-    "list": ""
-   },
-   {
-    "id": "k1zmwc9fJf0",
-    "title": "SVÄRDET ÄR SÅ STORT i Minecraft med Jnx",
-    "at": "2026-11-27T05:30:02Z",
     "list": ""
    }
   ],
@@ -544,9 +544,9 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244879000,
-   "avgViews": 4600,
-   "avgSample": 8,
+   "views": 244887000,
+   "avgViews": 4500,
+   "avgSample": 9,
    "uploads30": 50
   },
   "whippitsson": {
@@ -556,15 +556,15 @@
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97312000,
+   "views": 97314000,
    "avgViews": 0,
    "avgSample": 0,
-   "uploads30": 19
+   "uploads30": 20
   },
   "whippitextra": {
-   "views": 371000,
+   "views": 372000,
    "avgViews": 1400,
-   "avgSample": 12,
+   "avgSample": 13,
    "uploads30": 50
   }
  }
