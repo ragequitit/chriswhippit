@@ -1,19 +1,12 @@
 {
- "t": "2026-12-13T18:23:03.549Z",
+ "t": "2026-12-14T08:14:56.154Z",
  "videos": [
   {
-   "id": "60SM6ApMwCw",
-   "title": "Portalen HAMNADE I FARMEN i Minecraft med Mammaspelar",
+   "id": "GmVjJSpoqDM",
+   "title": "0 BLAZE RODS och totalt KAOS i Minecraft med Mammaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-12T05:30:27Z"
-  },
-  {
-   "id": "H2ck_4lPjYo",
-   "title": "REGNBÅGSBANAN med lucky blocks i Minecraft med Jnx",
-   "channel": "Whippit",
-   "handle": "@whippitextra",
-   "at": "2026-12-10T05:30:27Z"
+   "at": "2026-12-14T05:30:28Z"
   },
   {
    "id": "ZJ5O7Ig7CNI",
@@ -23,6 +16,13 @@
    "at": "2026-12-11T05:30:39Z"
   },
   {
+   "id": "Ikk6LzEFiTY",
+   "title": "Vi hittar GULD i A Game About Digging A Hole Together med UfoSXM",
+   "channel": "ChrisWhippit",
+   "handle": "@chriswhippit",
+   "at": "2026-12-14T05:30:21Z"
+  },
+  {
    "id": "9XSzCQFFMyc",
    "title": "RAIDAR SPACE-PIKACHU MED MIN SON | POKÉMON GO",
    "channel": "Chris Whippit Vloggar",
@@ -30,17 +30,17 @@
    "at": "2026-10-10T04:30:24Z"
   },
   {
-   "id": "AhuVY3qz3yU",
-   "title": "Först att BREEDA TVÅ FÅR i Minecraft med Mammaspelar och Pappaspelar",
+   "id": "60SM6ApMwCw",
+   "title": "Portalen HAMNADE I FARMEN i Minecraft med Mammaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-11T05:30:13Z"
+   "at": "2026-12-12T05:30:27Z"
   }
  ],
  "counts": {
   "chriswhippit": 4682,
   "whippitsson": 534,
-  "figgwhipp": 2873,
+  "figgwhipp": 2874,
   "whippitextra": 184
  },
  "subs": {
@@ -87,6 +87,12 @@
  },
  "seriesVids": {
   "minecraft": [
+   {
+    "id": "GmVjJSpoqDM",
+    "title": "0 BLAZE RODS och totalt KAOS i Minecraft med Mammaspelar",
+    "at": "2026-12-14T05:30:28Z",
+    "list": ""
+   },
    {
     "id": "60SM6ApMwCw",
     "title": "Portalen HAMNADE I FARMEN i Minecraft med Mammaspelar",
@@ -151,12 +157,6 @@
     "id": "Nr9WO5r5ZMA",
     "title": "KLAR på 5 MINUTER? i Minecraft med Mammaspelar och Pappaspelar",
     "at": "2026-11-29T05:30:05Z",
-    "list": ""
-   },
-   {
-    "id": "DXoD5p5bwJQ",
-    "title": "2 SNIFFERÄGG i sanden i Minecraft med Mammaspelar",
-    "at": "2026-11-28T05:30:22Z",
     "list": ""
    }
   ],
@@ -510,7 +510,7 @@
    "title": "MATINBUM LURAR WHIPPIT I FALL GUYS",
    "at": "2020-11-07T06:00:03Z",
    "channel": "ChrisWhippit",
-   "views": 39000,
+   "views": 40000,
    "likes": 1400
   },
   "Xzm6Uc5Hch0": {
@@ -544,27 +544,27 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244904000,
-   "avgViews": 4600,
-   "avgSample": 10,
+   "views": 244910000,
+   "avgViews": 4500,
+   "avgSample": 11,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50388000,
+   "views": 50389000,
    "avgViews": 18000,
    "avgSample": 4,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97322000,
-   "avgViews": 12000,
+   "views": 97327000,
+   "avgViews": 13000,
    "avgSample": 1,
-   "uploads30": 25
+   "uploads30": 26
   },
   "whippitextra": {
-   "views": 376000,
+   "views": 377000,
    "avgViews": 1400,
-   "avgSample": 12,
+   "avgSample": 13,
    "uploads30": 50
   }
  }
