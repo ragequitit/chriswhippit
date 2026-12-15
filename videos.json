@@ -1,19 +1,19 @@
 {
- "t": "2026-12-14T08:14:56.154Z",
+ "t": "2026-12-15T05:37:15.444Z",
  "videos": [
   {
-   "id": "GmVjJSpoqDM",
-   "title": "0 BLAZE RODS och totalt KAOS i Minecraft med Mammaspelar",
-   "channel": "Whippit",
-   "handle": "@whippitextra",
-   "at": "2026-12-14T05:30:28Z"
-  },
-  {
-   "id": "ZJ5O7Ig7CNI",
-   "title": "Vi bygger en KATAPULT i How They Built the Pyramids med UfoSXM",
+   "id": "8ByyuCwfkf8",
+   "title": "VI FÅR DAMMSUGAREN i Shred A Billion med UfoSXM",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
-   "at": "2026-12-11T05:30:39Z"
+   "at": "2026-12-15T05:30:03Z"
+  },
+  {
+   "id": "60SM6ApMwCw",
+   "title": "Portalen HAMNADE I FARMEN i Minecraft med Mammaspelar",
+   "channel": "Whippit",
+   "handle": "@whippitextra",
+   "at": "2026-12-12T05:30:27Z"
   },
   {
    "id": "Ikk6LzEFiTY",
@@ -30,18 +30,18 @@
    "at": "2026-10-10T04:30:24Z"
   },
   {
-   "id": "60SM6ApMwCw",
-   "title": "Portalen HAMNADE I FARMEN i Minecraft med Mammaspelar",
+   "id": "GmVjJSpoqDM",
+   "title": "0 BLAZE RODS och totalt KAOS i Minecraft med Mammaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-12T05:30:27Z"
+   "at": "2026-12-14T05:30:28Z"
   }
  ],
  "counts": {
-  "chriswhippit": 4682,
+  "chriswhippit": 4684,
   "whippitsson": 534,
-  "figgwhipp": 2874,
-  "whippitextra": 184
+  "figgwhipp": 2877,
+  "whippitextra": 185
  },
  "subs": {
   "chriswhippit": 299000,
@@ -544,27 +544,27 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244910000,
-   "avgViews": 4500,
+   "views": 244915000,
+   "avgViews": 4700,
    "avgSample": 11,
    "uploads30": 50
   },
   "whippitsson": {
    "views": 50389000,
-   "avgViews": 18000,
-   "avgSample": 4,
+   "avgViews": 15000,
+   "avgSample": 3,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97327000,
-   "avgViews": 13000,
+   "views": 97329000,
+   "avgViews": 14000,
    "avgSample": 1,
-   "uploads30": 26
+   "uploads30": 29
   },
   "whippitextra": {
-   "views": 377000,
+   "views": 378000,
    "avgViews": 1400,
-   "avgSample": 13,
+   "avgSample": 12,
    "uploads30": 50
   }
  }
