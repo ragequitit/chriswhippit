@@ -1,19 +1,12 @@
 {
- "t": "2026-12-16T01:33:25.966Z",
+ "t": "2026-12-16T12:52:21.988Z",
  "videos": [
   {
-   "id": "8ByyuCwfkf8",
-   "title": "VI FÅR DAMMSUGAREN i Shred A Billion med UfoSXM",
+   "id": "MFyqQtFZ2kw",
+   "title": "VÅRT FÖRSTA GULDBLOCK i How They Built the Pyramids med UfoSXM",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
-   "at": "2026-12-15T05:30:03Z"
-  },
-  {
-   "id": "60SM6ApMwCw",
-   "title": "Portalen HAMNADE I FARMEN i Minecraft med Mammaspelar",
-   "channel": "Whippit",
-   "handle": "@whippitextra",
-   "at": "2026-12-12T05:30:27Z"
+   "at": "2026-12-16T05:30:29Z"
   },
   {
    "id": "Ikk6LzEFiTY",
@@ -21,6 +14,13 @@
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
    "at": "2026-12-14T05:30:21Z"
+  },
+  {
+   "id": "8ByyuCwfkf8",
+   "title": "VI FÅR DAMMSUGAREN i Shred A Billion med UfoSXM",
+   "channel": "ChrisWhippit",
+   "handle": "@chriswhippit",
+   "at": "2026-12-15T05:30:03Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -40,7 +40,7 @@
  "counts": {
   "chriswhippit": 4685,
   "whippitsson": 534,
-  "figgwhipp": 2880,
+  "figgwhipp": 2881,
   "whippitextra": 186
  },
  "subs": {
@@ -180,12 +180,6 @@
     "list": ""
    },
    {
-    "id": "WRTBcQNjn-c",
-    "title": "GTA 6 #8: Vi spelar ETT SPEL I SPELET i Grand Theft Auto VI",
-    "at": "2026-11-27T16:00:21Z",
-    "list": ""
-   },
-   {
     "id": "EPaaedOzFYs",
     "title": "GTA 5 *JUL-UPDATE* SÅ FÅR NI 125'000 SNABBT & GRATIS",
     "at": "2023-12-29T08:00:07Z",
@@ -231,6 +225,12 @@
     "id": "wxyFr079LtM",
     "title": "WHIPPIT SKRATTAR ÅT FIGGEHN MEN KÖR FEL SJÄLV | GTA V med Sowi",
     "at": "2023-08-12T07:00:34Z",
+    "list": "PLpinm9x4zUokXmRLV02nlqJUlFDnRn9vB"
+   },
+   {
+    "id": "sISnqmkOUgA",
+    "title": "KAN INTE GÖRA TVÅ SAKER SAMTIDIGT I GTA 5 #shorts",
+    "at": "2023-08-08T08:00:32Z",
     "list": "PLpinm9x4zUokXmRLV02nlqJUlFDnRn9vB"
    }
   ],
@@ -544,8 +544,8 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244930000,
-   "avgViews": 4700,
+   "views": 244938000,
+   "avgViews": 4600,
    "avgSample": 11,
    "uploads30": 50
   },
@@ -556,13 +556,13 @@
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97333000,
+   "views": 97335000,
    "avgViews": 14000,
    "avgSample": 1,
-   "uploads30": 32
+   "uploads30": 33
   },
   "whippitextra": {
-   "views": 380000,
+   "views": 381000,
    "avgViews": 1400,
    "avgSample": 12,
    "uploads30": 50
