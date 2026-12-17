@@ -1326,6 +1326,23 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
 .dgtabs button:focus-visible { outline: 2px solid var(--edge); outline-offset: -2px; }
 .dgtabs b { margin-left: 7px; padding: 1px 7px; border-radius: 9px; background: rgba(255, 255, 255, .09); font: 600 12px/1.5 var(--body); color: var(--fg); vertical-align: 2px; }
 #list.dgqon { display: none; }
+/* Guideflik per dungeon (Joakim 2026-12-17: Mallet of Zul'Farrak "måste in på hemsidan") */
+.dgg { display: grid; gap: 14px; } .dgg p { margin: 0; line-height: 1.5; max-width: 78ch; } .dgg h3 { margin: 4px 0 0; font: 400 19px/1.2 var(--display); color: var(--gold); text-transform: none; }
+.dggh { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; } .dggh > img { width: 56px; height: 56px; border-radius: 8px; border: 2px solid #1eff00; }
+.dggh h2 { margin: 0 0 4px; font: 400 24px/1.15 var(--display); color: var(--gold); text-transform: none; }
+.dggw > div { display: grid; gap: 10px; } .dggw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.dggs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dggs > li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, .03); }
+.dggp { position: relative; width: 56px; height: 56px; } .dggp img { width: 56px; height: 56px; box-sizing: border-box; border-radius: 8px; object-fit: cover; object-position: center 25%; border: 1px solid var(--line); background: #10161c; }
+.dggn { position: absolute; left: -7px; top: -7px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #ffd100; color: #1a1208; font: 800 13px/1 system-ui, sans-serif; box-shadow: 0 0 0 2px #10161c; }
+.dggs b.h { display: block; font-size: 16px; line-height: 1.3; } .dggs .w { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 5px 0 6px; font-size: 13.5px; color: var(--grey); } .dggs p { font-size: 14.5px; }
+.dggk { display: grid; gap: 6px; margin: 0; padding: 12px 12px 12px 30px; border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; line-height: 1.45; }
+.dggm { position: absolute; z-index: 4; transform: translate(-50%, -50%); width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #ffd100; color: #1a1208; font: 800 15px/1 system-ui, sans-serif; border: 2px solid #1a1208; box-sizing: border-box; cursor: copy; box-shadow: 0 0 10px rgba(255, 209, 0, .8); }
+.dggt td { padding: 8px 10px; } .dggt td.nm { white-space: normal; font-size: 15px; } .dggt td.ds { text-align: left; white-space: normal; color: var(--grey); font-size: 14px; } .dggt tr { cursor: pointer; }
+.dgglink { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--edge); border-radius: 8px; color: var(--fg); text-decoration: none; background: rgba(67, 218, 209, .06); }
+.dgglink:hover { background: rgba(67, 218, 209, .14); } .dgglink img { width: 40px; height: 40px; border-radius: 6px; } .dgglink b { display: block; } .dgglink small { color: var(--grey); font-size: 13px; } .dgglink i { font-style: normal; color: var(--edge); font-size: 20px; }
+@media (max-width: 1500px) { .dggw { grid-template-columns: minmax(0, 1fr); } .dggw .huzm { max-width: 720px; } }
+@media (max-width: 760px) { .dggt tr { display: block; padding: 10px 6px; border-bottom: 1px solid var(--line); } .dggt td, .dggt td.nm { display: block; width: auto; max-width: none; height: auto; padding: 0; border: 0; } .dggt td.ds { margin-top: 3px; } .dggt small.quz { white-space: normal; } .dgg .dglh span { display: none; } .dggs > li { padding: 12px 10px 12px 14px; } }
 .dgqt { table-layout: fixed; } .dgqt th.nm { width: 34%; } .dgqt th.rq, .dgqt th.lv { width: 78px; } .dgqt td.rq { font-weight: 600; } .dgqt td.lv { color: var(--grey); } .dgqt tr.dgqsub td:first-child { overflow: visible; } .dgqt th.rw { width: 130px; } .dgqt th.wr { text-align: left; }
 .dgqt td { padding-top: 7px; padding-bottom: 7px; } .dgqt td.nm { width: auto; font-size: 15px; }
 .dgqt td.wr { text-align: left; white-space: normal; } .dgqt td.wr b { font-weight: 600; margin-right: 4px; }
@@ -2349,7 +2366,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       dg_al: "New in Forever", dg_al_new: "Loot", dg_al_tip: "Drop chance not known yet: WhippitPanel logs it as bosses die",
       dg_fv: "Seen in Forever · %1 kills logged", dg_cl: "Classic 1.12 list (may be outdated in Forever)", dg_fv_tip: "Seen in %1 of the logged kills", dg_logged: "Logged in Forever", dg_logged_n: "%1 of %2 bosses",
       dg_lv: "Level %1", dg_browse: "Browse dungeons", dg_find: "Find a dungeon…", dg_all_lv: "All levels", dg_find_none: "No dungeon matches.", dg_crumb: "Dungeons",
-      dgq_tab: "Quests", dgq_tab_loot: "Bosses & loot", dgq_n: "%1 quests", dgq_n1: "1 quest", col_pickup: "Pick up", col_reward: "Reward", dgq_after: "After: %1", dgq_parts: "Last part of a chain", dgq_inside: "inside %1",
+      dgq_tab: "Quests", dgq_tab_loot: "Bosses & loot", dgg_onemap: "Both stops on one map", dgg_tapnr: "Tap a number to copy the waypoint.", dgg_know: "Good to know", dgg_quests: "Quests on the way", dgg_quests_s: "You are up there anyway", dgg_from: "from level %1", gs_k_guide: "Guides", dgg_elite: "elite", dgq_n: "%1 quests", dgq_n1: "1 quest", col_pickup: "Pick up", col_reward: "Reward", dgq_after: "After: %1", dgq_parts: "Last part of a chain", dgq_inside: "inside %1",
       dgq_item: "Item: %1", dgq_item_tip: "This quest starts from an item", dgq_g_in: "Inside the dungeon or from a drop", dgq_g_none: "Place not known yet", dgq_col_req: "Req. level", dgq_col_req_tip: "The level you must be to pick up the quest", dgq_col_lvl: "Quest level", dgq_col_lvl_tip: "The quest's own level: how hard it is",
       dgq_new: "Where these quests are picked up isn't known yet: they are new in Forever.", dgq_none: "No %1 quests for this dungeon.", dgq_other: "%1 has %2: switch market at the top to see them.",
       dg_meta_lv: "Level %1", dg_n_players: "%1 players", dg_n_bosses: "%1 bosses", dg_n_drops: "%1 drops", dg_bosses_h: "Bosses", dg_bosses_s: "Choose a boss to see their loot", dg_loot: "Loot",
@@ -4529,7 +4546,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     $("detail").innerHTML = (inAr && arData && mode === "ar" ? '<button class="lnk back" type="button" data-aqback="1">‹ ' + esc(arData.name + " " + arData.surname) + "</button>" :
       inAr && mode === "dg" && dgList[dgSel] ? '<button class="lnk back" type="button" data-dgqback="1">‹ ' + esc(dgList[dgSel].name) + "</button>" : "") +
       '<div class="strip"><button class="lnk" type="button" data-copyany="#quest=' + id + '" title="' + t("copy_link") + '">' + t("copy_link") + "</button>" +
-      "<h2>" + esc(q[0]) + (q[6] ? ' <span class="tag el">' + t("qu_elite") + "</span>" : "") + "</h2><small>" + zoA(QU.areas[q[1]] || "") + " · " + fac + "</small></div>" + done +
+      "<h2>" + esc(q[0]) + (q[6] ? ' <span class="tag el">' + t("qu_elite") + "</span>" : "") + "</h2><small>" + zoA(QU.areas[q[1]] || "") + " · " + fac + "</small></div>" + done + (mode === "dg" && dgGOn() ? "" : dgGLink("quest", id)) +
       '<div class="qtop"><div class="qtl"><h3>' + t("qm_where") + '</h3><div id="qleg"></div>' +
       (req.length ? "<div><h3>" + t("qu_reqs") + '</h3><dl class="srcs">' + req.join("") + "</dl></div>" : "") + "</div>" +
       '<div class="qtr"><div id="qmap" class="qmwrap"><div class="note">' + t("ar_loading") + "</div></div>" + factsHtml + rewHtml + "</div></div>" +
@@ -6005,7 +6022,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function dgName(id) { var r = byId[id], m = DG && DG.items[id]; return r && r.name ? r.name : m ? m[0] : FLN[id] ? FLN[id][0] : "Item " + id; }
   function dgRefresh(q) {
     view = [];
-    if (!q && dgTab === "q") { shown = 0; return; }   // fliken Quests: listan ritas i rubriken (dgQHtml)
+    if (!q && (dgTab === "q" || dgGOn())) { shown = 0; return; }   // fliken Quests: listan ritas i rubriken (dgQHtml)
     var hit = function (id) { return !q || dgName(id).toLowerCase().indexOf(q) >= 0; }, typ = function (id) { return !dgType || (dgType === "-" ? !dgSlot(id) : dgSlot(id) === dgType); };
     if (q) {   // sökning i alla dungeons: bossrubrik + träffar
       dgList.forEach(function (d) { d.bosses.forEach(function (b) {
@@ -6060,6 +6077,53 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   var DG_QJUNK = /^\s*[<\[]|\bDNT\b|\bNYI\b|\bUNUSED\b|\bDEPRECATED\b/;
   function dgNorm(n) { return String(n || "").toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""); }
   function dgQOn() { return dgTab === "q" && !query; }
+  // Guideflik för dungeons som behöver en (Joakim 2026-12-17). Egna ord; fakta ur classicdb (platser, 100 % drop, lås),
+  // Blizzards Forever-data (questen) och Warcraft Wiki. Adress: #dungeon=209&guide=mallet. Källrutor: boss, quest, föremål, sök.
+  var DG_GUIDE = { 209: { key: "mallet", tab: "Mallet guide", title: "How to get the Mallet of Zul'Farrak", icon: 133056, boss: 7273, quest: 2770,
+    items: { 9240: ["Mallet of Zul'Farrak", 2], 9241: ["Sacred Mallet", 1], 9242: ["Ancient Tablet", 0], 11122: ["Carrot on a Stick", 2], 8707: ["Gahz'rilla's Electrified Scale", 1] },
+    find: "gahz'rilla summon gong sacred mallet carrot on a stick zf",
+    link: ["How to summon Gahz'rilla", "You need the Mallet of Zul'Farrak – here is how to get it"],
+    lead: "The mallet rings the gong in Zul'Farrak, and the gong calls up the hydra Gahz'rilla. No quest gives you the mallet. You take it from a troll in The Hinterlands and charge it at an altar.",
+    tags: ["Elites, level 50–51", "Bring a group", "Binds to you", "One per group is enough"],
+    map: "The Hinterlands",
+    steps: [
+      { h: "Kill Qiaga the Keeper", disp: 7122, at: ["The Hinterlands", 48.6, 68.2], w: "Top of the Altar of Zul", p: "A level 50 elite who drops the Sacred Mallet. Morta'gya the Keeper, another level 50 elite, stands right beside, so expect to fight both at once." },
+      { h: "Use the Sacred Mallet at the altar", icon: 133056, at: ["The Hinterlands", 59.7, 77.8], w: "Top of Jintha'Alor", p: "Fight your way up the troll city to the altar at the very top. Stand next to it and use the Sacred Mallet from your bags. It turns into the Mallet of Zul'Farrak. Vile Priestess Hexx, a level 51 elite, walks around up here with her guards." },
+      { h: "Ring the gong in Zul'Farrak", disp: 7271, at: ["Tanaris", 38.5, 20.7], w: "Sacred pool inside the dungeon", p: "Clear the trolls around the pool first, Hydromancer Velratha too. Then click the gong with the mallet in your bags and Gahz'rilla comes out of the water. Let the tank stand with their back to a wall: the slam throws everyone into the air." },
+      { h: "Hand in the scale", disp: 5428, at: ["Thousand Needles", 78.1, 77.1], w: "Wizzle Brassbolts, Shimmering Flats", p: "Pick up his quest Gahz'rilla (level 40+) before you go in. Bring him Gahz'rilla's Electrified Scale and you get Carrot on a Stick, the trinket that makes your mount 3% faster." }],
+    know: ["The mallet is not used up. Keep it and you can ring the gong on every run.",
+      "The Ancient Tablet that drops in Zul'Farrak only tells you about these steps. Skip it, and don't buy it on the auction house.",
+      "Horde flies to Revantusk Village on the east coast, Alliance to Aerie Peak in the west. Your flight master is marked on the map.",
+      "Nobody has the mallet? You can still finish the dungeon. Gahz'rilla is an optional boss."],
+    quests: [[2989, "Same place as Qiaga: look around at the top of the Altar of Zul"], [2994, "Vile Priestess Hexx at the top of Jintha'Alor has the cage key"],
+      [7861, "Kill Vile Priestess Hexx and 20 of her guards at the top"], [7862, "Kill 80 trolls on the way up through Jintha'Alor"], [7850, "Collect 10 vessels that stand around in Jintha'Alor"],
+      [7849, "A skull and some bones inside Jintha'Alor"], [7845, "Starts in Revantusk Village and goes to the prisoner by the altar, then two more quests"], [2770, "The reason you are doing all this"]] } };
+  function dgGuide(d) { return d && Object.prototype.hasOwnProperty.call(DG_GUIDE, d.map) ? DG_GUIDE[d.map] : null; }
+  function dgGOn(d) { return dgTab === "g" && !!dgGuide(d || dgList[dgSel]); }
+  function dgGIcon(n) { return "https://render.worldofwarcraft.com/forever-eu/icons/56/" + n + ".jpg"; }
+  function dgGHash(map) { return "#dungeon=" + map + "&guide=" + DG_GUIDE[map].key; }
+  function dgGLink(what, id) {   // ruta som leder till guiden, från bossen, questen eller föremålet
+    var hit = "";
+    Object.keys(DG_GUIDE).forEach(function (m) { var g = DG_GUIDE[m]; if (what === "item" ? g.items[id] : g[what] === id) hit = m; });
+    if (!hit) return "";
+    var g = DG_GUIDE[hit], h = dgGHash(hit);
+    return '<a class="dgglink" href="' + h + '" data-dgguide="' + h + '"><img src="' + dgGIcon(g.icon) + '" alt=""><span><b>' + esc(g.link[0]) + "</b><small>" + esc(g.link[1]) + "</small></span><i>›</i></a>";
+  }
+  function dgGHtml(d) {
+    var g = dgGuide(d), z = g.map, fac = myFaction();
+    var pins = g.steps.map(function (st, i) { return st.at[0] === z ? '<b class="dggm" style="left:' + st.at[1] + "%;top:" + st.at[2] + '%" data-way="' + esc(qmWay(z, st.at[1], st.at[2])) + '" title="' + esc(st.h + " · " + st.at[1] + ", " + st.at[2] + " · " + t("qm_click_copy")) + '">' + (i + 1) + "</b>" : ""; }).join("");
+    var qs = QU ? g.quests.filter(function (x) { var q = QU.quests[x[0]]; return q && (!q[5] || q[5] === fac); }) : [];
+    return '<div class="dgg"><div class="dggh"><img src="' + dgGIcon(g.icon) + '" alt=""><div><h2>' + esc(g.title) + '</h2><div class="mgtags">' + g.tags.map(function (x) { return '<span class="mgtag">' + esc(x) + "</span>"; }).join("") + "</div></div></div>" +
+      "<p>" + esc(g.lead) + '</p><div class="dggw"><ol class="dggs">' + g.steps.map(function (st, i) {
+        var src = st.disp ? "https://render.worldofwarcraft.com/eu/npcs/zoom/creature-display-" + st.disp + ".jpg" : dgGIcon(st.icon);
+        return '<li><div class="dggp"><img src="' + src + '" alt="" onerror="this.style.visibility=\'hidden\'"><span class="dggn">' + (i + 1) + '</span></div><div><b class="h">' + esc(st.h) + '</b><div class="w">' + esc(st.w) + " " + qmChip(st.at, "") + "</div><p>" + esc(st.p) + "</p></div></li>";
+      }).join("") + '</ol><div><h3>' + t("dgg_onemap") + '</h3><div class="huzm qmap"><img src="' + huZUrl(z) + '" alt="' + esc(z) + '" width="1002" height="668" decoding="async">' + qmTaxi(z) + pins + '</div><div class="qmleg1">' + zoA(z) + ' <span class="dim">' + t("dgg_tapnr") + "</span></div>" +
+      "<h3>" + t("dgg_know") + '</h3><ul class="dggk">' + g.know.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></div>" +
+      (qs.length ? '<div class="dglh"><h3>' + t("dgg_quests") + "</h3><span>" + t("dgg_quests_s") + '</span></div><table class="dggt"><tbody id="dgqrows">' + qs.map(function (x) {
+        var q = QU.quests[x[0]];
+        return '<tr data-dgq="' + x[0] + '" tabindex="0"><td class="nm">' + (quDone(x[0]) ? '<span class="qok">✓</span> ' : "") + esc(q[0]) + '<small class="quz">' + t("col_lvl") + " " + q[2] + " · " + t("dgg_from", q[3]) + (q[6] ? " · " + t("dgg_elite") : "") + '</small></td><td class="ds">' + esc(x[1]) + "</td></tr>";
+      }).join("") + "</tbody></table>" : "") + "</div>";
+  }
   function dgQLoad() {   // quests.json och questkartans index i bakgrunden: dungeonsidan väntar inte på dem
     if (dgQP) return dgQP;
     dgQFail = false;
@@ -6067,7 +6131,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       dgQDone = true;
       if (mode !== "dg" || !DG) return;
       draw();
-      if (dgTab === "q" && dgQuest) dgDetail();
+      if ((dgTab === "q" || dgGOn()) && dgQuest) dgDetail();
     }).catch(function () { dgQP = null; dgQFail = true; if (mode === "dg" && DG) draw(); });
     return dgQP;
   }
@@ -6159,8 +6223,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function dgQCount(L) { return L.length === 1 ? t("dgq_n1") : t("dgq_n", num(L.length)); }
   function dgTabsHtml(d) {
     var L = dgQDone ? dgQuests(d) : null;
-    return '<div class="dgtabs"><button type="button" data-dgtab="l" aria-pressed="' + (dgTab !== "q") + '">' + t("dgq_tab_loot") + '</button><button type="button" data-dgtab="q" aria-pressed="' + (dgTab === "q") + '">' +
-      t("dgq_tab") + (L ? "<b>" + L.length + "</b>" : "") + "</button></div>";
+    return '<div class="dgtabs"><button type="button" data-dgtab="l" aria-pressed="' + (dgTab !== "q" && !dgGOn(d)) + '">' + t("dgq_tab_loot") + '</button><button type="button" data-dgtab="q" aria-pressed="' + (dgTab === "q") + '">' +
+      t("dgq_tab") + (L ? "<b>" + L.length + "</b>" : "") + "</button>" + (dgGuide(d) ? '<button type="button" data-dgtab="g" aria-pressed="' + dgGOn(d) + '">' + esc(dgGuide(d).tab) + "</button>" : "") + "</div>";
   }
   function dgQHtml(d) {
     var L = dgQDone ? dgQuests(d) : null;
@@ -6182,7 +6246,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (!d || !QU || !QU.quests[id]) return;
     dgQuest = id;
     selectQuest(id, true, true);
-    setHash("#dungeon=" + d.map + "&dq=" + id);
+    setHash((dgGOn(d) ? dgGHash(d.map) : "#dungeon=" + d.map) + "&dq=" + id);
     $("detail").scrollTop = 0;
     dgQMark();
   }
@@ -6195,9 +6259,9 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var tlist = Object.keys(types).sort(function (a, c) { return a === "-" ? 1 : c === "-" ? -1 : DG_SLOTS.indexOf(a) - DG_SLOTS.indexOf(c); });
     var shownN = view.filter(function (x) { return !x.hd; }).length;
     return '<div class="dgcard' + (bg ? " hasbg" : "") + '"' + (bg ? ' style="--dgbg:url(&quot;' + esc(bg) + '&quot;)"' : "") + '><div class="dgcrumb">' + t("dg_crumb") + " / " + esc(dgGroupName(g)) + "</div>" +
-      '<button class="lnk dgcopy" type="button" data-copyany="#dungeon=' + d.map + (dgTab === "q" ? "&dq=all" : "") + '" title="' + t("copy_link") + '">' + t("copy_link") + "</button>" +
+      '<button class="lnk dgcopy" type="button" data-copyany="' + (dgGOn(d) ? dgGHash(d.map) : "#dungeon=" + d.map + (dgTab === "q" ? "&dq=all" : "")) + '" title="' + t("copy_link") + '">' + t("copy_link") + "</button>" +
       "<h1>" + esc(d.name) + '</h1><div class="dgmeta"><span><b>' + t("dg_meta_lv", d.min + "–" + d.max) + "</b></span><span>" + t("dg_n_players", d.players) + "</span><span>" + t("dg_n_bosses", d.bosses.length) + "</span><span>" + t("dg_n_drops", nDrops) + "</span></div>" +
-      "</div>" + dgTabsHtml(d) + (dgTab === "q" ? dgQHtml(d) :
+      "</div>" + dgTabsHtml(d) + (dgGOn(d) ? dgGHtml(d) : dgTab === "q" ? dgQHtml(d) :
       '<div class="dgbh"><h2>' + t("dg_bosses_h") + "</h2><span>" + t("dg_bosses_s") + '</span></div><div class="dgbosses">' + d.bosses.map(function (x) {
         var on = !dgAllB && b && x.id === b.id, img = dgPicImg(d, x);
         return '<button type="button" class="dgbc' + (img ? "" : " noimg") + '" data-dgpick="' + x.id + '" aria-pressed="' + on + '"' + (!img && bg ? ' style="--dgbg:url(&quot;' + esc(bg) + '&quot;)"' : "") + ">" +
@@ -6266,7 +6330,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     $("detail").innerHTML = '<div class="strip"><button class="lnk" type="button" data-copyany="#dungeon=' + d.map + "&boss=" + b.id + '" title="' + t("copy_link") + '">' + t("copy_link") + "</button><h2>" + (b.disp ? drk(false, true, '<img class="ci" src="https://render.worldofwarcraft.com/eu/npcs/zoom/creature-display-' + b.disp + '.jpg" alt="" onerror="this.parentNode.parentNode.remove()">', true) : "") + esc(b.name) + "</h2><small>" +
       esc(d.name) + (b.lvl ? " · " + t("dg_boss_lvl", b.lvl) : "") + "</small></div>" +
       (b.m3 ? portraitHtml(b.disp, false, b.m3, "", dgBg(d)).replace('<div class="portr', '<div data-snap="#detail .strip h2 .drk .rn img" class="portr') : dgFvPic(d, b) ? '<img class="dgfvpic" src="' + esc(dgFvPic(d, b)) + '" alt="" loading="lazy">' : dgBg(d) ? '<div class="portr hasbg banner" style="--pbg:url(' + esc(dgBg(d)) + ')"></div>' : "") +   // utan modell: bara dungeonbilden
-      '<div><button class="lnk" type="button" data-dg="' + dgSel + '">' + t("dg_back") + "</button></div>" +
+      '<div><button class="lnk" type="button" data-dg="' + dgSel + '">' + t("dg_back") + "</button></div>" + dgGLink("boss", b.id) +
       '<div id="dgab">' + dgAbHtml(b) + "</div>";
     if (!BOSSAB) loadBossAb().then(function () { var el = $("dgab"); if (el && mode === "dg") el.innerHTML = dgAbHtml(b); }).catch(function () {});
     m3Auto();
@@ -6275,9 +6339,9 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var d = dgList[dgSel];
     if (!d) { $("detail").innerHTML = '<div class="note">' + t("dg_pick") + "</div>"; return; }
     if (dgQuest && QU && !QU.quests[dgQuest]) dgQuest = 0;
-    if (dgTab === "q" && dgQuest && QU) { dgQuestDetail(dgQuest); return; }
+    if ((dgTab === "q" || dgGOn(d)) && dgQuest && QU) { dgQuestDetail(dgQuest); return; }
     if (navRestoring && dgTab !== "q") { var hb = +hashParams().boss, bb = null; d.bosses.forEach(function (x) { if (x.id === hb) bb = x; }); if (bb) { dgBossDetail(d, bb); return; } }
-    setHash("#dungeon=" + d.map + (dgTab === "q" ? "&dq=" + (dgQuest || "all") : ""));
+    setHash(dgGOn(d) ? dgGHash(d.map) : "#dungeon=" + d.map + (dgTab === "q" ? "&dq=" + (dgQuest || "all") : ""));
     var ah = 0;
     d.bosses.forEach(function (b) { b.loot.forEach(function (l) { if (byId[l[0]] && byId[l[0]].min > 0) ah++; }); });
     $("detail").innerHTML = '<div class="strip"><button class="lnk" type="button" data-copyany="#dungeon=' + d.map + '" title="' + t("copy_link") + '">' + t("copy_link") + "</button><h2>" + esc(d.name) + "</h2><small>" +
@@ -6509,6 +6573,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       select(want, true); showTab("item");
       return;
     }
+    if (!keep && want > 0) { itemPage(want); showTab("item"); return; }   // länk till en vara som inte ligger ute: dess egen sida, inte listans första vara (2026-12-17)
     var first = view[0];
     if (first) select(first.id, false);
     if (!keep && watch.length) showTab("watch");   // den som har en lista ser den först
@@ -6949,11 +7014,12 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     $("count").textContent = t(mode === "fx" ? "fx_count" : mode === "de" ? "de_count" : mode === "co" ? "co_count" : mode === "cl" ? "cl_count" : mode === "hu" ? "hu_count" : mode === "cr" ? (gaSel >= 0 ? "ga_count" : "cr_count") : mode === "qu" ? "qu_count" : mode === "dg" ? "dg_count" : "count", num(mode === "dg" ? view.filter(function (x) { return !x.hd && !x.sub; }).length : view.length));
     $("head").innerHTML = mode === "ar" || (mode === "cl" && (clView === "tal" || clView === "guide")) || (mode === "cr" && (sgSel || fmOn)) ? "" : headHtml();
     $("dghead").hidden = mode !== "dg"; if (mode === "dg") $("dghead").innerHTML = DG ? dgHeadHtml() : "";
+    if (mode === "dg" && DG && !query && dgGOn()) { $("count").textContent = ""; $("empty").hidden = true; document.querySelector(".left .scroll").classList.remove("noitems"); }
     if (mode === "dg" && DG && dgQOn()) {   // fliken Quests: ingen tom-rad, räknaren visar questen
       var dql = dgQDone ? dgQuests(dgList[dgSel]) : null;
       $("count").textContent = dql ? dgQCount(dql) : ""; $("empty").hidden = true; document.querySelector(".left .scroll").classList.remove("noitems");
     }
-    $("list").className = mode === "tr" || mode === "cr" || mode === "qu" || mode === "dg" || mode === "hu" || mode === "co" || mode === "cl" || mode === "de" || mode === "fx" ? mode + (mode === "cr" && gaSel >= 0 ? " ga" : "") + (mode === "dg" && DG && dgQOn() ? " dgqon" : "") : "";
+    $("list").className = mode === "tr" || mode === "cr" || mode === "qu" || mode === "dg" || mode === "hu" || mode === "co" || mode === "cl" || mode === "de" || mode === "fx" ? mode + (mode === "cr" && gaSel >= 0 ? " ga" : "") + (mode === "dg" && DG && (dgQOn() || (!query && dgGOn())) ? " dgqon" : "") : "";
     var ar = mode === "ar" || mode === "zo" || (mode === "cl" && (clView === "tal" || clView === "guide")) || (mode === "cr" && (!!sgSel || fmOn));   // Classes: talangräknaren och skillguiden ritas i samma ruta som Armory
     $("armory").hidden = !ar;
     document.querySelector(".left .scroll").hidden = ar;
@@ -7190,7 +7256,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       (r.gear ? '<div class="wide"><dd class="dim">' + t("f_gear") + "</dd></div>" : "");
     $("detail").innerHTML =
       '<div class="strip">' + starHtml(r.id, t(watched(r.id) ? "star_lbl_on" : "star_lbl_add")) +
-      '<button class="lnk" type="button" data-copy="' + r.id + '" title="' + t("copy_link") + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 9.5l3-3M5 11l-1 1a2.5 2.5 0 01-3.5-3.5l2-2A2.5 2.5 0 016 6M11 5l1-1a2.5 2.5 0 013.5 3.5l-2 2A2.5 2.5 0 0110 10"/></svg>' + t("copy_link") + "</button>" + iconHtml(r, true) + '<h2 data-tip="' + r.id + '" class="' + qcls(r.q) + '">' + name + "</h2><small>" + t("item_n", r.id) + "</small></div>" +
+      '<button class="lnk" type="button" data-copy="' + r.id + '" title="' + t("copy_link") + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 9.5l3-3M5 11l-1 1a2.5 2.5 0 01-3.5-3.5l2-2A2.5 2.5 0 016 6M11 5l1-1a2.5 2.5 0 013.5 3.5l-2 2A2.5 2.5 0 0110 10"/></svg>' + t("copy_link") + "</button>" + iconHtml(r, true) + '<h2 data-tip="' + r.id + '" class="' + qcls(r.q) + '">' + name + "</h2><small>" + t("item_n", r.id) + "</small></div>" + dgGLink("item", r.id) +
       '<dl class="facts">' + facts + '</dl><div id="mstats"></div><div id="ndfarm" style="display:contents"></div>' +
       '<div><h3 class="row">' + t("per_scan") + rangeHtml() + '</h3><div id="chartBox"><div class="note">' + t("hist_loading") + "</div></div>" +
       '<div class="legend"><span><i style="background:#d6a83b"></i>' + t("col_min") + '</span><span><i style="background:#7ea2d6"></i>' + t("lg_qty") + "</span></div>" +
@@ -7237,7 +7303,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   // vara laddad (topplistorna), spelare och guilder. Annars slås spelarnamn upp i Armory. Ett val går via adressen
   // (#item=, #quest= …), samma väg som bakåt/framåt, så det hamnar rätt i vilken flik som helst.
   var GS = { ix: null, p: null, q: "", kind: "", rows: [], timer: 0 };
-  var GS_KINDS = ["zone", "item", "rec", "quest", "beast", "mount", "node", "herb", "npc", "col", "dg", "pl", "gl"];
+  var GS_KINDS = ["zone", "guide", "item", "rec", "quest", "beast", "mount", "node", "herb", "npc", "col", "dg", "pl", "gl"];
   function gsIndex() {
     if (GS.p) return GS.p;
     var npcs = fetch(DATA_BASE + "sok-npc.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
@@ -7260,6 +7326,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       if (CO) Object.keys(CO_LETTER).forEach(function (kind) { if (kind === "mounts") return; (CO[kind] || []).forEach(function (x) { ix.push({ k: "col", n: x.name, l: lc(x.name), h: "#col=" + CO_LETTER[kind] + x.id, i: x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : x.items ? coIcon(x) : "", s: t("co_k_" + kind) + (x.cls ? " · " + x.cls : "") }); }); });
       if (DG) DG.dungeons.forEach(function (d) { ix.push({ k: "dg", n: d.name, l: lc(d.name + " " + (d.short || "")), h: "#dungeon=" + d.map, s: (d.short ? d.short + " · " : "") + t("col_lvl") + " " + d.min + "–" + d.max }); if (d.bosses) d.bosses.forEach(function (b) { ix.push({ k: "npc", n: b.name, l: lc(b.name), h: "#dungeon=" + d.map, s: d.name }); }); });
       if (NODES) NODES.nodes.forEach(function (nd) { ix.push({ k: nd.prof === "Herbalism" ? "herb" : "node", n: nd.name, l: lc(nd.name), h: "#node=" + nd.id, i: ndIcon(nd), s: t("nd_skill", nd.prof, nd.skill) + " · " + t("nd_spawns", num(nd.n)) }); });   // malmådrorna (Joakim 2026-11-20) och örterna (2026-11-21)
+      Object.keys(DG_GUIDE).forEach(function (m) { var g = DG_GUIDE[m], nm = g.items[9240] ? g.items[9240][0] : g.title; ix.push({ k: "guide", n: g.title, l: lc(nm + " " + g.title + " " + g.find), h: dgGHash(m), i: '<img src="' + dgGIcon(g.icon) + '" alt="" loading="lazy">', s: g.link[0] }); });
       GS.ix = ix; return ix;
     });
     return GS.p;
@@ -7705,6 +7772,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     used.sort(function (a, b) { return (a.skill || 0) - (b.skill || 0); });
     if (made.length) h += "<div><h3>" + t("it_made") + '</h3><ul class="srcl">' + made.map(recLi).join("") + "</ul></div>";
     if (used.length) h += "<div><h3>" + t("it_used") + " (" + used.length + ')</h3><ul class="srcl">' + used.map(recLi).join("") + "</ul></div>";
+    if (!h && dgGLink("item", id)) return "";   // guiden ovanför svarar
     if (!h) return '<div class="note">' + t("it_none") + "</div>";
     return '<div class="srcs2">' + h + '<div class="dim">' + t("it_db") + "</div></div>";
   }
@@ -7725,8 +7793,9 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     for (var j = 0; j < trs.length; j++) trs[j].removeAttribute("aria-selected");
     $("detail").scrollTop = 0;
     var head = function (nm, q) { return '<div class="strip"><h2>' + xIcon(id, q) + '<span class="' + qcls(q) + '" data-tip="' + id + '">' + esc(nm) + "</span></h2><small>" + t("it_notah") + "</small></div>"; };
-    var rn = RECEPT && RECEPT.items[id];
-    $("detail").innerHTML = head(rn ? rn[0] : "Item " + id, rn ? rn[1] : 1) + '<div id="ndfarm" style="display:contents"></div><div id="srcBox"><div class="note">' + t("hist_loading") + "</div></div>";
+    var rn = RECEPT && RECEPT.items[id], gl = dgGLink("item", id);
+    if (!rn && gl) Object.keys(DG_GUIDE).forEach(function (m) { rn = rn || DG_GUIDE[m].items[id]; });   // klubban, skalet och moroten saknas i källdatan: namnet och guiden räcker
+    $("detail").innerHTML = head(rn ? rn[0] : "Item " + id, rn ? rn[1] : 1) + gl + '<div id="ndfarm" style="display:contents"></div><div id="srcBox"><div class="note">' + t("hist_loading") + "</div></div>";
     ndFarmFill(id);
     kallLoad(id).then(function (o) {
       if (selId !== id || !o || !o.n || rn) return;
@@ -8080,8 +8149,10 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (qg) { e.preventDefault(); showTab("item"); selectQuest(+qg.dataset.qgo, true); return; }
     var tq = e.target.closest("tbody tr[data-qid]");
     if (tq) { showTab("item"); if (qmOv) { qmOv = false; drawCats(); } selectQuest(+tq.dataset.qid, true); return; }
+    var dgga = e.target.closest("[data-dgguide]");
+    if (dgga && !(e.ctrlKey || e.metaKey || e.shiftKey) && e.button === 0) { e.preventDefault(); gsGo(dgga.dataset.dgguide); return; }
     var dgtb = e.target.closest("[data-dgtab]");
-    if (dgtb && mode === "dg" && DG) { var dnt = dgtb.dataset.dgtab === "q" ? "q" : "l"; if (dnt !== dgTab) { dgTab = dnt; dgQuest = 0; refresh(); showTab("item"); dgDetail(); } return; }
+    if (dgtb && mode === "dg" && DG) { var dnt = dgtb.dataset.dgtab === "q" ? "q" : dgtb.dataset.dgtab === "g" ? "g" : "l"; if (dnt !== dgTab) { dgTab = dnt; dgQuest = 0; refresh(); showTab("item"); dgDetail(); } return; }
     if (e.target.closest("[data-dgqback]") && mode === "dg" && DG) { dgQuest = 0; dgQMark(); dgDetail(); return; }
     var dgqr = e.target.closest("tr[data-dgq]");
     if (dgqr && mode === "dg" && QU) { showTab("item"); dgQuestDetail(+dgqr.dataset.dgq); return; }
@@ -9672,7 +9743,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       .then(function (a) { DEX = a[0]; DEL = a[1]; return a; }).catch(function (e) { dePromise = null; throw e; });
     return dePromise;
   }
-  var DE_K = 20;   // så många databas-försök de egna loggarna vägs mot
+  var DE_K = 100;   // så många databas-försök de egna loggarna vägs mot (20 lät 23 turutfall dubbla värdet, 2026-12-12; samma i addonet)
   function deSkillFor(ilvl, q) {   // enchanting som krävs (Classic: efter itemlevel; epics och blå högre upp kräver mer)
     if (ilvl <= 20) return 1; if (ilvl <= 25) return 25; if (ilvl <= 30) return 50; if (ilvl <= 35) return 75; if (ilvl <= 40) return 100;
     if (ilvl <= 45) return 125; if (ilvl <= 50) return 150; if (ilvl <= 55) return 175; if (ilvl <= 60) return 200; if (ilvl <= 65) return 225; return 250;
@@ -9694,8 +9765,9 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var chance = (hits + K * (d ? d[1] : 0)) / (n + K), expect = (qty + K * (d ? d[1] * d[2] : 0)) / (n + K);
       if (expect > 0) rows.push([+m, expect, chance, chance > 0 ? expect / chance : 0]);
     });
-    var val = 0, missing = false;
-    rows.forEach(function (r) { var p = deMatPrice(r[0]); if (!p) missing = true; r.push(p); val += r[1] * p; });
+    var val = 0, dbVal = 0, missing = false;
+    rows.forEach(function (r) { var p = deMatPrice(r[0]); if (!p) missing = true; r.push(p); val += r[1] * p; var d = db[r[0]]; if (d) dbVal += d[1] * d[2] * p; });
+    if (n < K && val > dbVal * 1.25) val = dbVal * 1.25;   // egna får sänka värdet fritt men höja det högst 25 % tills n >= K (som addonet och de-lista.js)
     return { rows: rows.sort(function (a, b) { return b[1] * b[4] - a[1] * a[4]; }), value: Math.round(val * .95), src: src, n: n, own: own ? own[0] : 0, missing: missing, q: it[1], ilvl: it[2] };
   }
   function deCats() {
@@ -11037,7 +11109,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       if (!keep) {   // boss, flik och quest ur adressen (bakåt/länk)
         var dhp = hashParams();
         dgBoss = +dhp.boss || 0; dgAllB = false; dgType = ""; dgItem = 0; dgQuest = 0;
-        if (dhp.dungeon) { dgTab = dhp.dq ? "q" : "l"; dgQuest = +dhp.dq || 0; }
+        if (dhp.dungeon) { dgTab = dhp.guide ? "g" : dhp.dq ? "q" : "l"; dgQuest = +dhp.dq || 0; }
       }
       var dgMiss = false;
       if (wantMap) {
@@ -11098,7 +11170,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if ((x = el.closest("tr[data-hu]"))) return "#beast=" + x.dataset.hu;
     if ((x = el.closest("tr[data-dgboss]"))) return "#dungeon=" + x.dataset.dgmap + "&boss=" + x.dataset.dgboss;
     if ((x = el.closest("tr[data-dgq]")) && dgList[dgSel]) return "#dungeon=" + dgList[dgSel].map + "&dq=" + x.dataset.dgq;
-    if ((x = el.closest("[data-dgtab]")) && dgList[dgSel]) return "#dungeon=" + dgList[dgSel].map + (x.dataset.dgtab === "q" ? "&dq=all" : "");
+    if ((x = el.closest("[data-dgtab]")) && dgList[dgSel]) return "#dungeon=" + dgList[dgSel].map + (x.dataset.dgtab === "q" ? "&dq=all" : x.dataset.dgtab === "g" ? "&guide=" + dgGuide(dgList[dgSel]).key : "");
     if ((x = el.closest("tr[data-co]"))) return "#col=" + x.dataset.co;
     if ((x = el.closest("tr[data-clsp]"))) return "#cls=" + clSel + "&cv=" + clView + "&sp=" + x.dataset.clsp;
     if ((x = el.closest("tr[data-clq]"))) return "#cls=" + clSel + "&cv=quests&cq=" + x.dataset.clq;
