@@ -1,6 +1,13 @@
 {
- "t": "2026-12-16T21:40:35.298Z",
+ "t": "2026-12-17T08:49:22.655Z",
  "videos": [
+  {
+   "id": "EyUZTJjS_sc",
+   "title": "BARA 7 BLOCK? i Minecraft med Mammaspelar och Pappaspelar",
+   "channel": "Whippit",
+   "handle": "@whippitextra",
+   "at": "2026-12-17T05:30:37Z"
+  },
   {
    "id": "MFyqQtFZ2kw",
    "title": "VÅRT FÖRSTA GULDBLOCK i How They Built the Pyramids med UfoSXM",
@@ -9,18 +16,11 @@
    "at": "2026-12-16T05:30:29Z"
   },
   {
-   "id": "Ikk6LzEFiTY",
-   "title": "Vi hittar GULD i A Game About Digging A Hole Together med UfoSXM",
+   "id": "AkkqGEsQc2g",
+   "title": "Min egen HÖFABRIK i Find the Needle",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
-   "at": "2026-12-14T05:30:21Z"
-  },
-  {
-   "id": "8ByyuCwfkf8",
-   "title": "VI FÅR DAMMSUGAREN i Shred A Billion med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-15T05:30:03Z"
+   "at": "2026-12-17T05:30:13Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -88,6 +88,12 @@
  "seriesVids": {
   "minecraft": [
    {
+    "id": "EyUZTJjS_sc",
+    "title": "BARA 7 BLOCK? i Minecraft med Mammaspelar och Pappaspelar",
+    "at": "2026-12-17T05:30:37Z",
+    "list": ""
+   },
+   {
     "id": "GmVjJSpoqDM",
     "title": "0 BLAZE RODS och totalt KAOS i Minecraft med Mammaspelar",
     "at": "2026-12-14T05:30:28Z",
@@ -151,12 +157,6 @@
     "id": "ovvCVYa17WU",
     "title": "OÄNDLIG LAVA? i Minecraft med Mammaspelar",
     "at": "2026-11-30T05:30:35Z",
-    "list": ""
-   },
-   {
-    "id": "Nr9WO5r5ZMA",
-    "title": "KLAR på 5 MINUTER? i Minecraft med Mammaspelar och Pappaspelar",
-    "at": "2026-11-29T05:30:05Z",
     "list": ""
    }
   ],
@@ -544,25 +544,25 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244942000,
-   "avgViews": 4600,
-   "avgSample": 11,
+   "views": 244952000,
+   "avgViews": 4700,
+   "avgSample": 12,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50390000,
+   "views": 50391000,
    "avgViews": 15000,
    "avgSample": 3,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97336000,
+   "views": 97338000,
    "avgViews": 14000,
    "avgSample": 1,
    "uploads30": 35
   },
   "whippitextra": {
-   "views": 381000,
+   "views": 382000,
    "avgViews": 1400,
    "avgSample": 12,
    "uploads30": 50
