@@ -1344,7 +1344,11 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
 .sgsrc { margin: 10px 0 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; color: var(--grey); line-height: 1.5; } .sgsrc b { color: var(--gold); } .sgtips { margin: 6px 0 0; padding-left: 18px; } .sgtips li { margin: 2px 0; }
 .dggans { padding: 12px 14px; border: 1px solid #b8862b; border-radius: 10px; background: rgba(184, 134, 43, .08); font-size: 15.5px; line-height: 1.5; } .dggans b { color: var(--gold); }
 .dggq { display: grid; gap: 6px; } .dggq details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; } .dggq summary { cursor: pointer; font-weight: 600; } .dggq p { margin: 6px 0 0; color: var(--grey); }
-.dggsrc { font-size: 13px; color: var(--grey); } .hwpage { max-width: 1240px; width: 100%; margin: 0 auto; display: grid; gap: 14px; } .hwpage .dgcard { min-height: 0; padding: 10px 14px; }
+.dggsrc { font-size: 13px; color: var(--grey); }
+.fmok { color: #7BE08A; font-weight: 700; } .fmwarn { color: var(--gold); font-weight: 700; }
+.fmchk { margin: 10px 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); display: grid; gap: 6px; } .fmchk.ok { border-color: rgba(123, 224, 138, .45); } .fmchk.warn { border-color: rgba(242, 203, 114, .5); }
+.fmchk b { font-size: 13px; } .fmchk.ok b { color: #7BE08A; } .fmchk.warn b { color: var(--gold); } .fmchk p { margin: 0; line-height: 1.45; } .fmchk small { color: var(--grey); } .fmchk .mgtags { margin: 0; }
+.dggm.fmst { z-index: 5; width: 24px; height: 24px; font-size: 14px; background: #fff; color: #1a1208; border-color: #ffd100; box-shadow: 0 0 12px rgba(255, 255, 255, .9); } .hwpage { max-width: 1240px; width: 100%; margin: 0 auto; display: grid; gap: 14px; } .hwpage .dgcard { min-height: 0; padding: 10px 14px; }
 /* Secrets: lista i högerrutan på guidesidorna och kort på startsidan (Joakim 2026-12-17: hitta dem utan att söka) */
 .hwpage.hw2 { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } .hwmain { display: grid; gap: 14px; min-width: 0; }
 .hwhero h1 { max-width: none; white-space: normal; font-size: 30px; } .hwhero p { margin: 0; color: var(--grey); max-width: 70ch; line-height: 1.45; }
@@ -2523,13 +2527,17 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       fm_h: "Gold per hour", fm_kill: "Killing", fm_kill_tip: "Where to kill mobs for gold at your level", fm_sub_h: "Killing spots for the Horde", fm_sub_a: "Killing spots for the Alliance", fm_gather: "Gathering instead:",
       fm_lvl: "Level %1", fm_mobs: "mobs %1–%2", fm_col_mob: "Mob", fm_col_loot: "Best loot", fm_col_kh: "Kills/h", fm_col_gph: "Gold/h", fm_more: "Show %1 more", fm_less: "Show fewer", fm_skin_short: "+%1 skinning",
       fm_none: "No spot matches the search.", fm_fail: "Could not load the farming spots.", fm_pick: "Pick a spot in the list.",
-      fm_note: "Each level lists mobs a few levels below you, picked from the open Classic database (cmangos 1.12), with their drops and spawn points. Gold per hour uses auction house prices after the 5 % cut, never above the usual price this week, or the vendor price when that pays more or the item hardly sells. Forever may have changed some drops, and kills per hour is an estimate, capped at half of what the spawns can give back with their respawn time, so read the numbers as a guide.",
-      fm_kh_tip: "An estimate: fight time measured in the game, the walk to the next mob from how close the spawns are, and a few seconds to loot. Never more than half of what the spawns can give back: their number × 3600 ÷ the respawn time in seconds × 0.5.", fm_here: "%1 here", fm_here_rs: "%1 here · respawn %2 min", fm_here_tip: "How many of this mob spawn in the zone, and how long one takes to come back on average", fm_gph_tip: "Kills per hour × what one kill is worth right now", fm_kill_val: "Per kill",
+      fm_note: "Each level lists mobs a few levels below you, picked from the open Classic database (cmangos 1.12), with their drops and spawn points. Most spots were reviewed against published farming guides on 17 Dec 2026: ✓ means nothing to flag, ! means read the note first, no mark means not reviewed yet. Drop rates are Classic values unless we have Forever kill samples; cloth and Spider's Silk are lowered to match the Forever samples we have. Gold per hour uses auction house prices after the 5 % cut, never above the usual price this week, or the vendor price when that pays more or the item hardly sells. Forever may have changed some drops, and kills per hour is an estimate, so read the numbers as a guide.",
+      fm_kh_tip: "An estimate: the fight (measured on Forever when we have it), the walk to the next mob from how far apart the spawns stand, and three seconds to loot. Never more than what the spawns within 500 yards give back: their number × 3600 ÷ the respawn time × 0.6, and never above 150.", fm_here: "%1 here", fm_here_rs: "%1 here · respawn %2 min", fm_here_tip: "How many of this mob spawn in the zone, and how long one takes to come back on average", fm_gph_tip: "Kills per hour × what one kill is worth right now", fm_kill_val: "Per kill",
       fm_skin: "Skinning", fm_skin_tip: "Extra gold per hour if you skin every kill. Not part of the main figure.", fm_skin_plus: "+%1/h", fm_loot_h: "Loot", fm_skin_h: "Skinning gives", fm_col_per: "Per kill", fm_per_tip: "Chance to drop, or how many drop on average. The figures come from the Classic database and have not been measured on Forever.", fm_src: "Drop chances from the Classic database, not measured on Forever.",
       fm_col_val: "Value", fm_vendor: "vendor", fm_vendor_tip: "Vendor price: it pays more than the auction house, or the item sells too rarely there", fm_coin: "Coins", fm_also: "Also here",
       fm_map_tip: "%1 spawns in %2. Click a point to copy its /way, click the map to open it large.", fm_map_some: "%1 spawns in %2, %3 of them on the map. Click a point to copy its /way, click the map to open it large.", fm_nomap: "No map of %1 yet.",
       fm_home_row: "Killing · Level %1 · %2", fm_home_sub: "Killing · level %1 · %2",
       fm_note_d: "Drops and spawn points from the open Classic database (cmangos 1.12), prices from today's auction house. Forever may drop other things and kills per hour is an estimate.",
+      fm_chk_h: "Checked %1", fm_chk_ok: "Level, spawn density and pace reviewed against published farming guides. Nothing to flag.", fm_chk_tip: "Reviewed against published farming guides on %1. Drop rates are mostly Classic values.", fm_chk_no: "Not checked yet: a new pick since the last review.",
+      fm_near: "%1 within 500 yd · ≈ %2 yd apart", fm_near_h: "Nearby", fm_near_tip: "Spawns around the densest spot, and the average walk to the next one. That walk is part of kills per hour.", fm_start: "Start here: the densest spot. Click to copy the /way.",
+      fm_fight: "Fight", fm_fight_s: "%1 s", fm_fight_tip_m: "Measured on Forever over %1 of Joakim's kills of this mob", fm_fight_tip_e: "Estimated from the mob level; not measured on this mob yet", fm_src_g: "Guides:", fm_ok_short: "Checked, nothing to flag", fm_warn_short: "Checked, read the note",
+      fm_p_spread: "spread out", fm_p_caster: "caster", fm_p_runner: "runs away", "fm_p_high hp": "lots of health", "fm_p_elites nearby": "elites nearby", fm_p_contested: "busy spot", "fm_p_far from vendor": "far from a vendor", "fm_p_low value": "low value", "fm_p_quest target": "quest mob", "fm_p_forever changed": "changed on Forever", fm_p_ranged: "ranged", "fm_p_low spawn count": "few spawns", "fm_p_pack puller": "pulls in packs", "fm_p_drop rate unverified": "drop rate unverified", fm_p_fear: "fears", fm_p_stun: "stuns", fm_p_enrage: "enrages", "fm_p_self heal": "heals itself",
       fm_main: "Main loot", fm_sells: "sells %1/day",
       fi_fish: "Fishing", fi_tip: "Where fishing pays at your skill", fi_sub_h: "Fishing spots for the Horde", fi_sub_a: "Fishing spots for the Alliance", fi_band: "Skill %1–%2", fi_band_sub: "counted at skill %1",
       fi_open: "Open water", fi_pools: "%1 pools", fi_col_spot: "Spot", fi_col_catch: "Best catch", fi_col_pc: "Catch", fi_pc_tip: "How many casts land something at the top skill of the band", fi_pc: "Catch at %1",
@@ -4206,7 +4214,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         '<table class="srct fat fmt"><thead><tr><th>' + t("fm_col_mob") + '</th><th class="hide-s dcol">' + t("fm_col_loot") + "</th><th>" + t("col_lvl") + '</th><th title="' + esc(t("fm_kh_tip")) + '">' + t("fm_col_kh") + '</th><th title="' + esc(t("fm_gph_tip")) + '">' + t("fm_col_gph") + "</th></tr></thead><tbody>" +
         rows.map(function (c) {
           var s = c.s, sel = f && f.b.lvl === b.lvl && f.c.s === s;
-          return '<tr tabindex="0" data-fmspot="' + s.mob + '" data-fml="' + b.lvl + '" data-fmz="' + esc(s.zone) + '"' + (sel ? ' aria-selected="true"' : "") + "><td>" + esc(s.name) + '<br><small class="dim">' + esc(s.zone) + "</small></td>" +
+          return '<tr tabindex="0" data-fmspot="' + s.mob + '" data-fml="' + b.lvl + '" data-fmz="' + esc(s.zone) + '"' + (sel ? ' aria-selected="true"' : "") + "><td>" + esc(s.name) + (s.ok ? ' <span class="fmok" title="' + esc(t("fm_ok_short")) + '">✓</span>' : s.note ? ' <span class="fmwarn" title="' + esc(s.note) + '">!</span>' : "") + '<br><small class="dim">' + esc(s.zone) + "</small></td>" +
             '<td class="hide-s dcol">' + (c.top ? fmItemHtml(c.top.id, false) : DASH) + "</td><td>" + esc(s.lvl.replace("-", "–")) + "</td><td>" + num(s.kh) + "</td>" +
             '<td><span class="down2">' + gaMoney(c.gph) + "/h</span>" + (c.skph >= 50 ? '<br><small class="dim" title="' + esc(t("fm_skin_tip")) + '">' + t("fm_skin_short", gaMoney(c.skph)) + "</small>" : "") + "</td></tr>";
         }).join("") + "</tbody></table>" +
@@ -4281,7 +4289,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     }
     var tip = pts.length < s.n ? t("fm_map_some", num(s.n), esc(z), num(pts.length)) : t("fm_map_tip", num(s.n), esc(z));
     return "<div>" + (pts.length > 2 ? '<div class="ndpick">' + faRouteBtn() + "</div>" : "") +
-      '<div class="huzm qmap"><img src="' + huZUrl(z) + '" alt="' + esc(z) + '" width="1002" height="668" decoding="async">' + qmTaxi(z) + (FA.route && pts.length > 2 ? faRoute(pts) : "") + dots + "</div>" +
+      '<div class="huzm qmap"><img src="' + huZUrl(z) + '" alt="' + esc(z) + '" width="1002" height="668" decoding="async">' + qmTaxi(z) + (FA.route && pts.length > 2 ? faRoute(pts) : "") + dots +
+      (s.cl && s.cl.length === 2 ? '<b class="dggm fmst" style="left:' + s.cl[0] + "%;top:" + s.cl[1] + '%" data-way="' + esc(qmWay(z, s.cl[0], s.cl[1])) + '" title="' + esc(t("fm_start") + " · " + s.cl[0] + ", " + s.cl[1]) + '">★</b>' : "") + "</div>" +
       '<div class="dim">' + (FA.route && pts.length > 2 ? t("fa_route_tip") + " " : "") + tip + "</div></div>";
   }
   function fmLootTable(L, coin) {
@@ -4304,13 +4313,23 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var r = byId[top.id];
     return '<div class="wide"><dt>' + t("fm_main") + "</dt><dd>" + fmItemHtml(top.id, true) + (r && r.day ? ' <span class="dim">' + t("fm_sells", num(r.day)) + "</span>" : "") + "</dd></div>";
   }
+  function fmChkHtml(s) {   // granskningen 2026-12-17: ✓ utan anmärkning, annars agenternas anteckning, problemchips och guiderna
+    var when = FM && FM.chk ? FM.chk : "";
+    if (!s.ok && !s.note) return '<div class="fmchk no"><span class="dim">' + t("fm_chk_no") + "</span></div>";
+    var chips = (s.prob || []).map(function (p) { return '<span class="mgtag">' + esc((function (k) { var v = t(k); return v === k ? p : v; })("fm_p_" + p)) + "</span>"; }).join("");
+    var src = (s.src || []).map(function (g) { return '<a class="wh" href="' + esc(g[1]) + '" target="_blank" rel="noopener">' + esc(g[0]) + "</a>"; }).join(" · ");
+    return '<div class="fmchk' + (s.ok ? " ok" : " warn") + '"><b>' + (s.ok ? "✓ " : "! ") + t("fm_chk_h", esc(when)) + "</b>" + (chips ? '<div class="mgtags">' + chips + "</div>" : "") +
+      "<p>" + esc(s.note || t("fm_chk_ok")) + "</p>" + (src ? '<small>' + t("fm_src_g") + " " + src + "</small>" : "") + "</div>";
+  }
   function fmDetailHtml(f) {
     var c = f.c, s = c.s;
     var facts = '<dl class="facts"><div><dt title="' + esc(t("fm_gph_tip")) + '">' + t("fm_col_gph") + '</dt><dd><span class="down2">' + gaMoney(c.gph) + "/h</span></dd></div>" +
       '<div><dt title="' + esc(t("fm_kh_tip")) + '">' + t("fm_col_kh") + "</dt><dd>≈ " + num(s.kh) + "</dd></div>" +
       (s.n > 0 ? '<div class="wide"><dt title="' + esc(t("fm_here_tip")) + '">' + t("fm_col_mob") + "</dt><dd>" + (s.rs > 0 ? t("fm_here_rs", num(s.n), Math.max(1, Math.round(s.rs / 60))) : t("fm_here", num(s.n))) + "</dd></div>" : "") +
       "<div><dt>" + t("fm_kill_val") + "</dt><dd>" + money(c.kill) + "</dd></div>" +
-      (c.skph >= 1 ? '<div><dt title="' + esc(t("fm_skin_tip")) + '">' + t("fm_skin") + "</dt><dd>" + t("fm_skin_plus", gaMoney(c.skph)) + "</dd></div>" : "") + fmTopFact(c.top) + "</dl>";
+      (c.skph >= 1 ? '<div><dt title="' + esc(t("fm_skin_tip")) + '">' + t("fm_skin") + "</dt><dd>" + t("fm_skin_plus", gaMoney(c.skph)) + "</dd></div>" : "") + fmTopFact(c.top) +
+      (s.nr > 0 ? '<div class="wide"><dt title="' + esc(t("fm_near_tip")) + '">' + t("fm_near_h") + "</dt><dd>" + t("fm_near", num(s.nr), num(s.nn || 0)) + "</dd></div>" : "") +
+      (s.ft > 0 ? '<div><dt title="' + esc(s.fn >= 5 ? t("fm_fight_tip_m", num(s.fn)) : t("fm_fight_tip_e")) + '">' + t("fm_fight") + "</dt><dd>" + t("fm_fight_s", s.ft) + (s.fn >= 5 ? ' <span class="dim">✓</span>' : "") + "</dd></div>" : "") + "</dl>" + fmChkHtml(s);
     var n = FM_NPC[s.mob], disp = s.disp || (n && n[11]) || 0, m3 = n && n[11] === disp ? n[12] || 0 : 0;
     var nm = n ? '<a class="wh" href="#npc=' + s.mob + '" data-npc="' + s.mob + '">' + esc(s.name) + "</a>" : esc(s.name);
     return '<div class="strip"><button class="lnk" type="button" data-copyany="' + esc(fmLink(f.b.lvl, s) + fmMk()) + '" title="' + t("copy_link") + '">' + t("copy_link") + "</button>" +
