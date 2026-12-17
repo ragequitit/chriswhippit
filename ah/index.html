@@ -1232,7 +1232,8 @@ body[data-home] .cols, body[data-home] #sect, body[data-home] #q, body[data-home
 .homev { display: grid; gap: 14px; margin-top: 0; padding: 14px 18px 18px; align-content: start;
   --hx-card: rgba(255, 238, 210, .035); --hx-line: rgba(229, 180, 106, .16); --hx-fg: var(--fg); --hx-fg2: var(--grey); --hx-acc: var(--gold); --hx-up: #7BE08A; --hx-btn: linear-gradient(#F2C25B, #D99A2B); --hx-btnfg: #241505; }
 [data-appearance=atlas] .homev { --hx-card: #142230; --hx-line: #2A3D4B; --hx-fg: #E9EEF2; --hx-fg2: #A6B4C1; --hx-acc: #75D9D4; --hx-up: #7BE08A; --hx-btn: linear-gradient(#F2CB72, #E0A845); --hx-btnfg: #1E1508; }
-.homev[hidden] { display: none; }
+.homev[hidden] { display: none; } .hpart { display: contents; }
+body[data-home] #scanInfo { display: none; } @media (max-width: 1500px) { body[data-home] #scanNext { display: none; } }
 /* Startsidan efter Joakims mockup (2026-11-20): rubrik + uppdatering, två stora kort, fem frågekort, åtta listor */
 .hxhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .hxhead h2 { margin: 0; font: 400 24px/1.2 var(--display); color: var(--hx-fg); }
@@ -1245,10 +1246,39 @@ body[data-home] .cols, body[data-home] #sect, body[data-home] #q, body[data-home
 .mgmats td { padding: 5px 6px; vertical-align: middle; } .mgmats .nm { white-space: normal; } .mgmats .mgq { font-weight: 700; white-space: nowrap; }
 .mgsum .tot dd { font-size: 1.15em; font-weight: 700; color: #F2C14E; } .mgnotes { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted, #9aa); display: grid; gap: 3px; }
 .mgride { font-size: 13.5px; color: var(--muted, #9aa); } .mgsum dd small { display: block; font-size: 12px; font-weight: 400; line-height: 1.35; }
-.hxtop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.hxbig { position: relative; display: grid; align-content: start; gap: 10px; min-height: 212px; padding: 18px 20px 34px; overflow: hidden; isolation: isolate; text-decoration: none; color: var(--hx-fg);
-  background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 10px; transition: border-color .15s; }
+.hxtop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.hxbig { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 12px; min-height: 252px; padding: 14px 18px 40px; overflow: hidden; isolation: isolate; color: var(--hx-fg); background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 10px; }
+.hxbig h3 { display: flex; margin: 0; font: 400 19px/1.2 var(--display); color: var(--hx-fg); text-transform: none; letter-spacing: normal; } .hxbig h3.hxhi { align-items: center; gap: 10px; } .hxbig h3.hxhi > span { margin-right: auto; } .hxbig h3 .hxhic { width: 32px; height: 32px; }
+.hxbig h3 a { white-space: nowrap; } .hxbig h3 a, .hxmkh a { font: 600 13px/1 "Instrument Sans", system-ui, sans-serif; color: var(--hx-acc); text-decoration: none; } .hxbig h3 a:hover, .hxmkh a:hover { text-decoration: underline; }
 .hxbig:hover, .hxbig:focus-within { border-color: var(--hx-acc); }
+/* Atlasen: två kartblad med level-väljaren i mitten */
+.hwbox { padding-bottom: 14px; } .hxsec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hxsc { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 12px; border: 1px solid var(--hx-line, var(--line)); border-radius: 8px; color: var(--hx-fg, var(--fg)); text-decoration: none; background: rgba(255, 255, 255, .02); transition: border-color .15s, transform .15s; }
+.hxsc:hover { border-color: var(--hx-acc, var(--edge)); transform: translateY(-1px); } .hxsc img { width: 44px; height: 44px; border-radius: 6px; } .hxsc b { display: block; font: 600 15px/1.2 "Instrument Sans", system-ui, sans-serif; }
+.hxsc p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.35; color: var(--hx-fg2, var(--grey)); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .hxsc small { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--hx-acc, var(--edge)); }
+@media (max-width: 700px) { .hxsec { grid-template-columns: minmax(0, 1fr); } }
+.atlas { display: grid; grid-template-columns: minmax(0, 350px) minmax(0, 1fr) minmax(0, 350px); border: 1px solid var(--hx-line); border-radius: 12px; overflow: clip; --at-bg: #17120d; --at-rgb: 23, 18, 13; background: var(--at-bg); } [data-appearance=atlas] .atlas { --at-bg: #101a22; --at-rgb: 16, 26, 34; }
+.atpage { position: relative; aspect-ratio: 690 / 960; } .atpage > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.atpage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent 72%, rgba(var(--at-rgb), .75) 92%, var(--at-bg) 100%); } .atpage.ek::after { transform: scaleX(-1); }
+.atp { position: absolute; z-index: 1; width: 26px; height: 26px; margin: -13px 0 0 -13px; display: grid; place-content: center; text-decoration: none; }
+.atp i { width: 9px; height: 9px; border-radius: 50%; background: #3b2a14; border: 1.5px solid #f3dca6; opacity: .75; } .atp.nu i { background: #2f8f8a; border-color: #d7fffb; opacity: 1; }
+.atp span { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); padding: 3px 8px 4px; border-radius: 5px; background: rgba(20, 14, 6, .93); color: #ffe9b8; font: 600 12px/1.15 "Instrument Sans", system-ui, sans-serif; text-align: center; white-space: nowrap; pointer-events: none; opacity: 0; }
+.atp small { display: block; font-weight: 400; font-size: 11px; color: #cdb88a; } .atp:hover, .atp:focus-visible { z-index: 5; } .atp:hover span, .atp:focus-visible span { opacity: 1; }
+.atp.on { z-index: 2; } .atp.on i { width: 15px; height: 15px; background: #FFD45E; border: 2px solid #5b3a06; opacity: 1; box-shadow: 0 0 0 3px rgba(255, 212, 94, .45), 0 0 18px 6px rgba(255, 226, 130, .75); } .atp.on span { opacity: 1; } .atp.on:not(:hover) small { display: none; } .atp:focus-visible { outline: 2px solid #fff; border-radius: 50%; }
+.atp.up span { top: auto; bottom: 22px; } .atp.rt span { left: 24px; top: 50%; transform: translateY(-50%); } .atp.lf span { left: auto; right: 24px; top: 50%; transform: translateY(-50%); } .atp.mute:not(:hover):not(:focus-visible) span { opacity: 0; }
+.atpage.kal { grid-area: 1 / 1; } .atmid { grid-area: 1 / 2; } .atpage.ek { grid-area: 1 / 3; }
+.atsw { display: none; } .atsr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .atleg { display: flex; justify-content: center; gap: 18px; margin: 0; font-size: 12.5px; color: #C3CDD3; } .atleg span { display: flex; align-items: center; gap: 7px; } .atleg i { width: 10px; height: 10px; border-radius: 50%; background: #FFD45E; } .atleg .nu i { background: #2f8f8a; box-shadow: 0 0 0 1.5px #d7fffb; }
+.atmid { display: grid; align-content: center; gap: 16px; padding: 20px 22px; } .atmid h2 { margin: 0; text-align: center; font: 400 30px/1.15 var(--display); color: #F4E7C8; text-transform: none; letter-spacing: normal; }
+.atlv { display: grid; gap: 6px; justify-items: center; } .atlv b { font: 400 22px/1 var(--display); color: #FFD45E; } .atlv input { width: 100%; max-width: 520px; height: 28px; margin: 0; accent-color: #F2C14E; cursor: pointer; }
+.atgo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.atc { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; min-height: 138px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--hx-line); background: var(--at-bg); color: #F3EEDF; text-decoration: none; }
+.atc::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(var(--at-rgb), .95) 8%, rgba(var(--at-rgb), .72) 48%, rgba(var(--at-rgb), .12) 100%); } .atc > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; } .atc.mob > img { left: auto; right: 0; width: 56%; object-fit: cover; object-position: 50% 35%; filter: brightness(1.35); -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); } .atc.mob::before { background: linear-gradient(90deg, rgba(var(--at-rgb), .9) 30%, rgba(var(--at-rgb), .25) 70%, transparent); }
+.atc.icn > img { left: auto; right: 14px; top: 50%; width: 74px; height: 74px; transform: translateY(-50%); object-fit: contain; opacity: .9; } .atc.icn::before { background: none; }
+.atc:hover { border-color: #F2C14E; } .atc small { font: 600 12.5px/1.2 "Instrument Sans", system-ui, sans-serif; color: #F2C14E; } .atc b { margin-top: 2px; font: 400 19px/1.15 var(--display); overflow-wrap: break-word; } .atc b { hyphens: auto; } .atc p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.3; color: #C3CDD3; }
+/* Marknaden: flikar i en ruta */
+.hxtabs { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 8px; } .hxtabs button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 5px; padding: 5px 7px 5px 4px; border-radius: 7px; color: var(--hx-fg2); font: 600 13px/1 "Instrument Sans", system-ui, sans-serif; } .hxtabs .hxhic { width: 24px; height: 24px; } .hxrow > .hxmk.w3 { grid-column: span 3; } .hxrow > .hxmk.w4 { grid-column: 1 / -1; }
+.hxtabs button:hover { color: var(--hx-fg); } .hxtabs button[aria-pressed=true] { color: var(--hx-fg); background: rgba(255, 255, 255, .08); box-shadow: inset 0 -2px 0 var(--hx-acc); } .hxtabs button:focus-visible { outline: 2px solid var(--hx-acc); }
+.hxmkh { display: flex; justify-content: space-between; align-items: baseline; padding: 2px 0 4px; font-size: 13px; color: var(--hx-fg2); } .hxmk .hxlist { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; } .hxmk .hxli:nth-child(2) { box-shadow: none; }
 .hxs { display: none; align-content: start; gap: 10px; text-decoration: none; color: inherit; outline: none; }
 .hxs.on { display: grid; }   /* ingen övertoning: i en dold flik stannar den halvvägs och kortet ser blekt ut */
 @keyframes hxfade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -1257,12 +1287,13 @@ body[data-home] .cols, body[data-home] #sect, body[data-home] #q, body[data-home
 .hxdots button { all: unset; cursor: pointer; width: 22px; height: 22px; display: grid; place-content: center; border-radius: 50%; }
 .hxdots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hx-fg2); opacity: .45; transition: opacity .15s, background .15s; }
 .hxdots button[aria-pressed=true]::before { background: var(--hx-acc); opacity: 1; }
-.hxdots button:hover::before { opacity: .9; } .hxdots button:focus-visible { outline: 2px solid var(--hx-acc); }
+.hxdots button:hover::before { opacity: .9; } .hxdots .pz { color: var(--hx-fg2); } .hxdots .pz:hover { color: var(--hx-fg); } .hxdots button.pz::before { content: none; }
+.hxbig .q4 { color: #c88aff; } .hxbig .q3 { color: #5fa8ff; } .hxdots button:focus-visible { outline: 2px solid var(--hx-acc); }
 .hxspark { width: 150px; height: 46px; flex: none; overflow: visible; }
 .hxspark polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke: var(--hx-up); }
 .hxspark circle { fill: var(--hx-up); } .hxspark.rise polyline { stroke: #F2C14E; } .hxspark.rise circle { fill: #F2C14E; }
 .hxspark .us { stroke: var(--hx-fg2); stroke-width: 1; stroke-dasharray: 3 3; opacity: .55; }
-.hxspark { cursor: crosshair; } .hxspark .hov { fill: var(--hx-bg, #0f1820); stroke: var(--hx-fg); stroke-width: 2; }
+.hxspark { cursor: crosshair; } .hxspark .hov[cx="-9"] { display: none; } .hxspark .hov { fill: var(--hx-bg, #0f1820); stroke: var(--hx-fg); stroke-width: 2; }
 .hxtip { position: fixed; z-index: 70; transform: translate(-50%, -100%); padding: 5px 9px; border-radius: 6px; background: #0E1821; border: 1px solid #465C69; color: #E9EEF2; font-size: 12.5px; white-space: nowrap; pointer-events: none; display: grid; gap: 1px; box-shadow: 0 6px 16px rgba(0, 0, 0, .5); }
 .hxtip[hidden] { display: none; } .hxtip b { font-size: 13.5px; } .hxtip span { color: #A6B4C1; font-size: 11.5px; }
 .hxico.bz { width: 52px; height: 52px; right: 16px; bottom: 16px; border-radius: 8px; border: 1px solid var(--hx-line); object-fit: cover; }
@@ -1359,13 +1390,9 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
 .hwlist { display: grid; counter-reset: hw; } .hwlist a { display: grid; grid-template-columns: 20px 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 38px; padding: 3px 6px; margin: 0 -6px; border-radius: 5px; color: var(--fg); text-decoration: none; counter-increment: hw; }
 .hwlist a::before { content: counter(hw); color: var(--grey); font-size: 12px; text-align: right; } .hwlist a img { width: 24px; height: 24px; border-radius: 4px; } .hwlist a img.fe { width: 16px; height: 16px; border-radius: 0; } .hwlist a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
 .hwlist a + a { box-shadow: inset 0 1px 0 var(--line); } .hwlist a:hover { background: rgba(255, 255, 255, .05); } .hwlist a.on { background: rgba(67, 218, 209, .12); color: var(--gold); }
-.hxbox h3 .hwbtns { display: flex; gap: 12px; align-items: baseline; } .hwmore { padding: 0; border: 0; background: none; color: var(--hx-acc, var(--edge)); font: 600 13px/1 "Instrument Sans", system-ui, sans-serif; cursor: pointer; white-space: nowrap; } .hwmore:hover { text-decoration: underline; }
-.hwbox { padding-bottom: 14px; } .hxsec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.hxsc { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 12px; border: 1px solid var(--hx-line, var(--line)); border-radius: 8px; color: var(--hx-fg, var(--fg)); text-decoration: none; background: rgba(255, 255, 255, .02); transition: border-color .15s, transform .15s; }
-.hxsc:hover { border-color: var(--hx-acc, var(--edge)); transform: translateY(-1px); } .hxsc img { width: 44px; height: 44px; border-radius: 6px; } .hxsc b { display: block; font: 600 15px/1.2 "Instrument Sans", system-ui, sans-serif; }
-.hxsc p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.35; color: var(--hx-fg2, var(--grey)); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .hxsc small { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--hx-acc, var(--edge)); }
+.hwmore { padding: 0; border: 0; background: none; color: var(--hx-acc, var(--edge)); font: 600 13px/1 "Instrument Sans", system-ui, sans-serif; cursor: pointer; white-space: nowrap; } .hwmore:hover { text-decoration: underline; }
 @media (max-width: 1100px) { .hwpage.hw2 { grid-template-columns: minmax(0, 1fr); } .hwside { position: static; max-height: none; } }
-@media (max-width: 700px) { .hxsec { grid-template-columns: minmax(0, 1fr); } .hwhero h1 { font-size: 24px; } .hxbox h3 .hwbtns { flex-direction: column; align-items: flex-end; gap: 6px; } }
+@media (max-width: 700px) { .hwhero h1 { font-size: 24px; } }
 .dgglink:hover { background: rgba(67, 218, 209, .14); } .dgglink img { width: 40px; height: 40px; border-radius: 6px; } .dgglink b { display: block; } .dgglink small { color: var(--grey); font-size: 13px; } .dgglink i { font-style: normal; color: var(--edge); font-size: 20px; }
 @media (max-width: 1500px) { .dggw { grid-template-columns: minmax(0, 1fr); } .dggw .huzm { max-width: 720px; } }
 @media (max-width: 760px) { .dggt tr { display: block; padding: 10px 6px; border-bottom: 1px solid var(--line); } .dggt td, .dggt td.nm { display: block; width: auto; max-width: none; height: auto; padding: 0; border: 0; } .dggt td.ds { margin-top: 3px; } .dggt small.quz { white-space: normal; } .dgg .dglh span { display: none; } .dggs > li { padding: 12px 10px 12px 14px; } }
@@ -1509,25 +1536,17 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
 .hxpic { position: absolute; z-index: -1; right: 0; top: 0; bottom: 0; width: 52%; height: 100%; object-fit: cover; opacity: .55;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%); mask-image: linear-gradient(90deg, transparent 0, #000 45%); }
 .hxlbl { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--hx-fg2); }
-.hxit { display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 70%; }
+.hxit { display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 78%; }
 .hxit .ic.big { float: none; margin: 0; width: 48px; height: 48px; flex: none; }
-.hxit b { font: 400 24px/1.15 var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hxit b { font: 400 22px/1.15 var(--display); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .hxpr { display: flex; align-items: center; gap: 18px; }
 .hxpr > div { display: grid; gap: 2px; } .hxpr > div + div { padding-left: 18px; border-left: 1px solid var(--hx-line); }
 .hxpr small { color: var(--hx-fg2); font-size: 13px; } .hxpr b { font-size: 17px; font-weight: 600; }
-.hxpr strong { margin-left: 0; font: 700 40px/1 "Instrument Sans", system-ui, sans-serif; color: var(--hx-up); letter-spacing: -.01em; }
-.hxbig.rise .hxpr strong { color: #F2C14E; }
-.hxbig p { margin: 0; color: var(--hx-fg2); font-size: 13.5px; }
+.hxpr strong { margin-left: 0; font: 700 34px/1 "Instrument Sans", system-ui, sans-serif; color: var(--hx-up); letter-spacing: -.01em; }
+.hxbig p { margin: 0; max-width: 62%; color: var(--hx-fg2); font-size: 13.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hxpic.mt { object-fit: contain; opacity: .95; } .hxpic.map { opacity: .5; }
 .hxbtn { justify-self: start; margin-top: 2px; padding: 8px 16px; border-radius: 6px; background: var(--hx-btn); color: var(--hx-btnfg); font-weight: 700; font-size: 14.5px; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
-.hxcards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.hxcard { position: relative; display: grid; align-content: start; gap: 4px; min-height: 108px; padding: 14px 16px; text-decoration: none; color: var(--hx-fg);
   background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 10px; transition: border-color .15s, transform .15s; }
-.hxcard:hover { border-color: var(--hx-acc); transform: translateY(-2px); }
-.hxcard .q { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; color: var(--hx-fg); }
-.hxcard .q i { font-style: normal; color: var(--hx-fg2); }
-.hxcard > b { margin-top: 10px; padding-right: 76px; font: 700 23px/1.1 "Instrument Sans", system-ui, sans-serif; color: var(--hx-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hxcard > b.up { color: var(--hx-up); } .hxcard > b.sm { font: 400 19px/1.15 var(--display); white-space: normal; }
-.hxcard > small { padding-right: 76px; color: var(--hx-fg2); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hxico { position: absolute; right: 12px; bottom: 10px; width: 68px; height: 68px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .45)); pointer-events: none; }
 .hxico.mt { width: 78px; height: 78px; right: 8px; bottom: 6px; object-fit: cover; border-radius: 8px; -webkit-mask-image: radial-gradient(circle at 60% 55%, #000 55%, transparent 72%); mask-image: radial-gradient(circle at 60% 55%, #000 55%, transparent 72%); filter: none; }
 .hxrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -1586,30 +1605,20 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
 .hxfx .nm b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .hxfx mark { background: none; color: var(--hx-acc); font-weight: 700; }
 .hxnw.new .ch::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--hx-acc); vertical-align: 1px; }
-@media (max-width: 1250px) { .hxrow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hxcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1250px) { .hxrow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hxrow > .hxmk.w3 { grid-column: 1 / -1; } }
 /* Mobil (Joakim 2026-11-29): de två stora rutorna står kvar bredvid varandra, kompakta; frågekorten två i bredd. */
-@media (max-width: 700px) {
-  .hxtop { gap: 8px; }
-  .hxbig { min-height: 0; gap: 6px; padding: 12px 11px 40px; }
-  .hxs { gap: 7px; }
-  .hxbig .hxlbl { font-size: 10px; letter-spacing: .06em; line-height: 1.25; }
-  .hxbig .hxit { gap: 8px; max-width: 100%; align-items: flex-start; }
-  .hxbig .hxit .ic.big { width: 34px; height: 34px; }
-  .hxbig .hxit b { font-size: 16px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .hxbig .hxpr { flex-wrap: wrap; gap: 4px 10px; }
-  .hxbig .hxpr > div + div { padding-left: 10px; }
-  .hxbig .hxpr small { font-size: 11px; } .hxbig .hxpr b { font-size: 13.5px; }
-  .hxbig .hxpr strong { order: -1; flex-basis: 100%; font-size: 27px; }
-  .hxbig p { font-size: 11.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .hxbig .hxbtn { padding: 7px 10px; font-size: 13px; }
-  .hxbig .hxpic { width: 100%; opacity: .22; }
-  .hxcards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
-  .hxcards > .hxcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .hxcard { min-height: 96px; padding: 11px 11px 12px; }
-  .hxcard .q { font-size: 12.5px; } .hxcard > b { margin-top: 6px; padding-right: 0; font-size: 19px; } .hxcard > b.sm { font-size: 16px; }
-  .hxcard > small { padding-right: 36px; font-size: 11.5px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .hxcard .hxico { width: 40px; height: 40px; right: 8px; bottom: 8px; opacity: .9; } .hxcard .hxico.mt { width: 48px; height: 48px; right: 4px; bottom: 4px; } .hxcard .hxico.bz { width: 34px; height: 34px; }
+@media (max-width: 1250px) { .atlas { grid-template-columns: 260px minmax(0, 1fr) 260px; } .atpage { align-self: center; } .hxtop { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hxbig.market { grid-column: 1 / -1; } .atc { min-height: 104px; } .atmid { padding: 14px; gap: 10px; } .atmid h2 { font-size: 24px; } }
+@media (max-width: 900px) {
+  .atlas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .atmid { grid-area: 1 / 1 / 2 / 3; padding: 16px 12px; } .atpage.kal { grid-area: 2 / 1; } .atpage.ek { grid-area: 2 / 2; } .atpage::after { display: none; }
+  .atc { padding: 10px 10px; } .atc b { font-size: 16px; } .atc p { font-size: 12px; } .atlv input { height: 40px; } .atp span { font-size: 10.5px; padding: 2px 5px 3px; } .atp i { width: 7px; height: 7px; } .atp.on i { width: 12px; height: 12px; }
 }
+@media (max-width: 700px) {   /* telefonen: rubrik, reglage, en karta med växel, sedan korten */
+  .atlas { display: flex; flex-direction: column; } .atmid { display: contents; } .atmid h2 { order: 1; margin: 14px 12px 6px; } .atlv { order: 2; margin: 0 14px; } .atsw { order: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 12px 10px; } .atpage { order: 4; align-self: auto; } .atleg { order: 5; margin: 10px 12px 0; } .atgo { order: 6; margin: 12px; }
+  .atsw button { all: unset; cursor: pointer; box-sizing: border-box; height: 44px; text-align: center; border-radius: 7px; border: 1px solid var(--hx-line); color: #C3CDD3; font: 600 14px/1 "Instrument Sans", system-ui, sans-serif; } .atsw button[aria-pressed=true] { color: #1E1508; background: linear-gradient(#F2CB72, #E0A845); border-color: transparent; } .atsw button:focus-visible { outline: 2px solid #fff; }
+  .atlas[data-map="1"] .atpage.ek, .atlas[data-map="0"] .atpage.kal { display: none; } .atp { width: 32px; height: 32px; margin: -16px 0 0 -16px; } .atp i { width: 9px; height: 9px; } .atp.on i { width: 15px; height: 15px; } .atp span { font-size: 12px; top: 26px; } .atp.up span { bottom: 26px; } .atp.rt span { left: 27px; } .atp.lf span { right: 27px; } .atc.mob > img { opacity: .6; }
+  .hxbig h3 a, .hxmkh a { display: inline-flex; align-items: center; min-height: 44px; margin: -14px 0; padding-left: 14px; }
+}
+@media (max-width: 700px) { .hxtop { grid-template-columns: minmax(0, 1fr); gap: 10px; } .hxbig { min-height: 230px; } .hxmk .hxlist { grid-template-columns: minmax(0, 1fr); } .hxmk .hxli:nth-child(2) { box-shadow: inset 0 1px 0 var(--hx-line); } .hxmk .hxli:nth-child(n+7), #hxnewsb .hxnw:not(.hxfx):nth-child(n+5), #hxblueb .hxnw:nth-child(n+5) { display: none; } .hxtabs button { min-height: 34px; } }
 @media (max-width: 1400px) { .hxspark { width: 110px; } }
 @media (max-width: 700px) { .hxspark { display: none; } .hxrow { grid-template-columns: minmax(0, 1fr); } .hxbox.wide { grid-column: auto; } .hxreg button { padding: 12px 16px; } .hxchips button { width: 40px; height: 40px; } .hxfixq { height: 36px; max-width: none; } .hxpr strong { font-size: 32px; } .hxit { max-width: 100%; } .hxit b { font-size: 20px; } .hxpic { width: 60%; opacity: .35; } }
 .hchips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1765,7 +1774,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   .seg button, .seg .lbl { height: 40px; white-space: nowrap; } .seg button { padding: 0 12px; }
   .strip .star, .strip .lnk { height: 40px; }
   .chip { min-height: 40px; }
-  .hxdots { gap: 6px; } .hxdots button { width: 40px; height: 40px; }
+  .hxdots { gap: 2px; bottom: 2px; } .hxdots button { width: 36px; height: 40px; }
   td { border-bottom-color: rgba(255, 255, 255, .06); }   /* radlinjen syns på telefon */
   .qplayer select, .dgtools select, .crq, .seg .lbl input { font-size: 16px; }   /* iPhone zoomar inte in i fält med 16 px */
   :root { --q3: #2f8df0; --q4: #b45ff5; }   /* blå/lila varunamn läsbara på telefon (kontrast ≥ 4,5:1) */
@@ -1839,7 +1848,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
 
 <div class="win">
   <header class="top">
-    <a class="home" id="home" href="#" data-t-title="home_tip" title="">
+    <a class="home" id="homelogo" href="#" data-t-title="home_tip" title="">
     <img class="logo" id="logo" alt="" width="80" height="80">
     <img class="alogo" id="alogo" alt="" width="80" height="64">
     <div class="title">
@@ -2498,7 +2507,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       about_data: "Blizzard data older than 30 days is not kept.",
       npc_gives: "Gives", npc_ends: "Ends", npc_none: "No data for this NPC.", npc_fail: "The NPC could not be loaded.",
       npc_f_quest: "Quest giver", npc_f_vendor: "Vendor", npc_f_trainer: "Trainer", npc_f_flight: "Flight master", npc_f_inn: "Innkeeper", npc_f_bank: "Banker", npc_f_ah: "Auctioneer", npc_f_stable: "Stable master", npc_f_repair: "Repair",
-      scan_at: "Updated %1 at %2", next_upd: "Next update ≈ %1 · in %2 min", next_due: "New prices any minute – check now", next_tip: "Blizzard updates auction prices about once an hour. The page picks them up a few minutes later.", m_faction: "Faction", m_ah: "Auction house", m_ah_own: "Faction AH", m_ah_bw: "Blackwater", m_realm: "Realm type", m_region: "Region", home_tip: "Start page", sect_tip: "Back to the start of this tab", h_title: "Welcome to Azeroth Atlas", h_sub: "Auction prices, players, quests and loot for WoW Forever. Pick a place to start.", h_search: "Search everything", h_n_items: "%1 items on the AH", h_n_cheap: "%1 cheaper than usual", h_n_friends: "%1 friends", h_cheap: "Buy cheap", hx_cheap_s: "Below the usual price", hx_rise_s: "Above the usual price", hx_hot_s: "Price and sold per day", hx_gph_s: "Gold an hour", hx_craft_s: "Profit per craft", hx_dayt_s: "Profit per item", hx_watch_s: "Items you starred", hx_ppl_s: "Friends and recent", hx_perh: "an hour", hx_all: "View all: %1", hx_skill: "Skill %1–%2", hx_lvl: "Lvl %1–%2", hx_cave: "Everlook yeti cave", ga_cave_h: "Hot spot: yeti cave at Everlook", ga_cave_s: "Ice Thistle yetis and Rich Thorium Veins in the same cave. Mine the veins, skin the yetis, run back and start over. Easiest with stealth.", ga_cave_v: "Veins", ga_cave_y: "Yetis, skinned", ga_cave_c: "One Arcane Crystal", ga_cave_n: "Estimate: %1 veins and %2 yetis an hour, with the drop rates of the Classic database. Not timed on Forever yet, and other miners in the cave cost you veins.", h_save: "Biggest saving right now", h_usual: "Usual price", h_listed: "Listed at", h_under: "under the usual price", h_n_sold: "%1 sold a day", h_open: "Open item",
+      scan_at: "Updated %1 at %2", next_upd: "Next update ≈ %1 · in %2 min", next_due: "New prices any minute – check now", next_tip: "Blizzard updates auction prices about once an hour. The page picks them up a few minutes later.", m_faction: "Faction", m_ah: "Auction house", m_ah_own: "Faction AH", m_ah_bw: "Blackwater", m_realm: "Realm type", m_region: "Region", home_tip: "Start page", sect_tip: "Back to the start of this tab", h_title: "Welcome to Azeroth Atlas", h_sub: "Auction prices, players, quests and loot for WoW Forever. Pick a place to start.", h_search: "Search everything", h_n_items: "%1 items on the AH", h_n_cheap: "%1 cheaper than usual", h_n_friends: "%1 friends", h_cheap: "Buy cheap", at_h: "Where should you go?", at_lv: "Level %1", at_pick: "Your level", at_kal: "Kalimdor", at_ek: "Eastern Kingdoms", at_range: "Level %1–%2", at_new: "New in Forever", at_zone: "Quest in", at_dg: "Dungeon", at_farm: "Make gold", at_pet: "Rare beast", at_also: "also %1", at_boss: "%1 bosses", at_gph: "%1 an hour in %2", at_beast: "%1, level %2, %3", at_dg0: "The first dungeon opens at level 10", at_farm0: "Gold farms start at level 10", at_all: "See all", at_leg1: "Fits your level", at_leg2: "New in Forever", at_stat: "Zones for level %1: %2", at_tal: "Your class", at_start: "Starting zone", mk_today: "Auction house today", sl_pause: "Stop the rotation", sl_play: "Start the rotation", sl_secret: "Secrets & hidden items", sl_fresh: "New in Forever", sl_market: "On the market", sl_read: "Read the guide", sl_raid_t: "Three raids are open", sl_raid_p: "Barrow Deeps, Hyjal Summit and Onyxia's Lair. What to know, how to get in and what to bring.", sl_raid_b: "See the raids", sl_dg_t: "%1 new dungeons", sl_dg_p: "%1 and more, with bosses and loot.", sl_dg_b: "See the dungeons", sl_mt_p: "Mount of the day. See how to get it, and the other %1 mounts on Forever.", sl_mt_b: "See the mount", sl_tal_t: "Plan your talents", sl_tal_p: "Try a build for any class, with guides from level 1 to 60.", sl_tal_b: "Open the classes", sl_craft_p: "Costs %1 to make, sells for %2 before the 5% cut.", sl_rise_p: "Usually %1, now %2.", sl_farm_p: "The best paid farm right now: %1.", sl_farm_b: "See the farms", mk_h: "Market", mk_gph: "Gold farms", hx_cheap_s: "Below the usual price", hx_rise_s: "Above the usual price", hx_hot_s: "Price and sold per day", hx_gph_s: "Gold an hour", hx_craft_s: "Profit per craft", hx_dayt_s: "Profit per item", hx_watch_s: "Items you starred", hx_ppl_s: "Friends and recent", hx_perh: "an hour", hx_all: "View all: %1", hx_skill: "Skill %1–%2", hx_lvl: "Lvl %1–%2", hx_cave: "Everlook yeti cave", ga_cave_h: "Hot spot: yeti cave at Everlook", ga_cave_s: "Ice Thistle yetis and Rich Thorium Veins in the same cave. Mine the veins, skin the yetis, run back and start over. Easiest with stealth.", ga_cave_v: "Veins", ga_cave_y: "Yetis, skinned", ga_cave_c: "One Arcane Crystal", ga_cave_n: "Estimate: %1 veins and %2 yetis an hour, with the drop rates of the Classic database. Not timed on Forever yet, and other miners in the cave cost you veins.", h_save: "Biggest saving right now", h_usual: "Usual price", h_listed: "Listed at", h_under: "under the usual price", h_n_sold: "%1 sold a day", h_open: "Open item",
       h_st_items: "On the auction house", h_st_items_s: "items with a price", h_st_cheap: "Cheaper than usual", h_st_cheap_s: "items that sell well", h_st_gold: "Traded per day", h_st_gold_s: "market price × sold a day", h_st_upd: "Prices updated", h_min_ago: "%1 min ago", h_h_ago: "%1 h ago",
       h_q_mount: "Which mount is next?", h_q_mount_s: "%1 mounts on Forever", h_q_tal: "Plan your talent build", h_points: "points", h_q_tal_s: "Build and share for every class",
       h_q_farm: "What is worth farming?", h_q_craft: "Which craft pays most?", h_per_craft: "per craft", h_q_new: "What is new in Forever?", h_n_dungeons: "%1 new dungeons", h_q_new_s: "%1 new items with loot tables", h_rise: "Rising prices", h_hot: "Best sellers", h_gph: "Gold farms", h_craft: "Craft for profit", h_dayt: "Day trades", h_all: "View all →", h_overview: "Market overview", rd_title: "Raids on Forever", rd_opens: "Opens 9 December", rd_players: "players", rd_bosses: "Bosses", rd_level: "Level", rd_att: "Attunement", rd_reset: "Reset", rd_weekly: "Weekly",
@@ -7564,7 +7573,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   var ZO_PAL = ["#7ad35a", "#ff6b5a", "#5aa0ff", "#d48cff", "#ffb347", "#4fd6cf", "#ff8ad8", "#ffe066", "#e2e2e2", "#c08040", "#9fe8a0", "#80a0ff", "#ff9f43", "#b0b0ff"];
   function zoIndex() {
     if (!zoIxP) zoIxP = fetch(DATA_BASE + "zoner/index.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { ZO_IX = j; return j; }).catch(function () { zoIxP = null; return []; });
+      .then(function (j) { j.forEach(function (z) { z[2] = zoFixLv(z[0], z[2]); }); ZO_IX = j; return j; }).catch(function () { zoIxP = null; return []; });
     return zoIxP;
   }
   function zoSlug(z) { return String(z).toLowerCase().replace(/[^a-z0-9]/g, ""); }
@@ -7579,6 +7588,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     return ZOF[k];
   }
   function zoHash() { return "#zone=" + encodeURIComponent(ZO.zone) + (ZO.sel ? "&zs=" + encodeURIComponent(ZO.sel) : ""); }
+  function zoFixLv(z, lv) { var a = ATLAS[z]; return a && a[3] ? [a[3], a[4]] : lv; }   // atlasens zonlevel före questens spann (Westfall blev 12–44)
   function zoLvl(lv) { return lv && lv[0] ? t("zo_lvl", lv[0], lv[1]) : ""; }
   function zoCont(c) { return c === 0 || c === 1 ? t("zo_cont" + c) : ""; }
   function zoIc(n) { return '<img class="ci" src="' + RICON + n + '.jpg" alt="" loading="lazy">'; }
@@ -7812,7 +7822,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       return zoLoad(name).then(function (d) {
         if (mode !== "zo") return;
         var same = ZO.zone === name;
-        ZO.zone = name; ZO.d = d; ZO.sel = keep && same ? ZO.sel : sel || "";
+        ZO.zone = name; ZO.d = d; d.lv = zoFixLv(name, d.lv); ZO.sel = keep && same ? ZO.sel : sel || "";
         if (!keep && !same) { query = ""; $("q").value = ""; }
         drawMode(); drawCats(); view = []; shown = 0; draw(); zoMain(); zoSide();
         if (!keep) toTop();
@@ -8439,7 +8449,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     }).observe(right, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
     // Flikar, underflikar, rubriken och sökningen visar listan igen – i capture-fasen, så vyn är borta innan appen pushar nästa steg.
     document.addEventListener("click", function (e) {
-      if (document.body.classList.contains("mdet") && e.target.closest && e.target.closest(".mode button, .mmore button, .subrow button, #sect, #qbtn, #home")) mobDet(false, true);
+      if (document.body.classList.contains("mdet") && e.target.closest && e.target.closest(".mode button, .mmore button, .subrow button, #sect, #qbtn, #homelogo")) mobDet(false, true);
     }, true);
     $("q").addEventListener("input", function () { mobDet(false, true); });
     window.addEventListener("popstate", function (e) {
@@ -8658,14 +8668,23 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function toTop() { var lb = document.querySelector(".left .scroll"); if (lb) lb.scrollTop = 0; }
   // Hem (Joakim 2026-11-16): medaljongen eller rubriken = som Search med tom ruta: ingen sökning, ingen kategori, överst,
   // och de senaste uppgifterna hämtas.
-  $("home").addEventListener("click", function (e) { e.preventDefault(); homeOpen(); });   // loggan: startsidan (Joakim 2026-11-20)
+  $("homelogo").addEventListener("click", function (e) { e.preventDefault(); homeOpen(); });   // loggan: startsidan (Joakim 2026-11-20)
   $("sect").addEventListener("click", function () { tabHome(); });   // flikens rubrik: flikens start
   // Startsidan (Joakim 2026-11-20): flikarna som rutor, billigt just nu, din lista och dina spelare. Länkarna är vanliga
   // #-adresser, så bakåt, mittenklick och kopiera fungerar som överallt; popstate ritar sidan från adressen.
   var homeRaf = 0, homeRecTry = false, homeKatIdx = null, homeCoTry = false, homeAlTry = false, homeAL = null, homeNews = null, homeNewsTry = false, homeFmTry = false, homeFiTry = false;
   // Stora korten: vilken av topp 3 som visas, prickarna byter utan att rita om sidan, och var 8:e s byts den av sig själv
   // (inte medan musen eller fokus är på kortet, inte i en dold flik).
-  var homeSlide = { craft: 0, rise: 0 };
+  var homeSlide = { secret: 0, fresh: 0, market: 0 }, homeTick = 0, homeDgTry = false, homeHuTry = false, MK_KEY = "atlas-market";
+  var homeMk = (function () { try { return localStorage.getItem(MK_KEY) || "cheap"; } catch (e) { return "cheap"; } })();
+  var homePz = (function () { try { return localStorage.getItem("atlas-paus") === "1"; } catch (e) { return false; } })();
+  function hxPz() { return '<button type="button" class="pz" data-hxpz aria-pressed="' + homePz + '" aria-label="' + t(homePz ? "sl_play" : "sl_pause") + '" title="' + t(homePz ? "sl_play" : "sl_pause") + '"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" fill="currentColor"><path d="' + (homePz ? "M2 1l7 4-7 4z" : "M2 1h2v8H2zM6 1h2v8H6z") + '"/></svg></button>'; }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-hxpz]"); if (!b) return;
+    homePz = !homePz; try { localStorage.setItem("atlas-paus", homePz ? "1" : "0"); } catch (e2) { /* gäller tills sidan stängs */ }
+    var kind = b.closest(".hxbig").dataset.hxk; document.querySelectorAll("[data-hxpz]").forEach(function (x) { x.outerHTML = hxPz(); });
+    var n = document.querySelector('.hxbig[data-hxk="' + kind + '"] [data-hxpz]'); if (n) n.focus({ preventScroll: true });
+  });
   function hxShow(kind, k) {
     var box = document.querySelector('.hxbig[data-hxk="' + kind + '"]'); if (!box) return;
     var sl = box.querySelectorAll(".hxs"), dt = box.querySelectorAll("[data-hxdot]"); if (!sl.length) return;
@@ -8695,17 +8714,109 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     hxTipEl.style.left = Math.round(r.left + cx / W * r.width) + "px"; hxTipEl.style.top = Math.round(r.top + cy / H * r.height - 8) + "px";
   });
   document.addEventListener("click", function (e) {
-    var sx = e.target.closest && e.target.closest("[data-hxsec]");   // Secrets: tre nya kort
-    if (sx) { e.preventDefault(); homeSecPos += 3; var bx = sx.closest(".hwbox"), inner = bx && bx.querySelector(".hxsec"); if (inner) inner.innerHTML = hwPick().map(hwCard).join(""); return; }
     var fb = e.target.closest && e.target.closest("[data-hwfac]");   // Secrets: fraktionsfiltret
     if (fb) { e.preventDefault(); hwFacSel = fb.dataset.hwfac; try { localStorage.setItem("hwFac", hwFacSel); } catch (e2) {} if (homeOn) homeDraw(); if (mode === "dg" && DG) dgDetail(); return; }
     var d = e.target.closest && e.target.closest("[data-hxdot]"); if (!d) return;
     e.preventDefault(); var p = d.getAttribute("data-hxdot").split(":"); hxShow(p[0], +p[1]);
   });
-  setInterval(function () {
-    if (!homeOn || document.hidden) return;
-    ["craft", "rise"].forEach(function (kind) { var box = document.querySelector('.hxbig[data-hxk="' + kind + '"]'); if (box && !box.matches(":hover") && !box.contains(document.activeElement)) hxShow(kind, (homeSlide[kind] || 0) + 1); });
-  }, 8000);
+  setInterval(function () {   // ett kort i taget, var 4:e sekund: varje kort står i 12 s
+    if (!homeOn || homePage !== "home" || homePz || document.hidden || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var kind = ["secret", "fresh", "market"][homeTick++ % 3], bx = document.querySelector('.hxbig[data-hxk="' + kind + '"]');
+    if (bx && !bx.matches(":hover") && !bx.contains(document.activeElement)) hxShow(kind, (homeSlide[kind] || 0) + 1);
+  }, 4000);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-hxmk]"); if (!b) return;
+    homeMk = b.dataset.hxmk; try { localStorage.setItem(MK_KEY, homeMk); } catch (e2) { /* gäller tills sidan stängs */ }
+    homeDraw(); var n = document.querySelector('[data-hxmk="' + homeMk + '"]'); if (n) n.focus({ preventScroll: true });
+  });
+  // ---- Atlasen överst (Joakim 2026-12-17: "jag vill ju att det ska vara en Azeroth WoW Atlas"): spelets två kontinentkartor
+  // som ett uppslag, med en level-väljare i mitten som tänder zonerna. Zon: [kontinent (1 Kalimdor, 0 Eastern Kingdoms),
+  // x, y i procent av bilden, lägsta, högsta level (0 = ny i Forever, level okänd), sida (H/A = bara den sidans hemland)].
+  var ATLAS = {
+    "Durotar": [1, 65.2, 52.1, 1, 10, "H"], "Mulgore": [1, 43, 60.5, 1, 10, "H"], "Tirisfal Glades": [0, 31.2, 20.7, 1, 10, "H"], "Elwynn Forest": [0, 37.2, 71.5, 1, 10, "A"], "Dun Morogh": [0, 38, 56, 1, 10, "A"], "Teldrassil": [1, 30.5, 9.2, 1, 10, "A"],
+    "The Barrens": [1, 54, 58, 10, 25, "H"], "Silverpine Forest": [0, 27.6, 29.8, 10, 20, "H"], "Westfall": [0, 28.1, 78, 10, 20, "A"], "Loch Modan": [0, 56.8, 55.1, 10, 20, "A"], "Darkshore": [1, 40, 25, 10, 20, "A"], "Redridge Mountains": [0, 53.1, 72.4, 15, 25, "A"],
+    "Stonetalon Mountains": [1, 33.2, 46.8, 15, 27], "Ashenvale": [1, 45, 40.6, 18, 30], "Duskwood": [0, 39.2, 78.2, 18, 30], "Wetlands": [0, 51.2, 46.7, 20, 30], "Hillsbrad Foothills": [0, 39.3, 35, 20, 30], "Thousand Needles": [1, 53.6, 76, 25, 35],
+    "Alterac Mountains": [0, 39.8, 28.5, 30, 40], "Arathi Highlands": [0, 52.5, 37, 30, 40], "Desolace": [1, 26.2, 56.7, 30, 40], "Stranglethorn Vale": [0, 38, 90, 30, 45], "Dustwallow Marsh": [1, 61, 68.4, 35, 45], "Badlands": [0, 56.5, 60.9, 35, 45], "Swamp of Sorrows": [0, 58, 77.5, 35, 45],
+    "The Hinterlands": [0, 57.6, 29.5, 40, 50], "Feralas": [1, 27, 72.2, 40, 50], "Tanaris": [1, 60, 88, 40, 50], "Searing Gorge": [0, 43, 61.5, 45, 50], "Azshara": [1, 72.4, 36.7, 45, 55], "Blasted Lands": [0, 55, 84, 45, 55], "Un'Goro Crater": [1, 46, 83.5, 48, 55], "Felwood": [1, 44, 31.5, 48, 55],
+    "Burning Steppes": [0, 46.7, 66.6, 50, 58], "Western Plaguelands": [0, 46.7, 22.4, 51, 58], "Eastern Plaguelands": [0, 63.2, 19.5, 53, 60], "Winterspring": [1, 62, 24.5, 53, 60], "Silithus": [1, 32, 84, 55, 60], "Moonglade": [1, 52, 18.5, 55, 60], "Deadwind Pass": [0, 48.9, 79, 55, 60],
+    "Mount Hyjal": [1, 55, 32, 0, 0], "Riverglades": [0, 65, 67, 0, 0], "Shen'dralas": [1, 33, 64.5, 0, 0] };
+  var ATL_KEY = "atlas-level";
+  var atLvl = (function () { try { var v = +localStorage.getItem(ATL_KEY); return v >= 1 && v <= 60 ? v : 20; } catch (e) { return 20; } })();
+  function atOk(z) { var a = ATLAS[z], m = mySide() === "alliance" ? "A" : "H"; return a && a[3] > 0 && (!a[5] || a[5] === m); }
+  function atFits(z) { return atOk(z) && atLvl >= ATLAS[z][3] && atLvl <= ATLAS[z][4]; }
+  function atZones() { return Object.keys(ATLAS).filter(atFits).sort(function (a, b) { var A = ATLAS[a], B = ATLAS[b]; return Math.abs(atLvl - (A[3] + A[4]) / 2) - Math.abs(atLvl - (B[3] + B[4]) / 2); }); }
+  function atPage(c) {
+    var pins = Object.keys(ATLAS).filter(function (z) { return ATLAS[z][0] === c; }).map(function (z) {
+      var a = ATLAS[z], on = atFits(z), lv = a[3] ? t("at_range", a[3], a[4]) : t("at_new");
+      return '<a class="atp' + (on ? " on" : "") + (a[3] ? "" : " nu") + '" data-atz="' + esc(z) + '" href="#zone=' + encodeURIComponent(z) + '" style="left:' + a[1] + "%;top:" + a[2] + '%" aria-label="' + esc(z + ", " + lv) + '"><i></i><span>' + esc(z) + "<small>" + lv + "</small></span></a>";
+    }).join("");
+    return '<div class="atpage ' + (c ? "kal" : "ek") + '"><img src="' + ASSET_BASE + "backgrounds/" + (c ? "atlas-kalimdor" : "atlas-eastern") + '.webp" alt="' + t(c ? "at_kal" : "at_ek") + '" width="690" height="960">' + pins + "</div>";
+  }
+  function atCard(lbl, href, h, p, pic, cls) { return '<a class="atc ' + (cls || "") + '" href="' + href + '">' + (pic ? '<img src="' + esc(pic) + '" alt="" loading="lazy">' : "") + "<small>" + lbl + "</small><b>" + h + "</b><p>" + p + "</p></a>"; }
+  function atGo() {   // fyra förslag för din level: zon, dungeon, guldfarm, rare beast. Saknas något fylls det på med fler zoner och klassguiden
+    var mk = house !== 113 ? "&m=" + house : "", z = atZones().filter(function (x) { return x !== "Moonglade" && x !== "Deadwind Pass"; }), L = [], near = function (lo, hi) { return Math.abs(atLvl - (lo + hi) / 2); }, render = "https://render.worldofwarcraft.com/eu/npcs/zoom/creature-display-", wait = function (l, h) { L.push(atCard(l, h, t("ar_loading"), "", "")); };
+    var zc = function (n, also) { var a = ATLAS[n]; return atCard(t(a[3] === 1 ? "at_start" : "at_zone"), "#zone=" + encodeURIComponent(n), esc(n), t("at_range", a[3], a[4]) + (also && z[1] ? ", " + t("at_also", esc(z.slice(1, 3).join(", "))) : ""), huZUrl(n), "map"); };
+    var d = dgList.filter(function (x) { return !x.raid && atLvl >= x.min && atLvl <= x.max; }).sort(function (a, b) { return near(a.min, a.max) - near(b.min, b.max); })[0];
+    if (d) L.push(atCard(t("at_dg"), "#dungeon=" + d.map, esc(d.name), t("at_range", d.min, Math.min(60, d.max)) + (d.bosses.length ? ", " + t("at_boss", d.bosses.length) : ""), dgBg(d) || ASSET_BASE + "icons/nav-dungeons.png", dgBg(d) ? "" : "icn")); else if (!DG) wait(t("at_dg"), "#tab=dg");
+    var b = atLvl < 8 || !D ? null : fmBands().sort(function (x, y) { return Math.abs(x.lvl - atLvl) - Math.abs(y.lvl - atLvl); })[0], c = b && b.spots[0];
+    if (c) L.push(atCard(t("at_farm"), fmLink(b.lvl, c.s) + mk, esc(c.s.name), t("at_gph", gaMoney(c.gph), esc(c.s.zone)), c.s.disp ? render + c.s.disp + ".jpg" : ASSET_BASE + "icons/home-farm.webp", c.s.disp ? "mob" : "icn")); else if (atLvl >= 8 && (!D || !FM)) wait(t("at_farm"), "#farm" + mk);
+    var no = SG_HOME[mySide() === "alliance" ? "A" : "H"] || [], pet = !HU ? null : HU.beasts.filter(function (x) { return x.rank === 4 && x.max <= atLvl && x.zones && x.zones[0] && no.indexOf(x.zones[0].zone) < 0; }).sort(function (x, y) { return y.max - x.max || x.name.localeCompare(y.name); })[0];
+    if (pet) L.push(atCard(t("at_pet"), "#beast=" + pet.id, esc(pet.name), t("at_beast", esc(pet.family), pet.max, esc(pet.zones[0].zone)), pet.disp ? render + pet.disp + ".jpg" : ASSET_BASE + "icons/nav-hunter-pets.png", pet.disp ? "mob" : "icn")); else if (!HU && atLvl >= 8) wait(t("at_pet"), "#tab=hu");
+    var full = L.length >= 3;
+    if (z[0]) L.unshift(zc(z[0], full));
+    for (var i = 1; i < z.length && L.length < 3; i++) L.splice(i, 0, zc(z[i]));
+    if (L.length < 4) L.push(atCard(t("at_tal"), "#tab=cl", t("sl_tal_t"), t("sl_tal_p"), ASSET_BASE ? ASSET_BASE + "backgrounds/" + (mySide() === "alliance" ? "alliance-stormwind" : "horde-orgrimmar") + ".webp" : ""));
+    return L.slice(0, 4).join("");
+  }
+  function atLabels() {
+    document.querySelectorAll(".atpage").forEach(function (pg) {
+      var P = pg.getBoundingClientRect(), taken = []; if (!P.width) return;
+      var pins = [].slice.call(pg.querySelectorAll(".atp"));
+      pins.forEach(function (p) { p.classList.remove("up", "rt", "lf", "mute"); p.lastElementChild.style.marginLeft = ""; });
+      var dots = pins.filter(function (p) { return p.classList.contains("on"); });
+      dots.forEach(function (p) { var r = p.firstElementChild.getBoundingClientRect(); taken.push([r.left, r.top, r.right, r.bottom, p]); });
+      dots.forEach(function (p) {
+        var sp = p.lastElementChild, ok = ["", "up", "rt", "lf"].some(function (c) {
+          p.classList.remove("up", "rt", "lf"); if (c) p.classList.add(c); sp.style.marginLeft = "";
+          var r = sp.getBoundingClientRect(), dx = 0;
+          if (c === "" || c === "up") { if (r.left < P.left + 4) dx = P.left + 4 - r.left; else if (r.right > P.right - 4) dx = P.right - 4 - r.right; }
+          else if (r.left < P.left + 2 || r.right > P.right - 2) return false;
+          var b = [r.left + dx, r.top, r.right + dx, r.bottom];
+          if (b[1] < P.top || b[3] > P.bottom || taken.some(function (q) { return q[4] !== p && b[0] < q[2] + 2 && b[2] > q[0] - 2 && b[1] < q[3] + 1 && b[3] > q[1] - 1; })) return false;
+          if (dx) sp.style.marginLeft = dx + "px";
+          taken.push(b); return true;
+        });
+        if (!ok) { p.classList.remove("up", "rt", "lf"); p.classList.add("mute"); }   // får inte plats: namnet syns när man pekar
+      });
+    });
+  }
+  var atRs = 0; window.addEventListener("resize", function () { clearTimeout(atRs); atRs = setTimeout(atLabels, 150); });
+  var atMap = -1;   // mobilens kartväxel: -1 = följer zonen som passar bäst, annars den kontinent man tryckt på
+  function atMapNow() { var z = atZones()[0]; return atMap >= 0 ? atMap : z ? ATLAS[z][0] : 1; }
+  function atlasHtml() {
+    if (!ASSET_BASE) return "";
+    return '<section class="atlas" data-map="' + atMapNow() + '"><div class="atmid"><h2>' + t("at_h") + '</h2><label class="atlv"><b id="atlvn">' + t("at_lv", atLvl) + '</b><input id="atlvi" type="range" min="1" max="60" step="1" value="' + atLvl + '" aria-label="' + t("at_pick") + '"></label>' +
+      '<div class="atsw" role="group" aria-label="' + t("at_kal") + " / " + t("at_ek") + '">' + [1, 0].map(function (c) { return '<button type="button" data-atmap="' + c + '" aria-pressed="' + (atMapNow() === c) + '">' + t(c ? "at_kal" : "at_ek") + "</button>"; }).join("") + "</div>" +
+      '<div class="atgo" id="atgo">' + atGo() + '</div><p class="atleg"><span><i></i>' + t("at_leg1") + '</span><span class="nu"><i></i>' + t("at_leg2") + '</span></p><span class="atsr" id="atst" role="status"></span></div>' + atPage(1) + atPage(0) + "</section>";
+  }
+  function atSync(say) {   // kartan och korten för den valda leveln, utan att rita om reglaget
+    var el = document.querySelector(".atlas"); if (!el) return;
+    $("atlvn").textContent = t("at_lv", atLvl); var h = atGo(), go = $("atgo"); if (go._h !== h) { go._h = h; go.innerHTML = h; }
+    el.querySelectorAll(".atp").forEach(function (p) { p.classList.toggle("on", atFits(p.dataset.atz)); });
+    el.dataset.map = atMapNow(); el.querySelectorAll("[data-atmap]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.atmap === atMapNow())); });
+    if (say) $("atst").textContent = t("at_stat", atLvl, atZones().join(", "));
+    atLabels();
+  }
+  document.addEventListener("click", function (e) {   // Secrets-sidan: tre nya kort
+    var sx = e.target.closest && e.target.closest("[data-hxsec]"); if (!sx) return;
+    homeSecPos += 3; var bx = sx.closest(".hwbox"), inner = bx && bx.querySelector(".hxsec"); if (inner) inner.innerHTML = hwPick().map(hwCard).join("");
+  });
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-atmap]"); if (b) { atMap = +b.dataset.atmap; atSync(); } });
+  document.addEventListener("input", function (e) {
+    if (!e.target || e.target.id !== "atlvi") return;
+    atLvl = +e.target.value || 1; try { localStorage.setItem(ATL_KEY, atLvl); } catch (e2) { /* gäller tills sidan stängs */ }
+    atSync(true);
+  });
   // Rutornas bakgrunder: [eget motiv home-<namn>.webp, Blizzards bild som gäller tills det finns]. "" = din stads panorama.
   var HOME_BG = { hero: ["", ""], cheap: ["barrens", "dg-wailing-caverns"], rise: ["winterspring", "dg-scholomance"], hot: ["auction-house", ""], gph: ["ungoro", "dg-maraudon"],
     craft: ["ironforge", "dg-blackrock-depths"], dayt: ["booty-bay", "dg-zulgurub"], watch: ["ashenvale", "dg-blackfathom-deeps"], ppl: ["thunder-bluff", "dg-dire-maul"] };
@@ -8779,7 +8890,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function newsBody(kind) {
     var blue = kind === "blue";
     if (!blue) { var f = fixList(); if (f) return f; }
-    var L = homeNews ? (homeNews[kind] || []).filter(function (x) { return !blue || x.r === homeBlueR; }).slice(0, 8) : null;
+    var L = homeNews ? (homeNews[kind] || []).filter(function (x) { return !blue || x.r === homeBlueR; }).slice(0, blue ? 6 : 5) : null;
     return !L ? '<div class="hnone">' + t("ar_loading") + "</div>" : !L.length ? '<div class="hnone">' + t("h_news_none") + "</div>" : '<div class="hxlist">' + L.map(function (x) {
       var fresh = Date.now() - x.at < 864e5;
       var main = blue ? x.ex || x.title : x.title, sub = blue ? '<span class="bl">' + esc(x.by) + "</span> · " + esc(x.title) : esc(x.by);
@@ -8909,7 +9020,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   document.addEventListener("click", function () { if (hxpId) hxpHide(); }, true);
   window.addEventListener("scroll", function () { if (hxpId) hxpHide(); }, true);
   // Kortens ikoner. Filerna ligger i assets/icons/; hx-*.webp (Joakims ark, PROMPT-KORT-IKONER.md) byts in här när de finns.
-  var HX_ICON = { cheap: "nav-auction-house.png", rise: "nav-trading.png", hot: "mode-ah.png", gph: "home-farm.webp", craft: "nav-professions.png", players: "nav-armory.png", secrets: "nav-collections.png", news: "recipes.png" };
+  var HX_ICON = { cheap: "nav-auction-house.png", rise: "nav-trading.png", hot: "mode-ah.png", gph: "home-farm.webp", craft: "nav-professions.png", players: "nav-armory.png", secrets: "nav-collections.png", news: "recipes.png", fresh: "nav-dungeons.png", market: "nav-auction-house.png" };
   var HX_SVG = {
     dayt: '<circle cx="15" cy="16" r="8" fill="#F2C14E"/><path d="M15 3v3M15 26v3M2 16h3M5.8 6.8l2.1 2.1M5.8 25.2l2.1-2.1" stroke="#F2C14E" stroke-width="2.4" stroke-linecap="round"/><path d="M33 12.5a10.5 10.5 0 1 0 4 14.6A8.6 8.6 0 0 1 33 12.5z" fill="#AFC6F5" stroke="#142230" stroke-width="1.6"/>',
     watch: '<path d="M20 4l4.9 10.3 11.3 1.5-8.3 7.8 2.1 11.2L20 29.3l-10 5.5 2.1-11.2-8.3-7.8 11.3-1.5z" fill="#F2C14E" stroke="#8a6514" stroke-width="1.6" stroke-linejoin="round"/>',
@@ -8941,7 +9052,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     // (sålda/dag), så en ensam listning inte toppar (Joakims regel om blixtlistningar).
     var row = function (href, ic, nm, q, a, b, pid) { return '<a class="hxli" href="' + href + '"' + (pid ? ' data-hxp="' + pid + '"' : "") + ">" + (ic || "<span></span>") + '<span class="nm ' + qcls(q) + '">' + esc(nm) + '</span><span class="pr">' + a + '</span><span class="ch">' + b + "</span></a>"; };
     var li = function (r, href) { return row(href, iconHtml(r), r.name, r.q, hxMoney(r.min), pctHtml(r), r.id); };
-    var N = 5;   // korta listor (Joakim 2026-12-17: "extremt mycket text"); resten finns bakom rubriken
+    var N = 8;   // marknadsrutan: två spalter om fyra (korta listor (Joakim 2026-12-17: "extremt mycket text"); resten finns bakom See all)
     var traded = base.filter(function (r) { return r.day >= 10 && r.min > 0; });
     var cheap = traded.filter(function (r) { return r.dip > 0; }).sort(function (a, b) { return b.dip - a.dip; }).slice(0, N);
     var rising = traded.filter(function (r) { return r.dip < 0 && r.dip >= -300 && r.us >= 100; }).sort(function (a, b) { return a.dip - b.dip; }).slice(0, N);   // högst +300 % och vanligt pris minst 1 s: inga skenhopp
@@ -8954,14 +9065,14 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var gpSeen = {}; gp = gp.filter(function (x) { if (x.cave) return true; if (gpSeen[x.g.key]) return false; return gpSeen[x.g.key] = true; });   // bara yrkets bästa band: listan ska visa olika sätt, inte Herbalism tre gånger
     if (D && !FM && !homeFmTry) { homeFmTry = true; fmLoad().then(function () { homeLater(); }).catch(function () {}); }   // Killing: ritas om när farm.json kommit
     if (D && !FISH && !homeFiTry) { homeFiTry = true; loadFish().then(function () { homeLater(); }).catch(function () {}); }   // Fishing likaså
-    var fmTop = D && FM ? fmBands().map(function (b) { return { fm: 1, lvl: b.lvl, c: b.spots[0], v: b.spots[0].gph }; }).filter(function (x) { return x.v > 0; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 2) : [];
+    var fmTop = D && FM ? fmBands().map(function (b) { return { fm: 1, lvl: b.lvl, c: b.spots[0], v: b.spots[0].gph }; }).filter(function (x) { return x.v > 0; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 4) : [];
     var fiTop = D && FISH ? FI_BANDS.map(function (bd, k) { var c = fiSpots(k)[0]; return c ? { fi: 1, k: k, c: c, v: c.gph } : null; }).filter(function (x) { return x && x.v > 0; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 1) : [];
     gp = gp.concat(fmTop, fiTop).sort(function (a, b) { return b.v - a.v; }).slice(0, N);
     var gpHref = function (x) { return x.fm ? fmLink(x.lvl, x.c.s) + mk : x.fi ? fiLink(x.k, x.c.zone, x.c.pool) + mk : "#gather=" + x.g.key + "&band=" + (x.k + 1) + mk; };
     if (D && !RECEPT && !homeRecTry) { homeRecTry = true; loadRecept().then(function () { homeLater(); }).catch(function () {}); }   // receptdatan bara för Pays to craft
     if (D && RECEPT) buildCr();
     var craft = D && RECEPT ? crRows.filter(function (x) { var o = byId[x.rc.item]; return x.hasProfit && x.profit > 0 && x.day >= 5 && o && o.qty >= 3; }).sort(function (a, b) { return b.profit - a.profit; }).slice(0, N) : [];
-    var wl = D ? watch.map(function (w) { return byId[w.id]; }).filter(Boolean).slice(0, N) : [];
+    var wl = D ? watch.map(function (w) { return byId[w.id]; }).filter(Boolean).slice(0, 6) : [];
     // Spelare (vänner först) och guilder ur dina uppslag; level/klass/guild ur uppslaget, annars ur katalogen om den är laddad.
     var recBy = {}; arRecent.forEach(function (r) { recBy[(r.kind === "guild" ? "g" : "c") + r.slug] = r; });
     if (KAT && !homeKatIdx) { homeKatIdx = { p: {}, g: {} }; KAT.players.forEach(function (p) { homeKatIdx.p[p.s] = p; }); KAT.guilds.forEach(function (g) { homeKatIdx.g[g.s] = g; }); }
@@ -8979,8 +9090,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var x = gInfo(r.slug) || {};
       return '<a class="hxli" href="#guild=' + esc(r.slug) + '">' + (x.fa ? faIcon(x.fa) : "<span></span>") + '<span class="nm q1">&lt;' + esc(r.label) + '&gt;</span><span class="pr"></span><span class="ch dim">' + (x.n ? t("h_members", num(x.n)) : "") + "</span></a>";
     };
-    var pplHtml = chars.length || guilds.length ? (chars.length ? '<div class="hxlist">' + chars.map(pRow).join("") + "</div>" : "") + (guilds.length ? '<div class="hxlist hxg">' + guilds.map(gRow).join("") + "</div>" : "")
-      : '<div class="hnone">' + t("h_players_none") + "</div>";
+    var pplHtml = chars.length || guilds.length ? (chars.length ? '<div class="hxlist">' + chars.map(pRow).join("") + "</div>" : "") + (guilds.length ? '<div class="hxlist hxg">' + guilds.map(gRow).join("") + "</div>" : "") : "";
     var box = function (k, h, sub, all, body) {
       var inner = hxIcon(k) + "<span><b>" + h + "</b><small>" + sub + "</small></span>";
       return '<section class="hxbox"><h3 class="hxh">' + (all ? '<a href="' + all + '"' + (k === "watch" ? ' data-hxwatch="1"' : "") + ' aria-label="' + esc(t("hx_all", h)) + '">' + inner + '<i aria-hidden="true">›</i></a>' : inner) + "</h3>" + body + "</section>";
@@ -9004,78 +9114,65 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         (us > 0 ? '<line class="us" x1="0" x2="' + W + '" y1="' + Y(us) + '" y2="' + Y(us) + '"/>' : "") +
         '<polyline points="' + pts.map(function (k) { return X(k) + "," + Y(v[k]); }).join(" ") + '"/><circle cx="' + X(la) + '" cy="' + Y(v[la]) + '" r="3"/><circle class="hov" r="4" cx="-9" cy="-9"/></svg>';
     };
-    var big = function (L, kind, pic) {
-      var lbl = t(kind === "save" ? "h_save" : "h_rise_big"), img = B ? '<img class="hxpic" src="' + B + pic + '.webp" alt="" loading="lazy">' : "";
-      L = L.slice(0, 3);
-      if (!L.length) return '<div class="hxbig">' + img + '<span class="hxlbl">' + lbl + '</span><div class="hnone">' + t("h_cheap_none") + "</div></div>";
+    // Tre kort som byter bild: hemligheter, nytt i Forever och marknaden (Joakim 2026-12-17: "mer än en auction house-sida").
+    var slideBox = function (kind, lbl, all, L) {
+      if (!L.length) return "";
       var cur = Math.min(homeSlide[kind] || 0, L.length - 1);
-      var slides = L.map(function (r, k) {
-        var us = r.us || 0, diff = Math.abs(us - r.min);
-        return '<a class="hxs' + (k === cur ? " on" : "") + '" href="#item=' + r.id + mk + '"' + (k === cur ? "" : ' tabindex="-1" aria-hidden="true"') + '><span class="hxlbl">' + lbl + "</span>" +
-          '<div class="hxit">' + (iconHtml(r, true) || "") + '<b class="' + qcls(r.q) + '">' + esc(r.name) + "</b></div>" +
-          '<div class="hxpr"><div><small>' + t("h_usual") + "</small><b>" + moneyText(us) + '</b></div><div><small>' + t("h_listed") + "</small><b>" + moneyText(r.min) + "</b></div>" +
-          bigSpark(r, kind) + "<strong>" + (kind === "save" ? "−" : "+") + Math.abs(r.dip) + "%</strong></div>" +
-          "<p>" + moneyText(diff) + " " + t(kind === "save" ? "h_under" : "h_over") + " · " + t("h_n_sold", num(r.day)) + '</p><span class="hxbtn">' + t("h_open") + " →</span></a>";
-      }).join("");
-      var dots = L.length > 1 ? '<div class="hxdots">' + L.map(function (r, k) { return '<button type="button" data-hxdot="' + kind + ":" + k + '" aria-label="' + esc(t("h_show_n", k + 1, L.length)) + '" aria-pressed="' + (k === cur) + '"></button>'; }).join("") + "</div>" : "";
-      return '<div class="hxbig ' + kind + '" data-hxk="' + kind + '">' + img + slides + dots + "</div>";
+      return '<section class="hxbig ' + kind + '" data-hxk="' + kind + '"><h3 class="hxhi">' + hxIcon(kind === "secret" ? "secrets" : kind) + "<span>" + lbl + '</span><a href="' + all + '">' + t("at_all") + "</a></h3>" +
+        L.map(function (x, k) {
+          return '<a class="hxs' + (k === cur ? " on" : "") + '" href="' + x.href + '"' + (k === cur ? "" : ' tabindex="-1" aria-hidden="true"') + ">" + (x.pic ? '<img class="hxpic' + (x.pcls ? " " + x.pcls : "") + '" src="' + esc(x.pic) + '" alt="" loading="lazy">' : "") +
+            '<div class="hxit">' + (x.ic || "") + '<b class="' + (x.cls || "") + '">' + x.h + "</b></div>" + (x.num ? '<div class="hxpr"><strong>' + x.num + "</strong>" + (x.sp || "") + "</div>" : "") + "<p>" + x.p + '</p><span class="hxbtn">' + x.btn + "</span></a>";
+        }).join("") +
+        (L.length > 1 ? '<div class="hxdots">' + L.map(function (x, k) { return '<button type="button" data-hxdot="' + kind + ":" + k + '" aria-label="' + esc(t("h_show_n", k + 1, L.length)) + '" aria-pressed="' + (k === cur) + '"></button>'; }).join("") + hxPz() + "</div>" : "") + "</section>";
     };
-    var bigCraft = function (L) {
-      var lbl = t("h_craft_big"), img = B ? '<img class="hxpic" src="' + B + 'dg-blackrock-depths.webp" alt="" loading="lazy">' : "";
-      L = L.slice(0, 3);
-      if (!L.length) return '<div class="hxbig">' + img + '<span class="hxlbl">' + lbl + '</span><div class="hnone">' + t(D && RECEPT ? "h_none" : "h_cheap_none") + "</div></div>";
-      var cur = Math.min(homeSlide.craft || 0, L.length - 1);
-      var slides = L.map(function (x, k) {
-        var o = byId[x.rc.item], cd = cdRecipe(x.name), pn = RECEPT && RECEPT.profs[x.prof] || "";
-        return '<a class="hxs' + (k === cur ? " on" : "") + '" href="#recipe=' + x.rid + mk + '"' + (k === cur ? "" : ' tabindex="-1" aria-hidden="true"') + '><span class="hxlbl">' + lbl + "</span>" +
-          '<div class="hxit">' + (iconHtml(o, true) || "") + '<b class="' + qcls(o.q) + '">' + esc(x.name) + "</b></div>" +
-          '<div class="hxpr"><div><small>' + t("h_cost") + "</small><b>" + moneyText(x.cost) + '</b></div><div><small>' + t("h_sells") + "</small><b>" + moneyText(x.sell) + "</b></div>" +
-          bigSpark(o, "craft") + "<strong>+" + gaMoney(x.profit) + "</strong></div>" +
-          "<p>" + esc(pn) + (x.skill ? " · " + t("h_skill", x.skill) : "") + " · " + t("h_n_sold", num(x.day)) + (cd ? " · " + t("h_cd", cd) : "") + '</p><span class="hxbtn">' + t("h_open_rec") + " →</span></a>";
-      }).join("");
-      var dots = L.length > 1 ? '<div class="hxdots">' + L.map(function (x, k) { return '<button type="button" data-hxdot="craft:' + k + '" aria-label="' + esc(t("h_show_n", k + 1, L.length)) + '" aria-pressed="' + (k === cur) + '"></button>'; }).join("") + "</div>" : "";
-      return '<div class="hxbig craft" data-hxk="craft">' + img + slides + dots + "</div>";
-    };
-    var top = bigCraft(craft) + big(rising, "rise", "dg-zulfarrak");
-    // Fem frågekort med Joakims ikoner (mount: dagens mount ur samlingarna).
-    var I = ASSET_BASE ? ASSET_BASE + "icons/" : "";
-    var card = function (href, q, bigv, sub, pic, cls) { return '<a class="hxcard" href="' + href + '"><span class="q">' + q + ' <i>→</i></span><b class="' + (cls || "") + '">' + bigv + "</b><small>" + sub + "</small>" + (pic || "") + "</a>"; };
-    var ico = function (n) { return I ? '<img class="hxico" src="' + I + n + '.webp" alt="" loading="lazy">' : ""; };
+    var okSec = {}; hwKeys().forEach(function (k) { okSec[k] = 1; });
+    var slSecret = homeSecOrder.filter(function (k) { return okSec[k] && !/^You cannot earn/.test(DG_GUIDE[k].answer || ""); }).slice(0, 6).map(function (k) {
+      var g = DG_GUIDE[k];
+      return { href: "#howto=" + k, ic: '<img class="ic big" src="' + dgGIcon(g.icon) + '" alt="" loading="lazy">', h: esc(g.name), p: esc(hwFirst(g.answer)), btn: t("sl_read"), pic: g.map && huHasZ(g.map) ? huZUrl(g.map) : "", pcls: "map" };
+    });
+    var slFresh = [], rdd = Math.ceil((RAID_OPEN - Date.now()) / 864e5);
+    slFresh.push({ href: "#raids", h: rdd > 0 ? t("h_raid_in", rdd) : t("sl_raid_t"), p: t("sl_raid_p"), btn: t("sl_raid_b"), pic: B ? B + "dg-blackwing-lair.webp" : "" });
+    if (homeAL) slFresh.push({ href: "#tab=dg", h: t("sl_dg_t", homeAL.dungeons.length), p: t("sl_dg_p", esc(homeAL.dungeons.slice(0, 4).map(function (d) { return d.name; }).join(", "))), btn: t("sl_dg_b"), pic: ASSET_BASE ? ASSET_BASE + "dungeons/hall-of-thanes/banner.webp" : "" });
     var mts = CO ? CO.mounts.filter(function (m) { return m.img; }) : [], mt = mts.length ? mts[Math.floor(Date.now() / 864e5) % mts.length] : null;   // dagens mount
-    var cards = card(mt ? "#col=" + CO_LETTER.mounts + mt.id : "#tab=co", t("h_q_mount"), mt ? esc(mt.name) : CO ? num(CO.mounts.length) : "…",
-        CO ? t("h_q_mount_s", num(CO.mounts.length)) : t("ar_loading"), mt ? '<img class="hxico mt" src="' + esc(mt.img) + '" alt="" loading="lazy">' : "", "sm") +
-      card("#tab=cl", t("h_q_tal"), "51 " + t("h_points"), t("h_q_tal_s"), ico("home-talent")) +
-      card(gp[0] ? gpHref(gp[0]) : "#farm" + mk, t("h_q_farm"), gp[0] ? gaMoney(gp[0].v) + "/h" : "…",
-        gp[0] ? (gp[0].fm ? esc(t("fm_home_sub", gp[0].lvl, gp[0].c.s.name)) : gp[0].fi ? esc(t("fi_home_sub", FI_BANDS[gp[0].k][0], FI_BANDS[gp[0].k][1], fiName(gp[0].c))) : esc(gp[0].cave ? t("hx_cave") : gp[0].g.name) + " · " + t("ga_band", GA_BANDS[gp[0].k][0], GA_BANDS[gp[0].k][1]).toLowerCase()) : t("ar_loading"), ico("home-farm"), "up") +
-      (function () {   // raiderna öppnar 9 december (lokal tid); efter det: "Open now"
-        var at = new Date(2026, 11, 9).getTime(), dd = Math.ceil((at - Date.now()) / 864e5);
-        return card("#raids", t("h_q_raid"), dd > 1 ? t("h_raid_in", dd) : dd === 1 ? t("h_raid_1") : t("h_raid_open"), t(dd > 0 ? "h_raid_s" : "h_raid_since"),
-          '<img class="hxico bz" src="' + RICON + 'inv_misc_head_dragon_01.jpg" alt="" loading="lazy">', dd > 0 ? "" : "up");
-      })() +
-      card("#tab=dg", t("h_q_new"), homeAL ? t("h_n_dungeons", homeAL.dungeons.length) : "…", homeAL ? t("h_q_new_s", num(Object.keys(homeAL.items).length)) : t("ar_loading"), ico("home-new"));
-    var upd = $("scanTime") ? $("scanTime").textContent : "";
-    el.innerHTML = '<div class="hxhead"><h2>' + t("h_overview") + '</h2><span class="hxupd"><i></i>' + esc(upd) + "</span></div>" +
-      '<div class="hxtop">' + top + '</div><div class="hxcards">' + cards + "</div>" + hwBox(t("hw_secrets")) +
-      '<div class="hxrow">' +
-        box("cheap", t("h_cheap"), t("hx_cheap_s"), "#tab=tr&v=cheap" + mk, list(cheap, function (r) { return li(r, "#tab=tr&v=cheap&item=" + r.id + mk); })) +
-        box("rise", t("h_rise"), t("hx_rise_s"), "#fx=0&rise=1" + mk, list(rising, function (r) { return li(r, "#item=" + r.id + mk); })) +
-        box("hot", t("h_hot"), t("hx_hot_s"), "#tab=ah" + mk, list(hot, function (r) { return row("#item=" + r.id + mk, iconHtml(r), r.name, r.q, hxMoney(r.min), '<span class="dim">' + t("h_per_day", hxK(r.day)) + "</span>", r.id); })) +
-        box("gph", t("h_gph"), t("hx_gph_s"), "#farm" + mk, list(gp, function (x) {
-          var v = '<span class="down2">' + hxMoney(x.v) + "</span>";
-          if (x.fm) return row(gpHref(x), fmIcon("ic"), x.c.s.name, -1, '<span class="dim">' + t("h_lvl", x.lvl) + "</span>", v);
-          if (x.fi) return row(gpHref(x), fmIcon("ic", true), fiName(x.c), -1, '<span class="dim">' + t("hx_skill", FI_BANDS[x.k][0], FI_BANDS[x.k][1]) + "</span>", v);
-          return row(gpHref(x), ASSET_BASE ? '<img class="ic" src="' + ASSET_BASE + "icons/" + x.g.icon + '.jpg" width="18" height="18" alt="">' : "", x.cave ? t("hx_cave") : x.g.name + (x.g.de ? " · " + t("ga_de") : ""), -1,
-            '<span class="dim">' + t("hx_lvl", GA_BANDS[x.k][0], GA_BANDS[x.k][1]) + "</span>", v);
-        })) +
-        box("craft", t("h_craft"), t("hx_craft_s"), "#tab=cr" + mk, D && !RECEPT ? '<div class="hnone">' + t("h_cheap_none") + "</div>" : list(craft, function (x) {
-          var o = byId[x.rc.item];
-          return row("#recipe=" + x.rid + mk, iconHtml(o), x.name, o.q, "", '<span class="down2">+' + hxMoney(x.profit) + "</span>", o.id);
-        })) +
-        box("dayt", t("h_dayt"), t("hx_dayt_s"), "#tab=tr&v=bs" + mk, list(dayt, function (r) { return row("#tab=tr&v=bs&item=" + r.id + mk, iconHtml(r), r.name, r.q, "", tradeHtml(r, true), r.id); })) +
-        box("watch", t("h_watch"), t("hx_watch_s"), wl.length ? "#tab=ah" + mk : "", wl.length ? '<div class="hxlist">' + wl.map(function (r) { return li(r, "#item=" + r.id + mk); }).join("") + "</div>" : '<div class="hnone">' + t("h_watch_none") + "</div>") +
-        box("players", t("h_players"), t("hx_ppl_s"), "#tab=ar", pplHtml) +
-        newsBox("news") + newsBox("blue") +
+    if (mt) slFresh.push({ href: "#col=" + CO_LETTER.mounts + mt.id, h: esc(mt.name), p: t("sl_mt_p", num(CO.mounts.length - 1)), btn: t("sl_mt_b"), pic: mt.img, pcls: "mt" });
+    slFresh.push({ href: "#tab=cl", h: t("sl_tal_t"), p: t("sl_tal_p"), btn: t("sl_tal_b"), pic: B ? B + (mySide() === "alliance" ? "alliance-stormwind" : "horde-orgrimmar") + ".webp" : "" });
+    var slMarket = [];
+    if (craft[0]) (function (x) { var o = byId[x.rc.item]; slMarket.push({ href: "#recipe=" + x.rid + mk, ic: iconHtml(o, true) || "", cls: qcls(o.q), h: esc(x.name), num: "+" + gaMoney(x.profit), sp: bigSpark(o, "craft"), p: t("sl_craft_p", moneyText(x.cost), moneyText(x.sell)), btn: t("h_open_rec"), pic: B ? B + "dg-blackrock-depths.webp" : "" }); })(craft[0]);
+    if (rising[0]) (function (r) { slMarket.push({ href: "#item=" + r.id + mk, ic: iconHtml(r, true) || "", cls: qcls(r.q), h: esc(r.name), num: "+" + Math.abs(r.dip) + "%", sp: bigSpark(r, "rise"), p: t("sl_rise_p", moneyText(r.us), moneyText(r.min)), btn: t("h_open"), pic: B ? B + "dg-zulfarrak.webp" : "" }); })(rising[0]);
+    if (gp[0]) (function (x) { var nm = x.fm ? x.c.s.name : x.fi ? fiName(x.c) : x.cave ? t("hx_cave") : x.g.name; slMarket.push({ href: gpHref(x), h: t("mk_gph"), num: gaMoney(x.v) + "/h", p: t("sl_farm_p", esc(nm)), btn: t("sl_farm_b"), pic: B ? B + "dg-maraudon.webp" : "" }); })(gp[0]);
+    if (!slMarket.length) slMarket.push({ href: "#tab=ah" + mk, h: t("mk_h"), p: t("h_cheap_none"), btn: t("at_all"), pic: B ? B + "dg-zulfarrak.webp" : "" });
+    // Marknaden: en ruta med flikar i stället för sex rutor.
+    var gpRow = function (x) {
+      var v = '<span class="down2">' + hxMoney(x.v) + "</span>";
+      if (x.fm) return row(gpHref(x), fmIcon("ic"), x.c.s.name, -1, '<span class="dim">' + t("h_lvl", x.lvl) + "</span>", v);
+      if (x.fi) return row(gpHref(x), fmIcon("ic", true), fiName(x.c), -1, '<span class="dim">' + t("hx_skill", FI_BANDS[x.k][0], FI_BANDS[x.k][1]) + "</span>", v);
+      return row(gpHref(x), ASSET_BASE ? '<img class="ic" src="' + ASSET_BASE + "icons/" + x.g.icon + '.jpg" width="18" height="18" alt="">' : "", x.cave ? t("hx_cave") : x.g.name + (x.g.de ? " · " + t("ga_de") : ""), -1,
+        '<span class="dim">' + t("hx_lvl", GA_BANDS[x.k][0], GA_BANDS[x.k][1]) + "</span>", v);
+    };
+    var MK = {
+      cheap: [t("h_cheap"), t("hx_cheap_s"), "#tab=tr&v=cheap", cheap, function (r) { return li(r, "#tab=tr&v=cheap&item=" + r.id + mk); }],
+      rise: [t("h_rise"), t("hx_rise_s"), "#fx=0&rise=1", rising, function (r) { return li(r, "#item=" + r.id + mk); }],
+      hot: [t("h_hot"), t("hx_hot_s"), "#tab=ah", hot, function (r) { return row("#item=" + r.id + mk, iconHtml(r), r.name, r.q, hxMoney(r.min), '<span class="dim">' + t("h_per_day", hxK(r.day)) + "</span>", r.id); }],
+      craft: [t("h_craft"), t("hx_craft_s"), "#tab=cr", craft, function (x) { var o = byId[x.rc.item]; return row("#recipe=" + x.rid + mk, iconHtml(o), x.name, o.q, "", '<span class="down2">+' + hxMoney(x.profit) + "</span>", o.id); }],
+      dayt: [t("h_dayt"), t("hx_dayt_s"), "#tab=tr&v=bs", dayt, function (r) { return row("#tab=tr&v=bs&item=" + r.id + mk, iconHtml(r), r.name, r.q, "", tradeHtml(r, true), r.id); }],
+      gph: [t("h_gph"), t("hx_gph_s"), "#farm", gp, gpRow]
+    };
+    if (!MK[homeMk]) homeMk = "cheap";
+    var M = MK[homeMk], nMine = (wl.length ? 1 : 0) + (chars.length || guilds.length ? 1 : 0),   // tomma My list/My players visas inte, marknaden tar platsen
+      mkBox = '<section class="hxbox wide hxmk' + (nMine === 0 ? " w4" : nMine === 1 ? " w3" : "") + '"><h3 class="hxhi">' + hxIcon("market") + "<span>" + t("mk_today") + '</span></h3><div class="hxtabs" role="group" aria-label="' + t("mk_h") + '">' + Object.keys(MK).map(function (k) {
+        return '<button type="button" data-hxmk="' + k + '" aria-pressed="' + (k === homeMk) + '">' + hxIcon(k) + "<span>" + MK[k][0] + "</span></button>"; }).join("") + '</div><div class="hxmkh"><span>' + M[1] + (wl.length ? "" : ". " + t("h_watch_none")) + '</span><a href="' + M[2] + mk + '">' + t("at_all") + "</a></div>" +
+      (homeMk === "craft" && D && !RECEPT ? '<div class="hnone">' + t("h_cheap_none") + "</div>" : list(M[3], M[4])) + "</section>";
+    if (!DG && !homeDgTry) { homeDgTry = true; loadDungeons().then(function () { homeLater(); }).catch(function () {}); }
+    if (!HU && !homeHuTry) { homeHuTry = true; loadHunter().then(function () { homeLater(); }).catch(function () {}); }
+    var rest = $("hrest");   // atlasen ritas en gång: reglaget får inte bytas ut medan man drar i det
+    if (!rest || !el.querySelector(".atlas")) { el.innerHTML = '<div class="hpart">' + atlasHtml() + '</div><div class="hpart" id="hrest"></div>'; rest = $("hrest"); }
+    rest.innerHTML =
+      '<div class="hxtop">' + slideBox("secret", t("sl_secret"), "#secrets", slSecret) + slideBox("fresh", t("sl_fresh"), "#tab=dg", slFresh) + slideBox("market", t("sl_market"), "#tab=ah" + mk, slMarket) + "</div>" +
+      '<div class="hxrow">' + newsBox("news") + newsBox("blue") + mkBox +
+        (wl.length ? box("watch", t("h_watch"), t("hx_watch_s"), "#tab=ah" + mk, '<div class="hxlist">' + wl.map(function (r) { return li(r, "#item=" + r.id + mk); }).join("") + "</div>") : "") +
+        (chars.length || guilds.length ? box("players", t("h_players"), t("hx_ppl_s"), "#tab=ar", pplHtml) : "") +
       "</div>";
+    atSync();
   }
   // ---- Raid-sidan (#raids, Joakim 2026-11-20): bara bekräftat (Maxroll om Blizzards besked 2026-10-29); Classic-tips märkta.
   var RAID_OPEN = new Date(2026, 11, 9).getTime(), RAID_SRC = "https://maxroll.gg/wow-forever/news/wow-forevers-first-raids-open-on-december-9";
