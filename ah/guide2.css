@@ -1,0 +1,3 @@
+.lead{font-size:17px;line-height:1.5}.ans{border-color:#b8862b}.st{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;margin:14px 0}.st>img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#0e0b08}
+.st h3,.card h3{margin:0 0 2px;color:var(--fg);font-size:16px}.card ul+h3,.card p+h3{margin-top:14px}.st p,.card p{margin:4px 0}.map .d.num{width:24px;height:24px;margin:0;transform:translate(-50%,-50%);display:grid;place-items:center;background:#ffd100;color:#1a1208;font:800 14px/1 system-ui;border:2px solid #1a1208}
+.q2{color:#1eff00}.q3{color:#3d9bff}.q4{color:#c76bff}.q5{color:#ff8000}.cols{columns:2;column-gap:28px}.cols li{break-inside:avoid}@media(max-width:600px){.cols{columns:1}}
