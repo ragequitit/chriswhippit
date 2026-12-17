@@ -2320,7 +2320,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       kg_h: "%1 from level 1 to 60", kg_diff: "For beginners", kg_diff_1: "Easy", kg_diff_2: "Medium", kg_diff_3: "Hard", kg_spec: "Leveling spec", kg_stats: "Look for", kg_role: "Roles",
       kg_rot: "On a normal mob", kg_cost: "Training %1", kg_tal_at: "Talents at %1: %2", kg_none: "The beginner guide for %1 is on its way. The talent calculator and spells are in the list meanwhile.",
       kg_sub: "Beginner guide · level 1–60", kg_lvbuild: "Leveling build", kg_open: "Open in talent calculator", kg_order: "Talent order, first point first", kg_back: "Guide",
-      kg_src_h: "Sources:", kg_src_txt: "The build, the spell levels and the tips are put together from %1 published Forever guides and rewritten in our own words.", kg_unsure: "Where the guides disagree (%1)", kg_note: "Written for WoW Forever's own talent trees, which differ from Classic. The talent order and the tips are taken from several published Forever guides (linked above), rewritten here. Spells, levels and trainer costs come from the game's data. Hover an icon for its tooltip; click a spell for details.",
+      kg_src_h: "Sources:", kg_src_txt: "The build, the spell levels and the tips are put together from %1 published Forever guides and rewritten in our own words.", kg_unsure: "Where the guides disagree (%1)", kg_note: "Written for WoW Forever's own talent trees, which differ from Classic. The talent order and the tips are put together from several published Forever leveling guides and rewritten here. Spells, levels and trainer costs come from the game's data. Hover an icon for its tooltip; click a spell for details.",
       kg_quest: "From a quest", kg_key: "Don't miss this one",
       kg_at: "Guide at level", kg_at_tip: "Type a level (10–60): the calculator shows the beginner guide's talents as they should be at that level.", kg_at_card: "Talents at level", kg_show: "Show", cl_v_spells: "Spells", cl_v_pets: "Pet spells", cl_v_quests: "Class quests", cl_v_trainers: "Trainers",
       cl_col_spell: "Spell", cl_col_cost: "Cost", cl_col_cost_tip: "What the trainer charges in the Classic database (prices may differ on Forever)", cl_col_line: "Tree", cl_col_pet: "Pet", cl_col_trainer: "Trainer",
@@ -7389,7 +7389,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       Object.keys(DG_GUIDE).forEach(function (k) {
         var g = DG_GUIDE[k], nm = g.item && g.items[g.item] ? g.items[g.item][0] : g.title;
         ix.push({ k: "guide", n: g.title, l: lc(nm + " " + g.title + " " + (g.find || "")), h: dgGHash(k), i: '<img src="' + dgGIcon(g.icon) + '" alt="" loading="lazy">', s: g.link[0] });
-        Object.keys(g.items).forEach(function (id) { if (!byId[id] && !gItems[id]) { gItems[id] = 1; ix.push({ k: "item", n: g.items[id][0], l: lc(g.items[id][0]), h: "#item=" + id, i: xIcon(id, g.items[id][1]), c: qcls(g.items[id][1]), s: t("it_notah") }); } });
+        Object.keys(g.items).forEach(function (id) { if (!byId[id] && !gItems[id]) { gItems[id] = 1; ix.push({ k: "item", n: g.items[id][0], l: lc(g.items[id][0]), h: dgGHash(k), i: xIcon(id, g.items[id][1]) || '<img src="' + dgGIcon(g.icon) + '" alt="" loading="lazy">', c: qcls(g.items[id][1]), s: g.link[0] }); } });   // inte på AH: träffen öppnar guiden direkt (Joakim 2026-12-17)
       });
       GS.ix = ix; return ix;
     });
@@ -10953,8 +10953,6 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         '<div class="kgtop"><ul class="kgtips">' + b.tips.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><div class="kgrot"><h4>' + t("kg_rot") + "</h4><div>" + rot + "</div></div></div>" +
         '<ol class="kglv">' + rows + "</ol></section>";
     });
-    if (g.sources && g.sources.length) h += '<div class="kgsrc"><b>' + t("kg_src_h") + "</b> " + t("kg_src_txt", g.sources.length) + " " + g.sources.map(function (x) { return '<a class="wh" href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + "</a>"; }).join(" · ") +
-      (g.unsure && g.unsure.length ? "<details><summary>" + t("kg_unsure", g.unsure.length) + "</summary><ul>" + g.unsure.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></details>" : "") + "</div>";
     return h + "</div>";
   }
   function kgBars(ranks) {
