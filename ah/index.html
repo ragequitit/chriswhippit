@@ -1236,7 +1236,7 @@ body[data-home] .cols, body[data-home] #sect, body[data-home] #q, body[data-home
 body[data-home] #scanInfo { display: none; } @media (max-width: 1500px) { body[data-home] #scanNext { display: none; } }
 /* Startsidan efter Joakims mockup (2026-11-20): rubrik + uppdatering, två stora kort, fem frågekort, åtta listor */
 .hxhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.hxhead h2 { margin: 0; font: 400 24px/1.2 var(--display); color: var(--hx-fg); }
+.hxhead h2 { margin: 0; font: 400 24px/1.2 var(--display); color: var(--hx-fg); } .hxhead h2.hxhi { display: flex; align-items: center; gap: 10px; } .hxhead h2 .hxhic { width: 44px; height: 44px; }
 .hxupd { display: inline-flex; align-items: center; gap: 8px; color: var(--hx-fg2); font-size: 13.5px; }
 .hxupd i { width: 8px; height: 8px; border-radius: 50%; background: #3DD68C; box-shadow: 0 0 6px rgba(61, 214, 140, .6); }
 .mgbox { display: grid; gap: 8px; } .mgbox p { margin: 0; line-height: 1.5; } .mgbox h4 { margin: 6px 0 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #9aa); }
@@ -9156,8 +9156,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   document.addEventListener("mousemove", function (e) { if (hxpId) { hxpX = e.clientX; hxpY = e.clientY; hxpPlace(); } });
   document.addEventListener("click", function () { if (hxpId) hxpHide(); }, true);
   window.addEventListener("scroll", function () { if (hxpId) hxpHide(); }, true);
-  // Kortens ikoner. Filerna ligger i assets/icons/; hx-*.webp (Joakims ark, PROMPT-KORT-IKONER.md) byts in här när de finns.
-  var HX_ICON = { cheap: "nav-auction-house.png", rise: "nav-trading.png", hot: "mode-ah.png", gph: "home-farm.webp", craft: "nav-professions.png", players: "nav-armory.png", secrets: "nav-collections.png", news: "recipes.png", fresh: "nav-dungeons.png", market: "nav-auction-house.png" };
+  // Kortens ikoner i assets/icons/: hx-*.webp är Joakims ark (2026-12-18, PROMPT-KORT-IKONER.md, original i bilder-in/kort-ikoner.png).
+  var HX_ICON = { cheap: "hx-cheap.webp", rise: "hx-rise.webp", hot: "hx-hot.webp", gph: "hx-gph.webp", craft: "hx-craft.webp", dayt: "hx-dayt.webp", watch: "hx-watch.webp", players: "hx-players.webp", secrets: "hx-secrets.webp", news: "hx-news.webp", blue: "hx-blue.webp", raids: "hx-raids.webp", fresh: "nav-dungeons.png", market: "nav-auction-house.png" };
   var HX_SVG = {
     dayt: '<circle cx="15" cy="16" r="8" fill="#F2C14E"/><path d="M15 3v3M15 26v3M2 16h3M5.8 6.8l2.1 2.1M5.8 25.2l2.1-2.1" stroke="#F2C14E" stroke-width="2.4" stroke-linecap="round"/><path d="M33 12.5a10.5 10.5 0 1 0 4 14.6A8.6 8.6 0 0 1 33 12.5z" fill="#AFC6F5" stroke="#142230" stroke-width="1.6"/>',
     watch: '<path d="M20 4l4.9 10.3 11.3 1.5-8.3 7.8 2.1 11.2L20 29.3l-10 5.5 2.1-11.2-8.3-7.8 11.3-1.5z" fill="#F2C14E" stroke="#8a6514" stroke-width="1.6" stroke-linejoin="round"/>',
@@ -9347,7 +9347,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var r = byId[p[0]]; if (!r) return "";
       return '<a class="hxli" href="#item=' + r.id + mk + '">' + (iconHtml(r) || "<span></span>") + '<span class="nm ' + qcls(r.q) + '">' + esc(r.name) + ' <small class="dim">' + esc(p[1]) + '</small></span><span class="pr">' + moneyText(r.min) + '</span><span class="ch">' + pctHtml(r) + "</span></a>";
     }).join("");
-    return '<div class="hxhead"><h2>' + t("rd_title") + '</h2><span class="hxupd"><i></i>' + t("rd_opens") + " · " + when + "</span></div>" +
+    return '<div class="hxhead"><h2 class="hxhi">' + hxIcon("raids") + "<span>" + t("rd_title") + '</span></h2><span class="hxupd"><i></i>' + t("rd_opens") + " · " + when + "</span></div>" +
       '<p class="rdintro">' + t("rd_intro") + "</p>" +
       '<div class="rdgrid">' + cards + "</div>" +
       '<div class="rdrow"><section class="hxbox"><h3><span>' + t("rd_ony_att") + "</span></h3><p class=\"rdnote\">" + t("rd_ony_att_s") + '</p><div class="rdchains">' + chain(mine) + chain(other) + "</div></section>" +
