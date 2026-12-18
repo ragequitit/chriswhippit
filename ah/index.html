@@ -1401,6 +1401,10 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
 @media (max-width: 700px) { .hwhero h1 { font-size: 24px; } }
 .dgglink:hover { background: rgba(67, 218, 209, .14); } .dgglink img { width: 40px; height: 40px; border-radius: 6px; } .dgglink b { display: block; } .dgglink small { color: var(--grey); font-size: 13px; } .dgglink i { font-style: normal; color: var(--edge); font-size: 20px; }
 @media (min-width: 1501px) { .dggmap { position: sticky; top: 8px; z-index: 2; } }
+/* Egen guidesida (#howto=): rubriken följer med när man scrollar och kartan stannar under den (Joakim 2026-12-18) */
+.hwmain .dgg > .dggh { position: sticky; top: -14px; z-index: 3; padding: 22px 0 10px; margin-top: -14px; background: var(--panel); box-shadow: 0 8px 10px -8px rgba(0, 0, 0, .6); }
+@media (min-width: 1501px) { .hwmain .dggmap { top: calc(var(--gghh, 80px) - 4px); } }   /* rubriken står 14px ovanför rutans innerkant */
+@media (max-width: 1100px) { .hwmain .dgg > .dggh { position: static; box-shadow: none; } }
 @media (max-width: 1500px) { .dggw { grid-template-columns: minmax(0, 1fr); } .dggw > .dggr { order: -1; } .dggmap { max-width: 720px; } .dggany { aspect-ratio: auto; height: 160px; } }
 @media (max-width: 760px) { .dggt tr { display: block; padding: 10px 6px; border-bottom: 1px solid var(--line); } .dggt td, .dggt td.nm { display: block; width: auto; max-width: none; height: auto; padding: 0; border: 0; } .dggt td.ds { margin-top: 3px; } .dggt small.quz { white-space: normal; } .dgg .dglh span { display: none; } .dggs > li { padding: 12px 10px 12px 14px; } }
 .dgqt { table-layout: fixed; } .dgqt th.nm { width: 34%; } .dgqt th.rq, .dgqt th.lv { width: 78px; } .dgqt td.rq { font-weight: 600; } .dgqt td.lv { color: var(--grey); } .dgqt tr.dgqsub td:first-child { overflow: visible; } .dgqt th.rw { width: 130px; } .dgqt th.wr { text-align: left; }
@@ -2024,11 +2028,19 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       document.querySelector('[data-app="' + v + '"]').focus();
     });
   });
-  function applyPanorama(faction) {
+  // Blackwater (neutrala huset) har egen bild, goblinhamnen (Joakim 2026-12-18). Saknas filen blir det fraktionens stad.
+  var panoBw = false, BW_PANO = null;   // BW_PANO: null = inte provad, true = finns, false = saknas
+  function applyPanorama(faction, bw) {
+    if (bw != null) panoBw = !!bw;
     document.body.classList.toggle("fa-horde", faction !== "alliance");
     document.body.classList.toggle("fa-alliance", faction === "alliance");
     if (!ASSET_BASE) return;
-    var img = faction === "alliance" ? "alliance-stormwind.webp" : "horde-orgrimmar.webp";
+    if (panoBw && BW_PANO === null) {
+      var pi = new Image(); BW_PANO = false;
+      pi.onload = function () { BW_PANO = true; if (panoBw) applyPanorama(faction); };
+      pi.src = ASSET_BASE + "backgrounds/neutral-blackwater.webp";
+    }
+    var img = panoBw && BW_PANO ? "neutral-blackwater.webp" : faction === "alliance" ? "alliance-stormwind.webp" : "horde-orgrimmar.webp";
     var c = appIs() === "atlas" ? "16, 22, 32" : "19, 15, 13";   // tonas mot lägets grundfärg
     document.body.style.backgroundImage = "linear-gradient(to bottom, rgba(" + c + ", 0) 30%, rgba(" + c + ", .55) 60%, rgb(" + c + ") 92%), url(" + ASSET_BASE + "backgrounds/" + img + ")";
   }
@@ -2148,7 +2160,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   }
   function drawMarket() {
     var hp = houseParts(house) || ["pvp", "horde", "eu"], bs = document.querySelectorAll(".mpop input[type=radio]"), bw = hp[1] === "blackwater", sd = mySide();
-    applyPanorama(sd);
+    applyPanorama(sd, bw);
     for (var i = 0; i < bs.length; i++) {
       var rs = bs[i].getAttribute("data-rs"), fa = bs[i].getAttribute("data-fa"), rg = bs[i].getAttribute("data-rg"), ah = bs[i].getAttribute("data-ah");
       bs[i].checked = !!((rs && rs === hp[0]) || (fa && fa === sd) || (rg && rg === hp[2]) || (ah && ah === (bw ? "bw" : "own")));
@@ -2467,7 +2479,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       it_find: "Where to find it", it_gather: "Gathered from", it_chests: "Also in chests", it_drop: "Dropped by", it_drop_more: "and %1 more mobs",
       it_skin: "Skinned from", it_pick: "Pickpocketed from", it_vendor: "Sold by", it_vendor_lim: "limited stock", it_in: "Found in", it_used: "Reagent for",
       it_made: "Created by", it_node_sum: "%1 in the world · %2 chance", it_inst: "Also in:", it_none: "No known source in the Classic database.",
-      it_notah: "Not on the auction house right now", it_teaches: "Teaches %1", it_req_skill: "Requires %1 (%2)", it_req_lvl: "Requires level %1", it_db: "Places and chances from the Classic database (cmangos), not Forever's own spawns.",
+      kg_wand: "Wand", kg_wand_n: "Shoot (wand)", kg_wand_d: "Ranged attack with your wand. Costs no mana: use it to finish the mob while your mana comes back.", kg_hs: "Holy Strike", kg_hs_d: "Your next swing hits with extra Holy damage. Press it every time it is ready.", kg_vr: "Victory Rush", kg_vr_d: "Instant strike after you kill a mob that heals you for part of your health. Free healing between fights.", kg_sh: "Shank", kg_sh_d: "Quick off-hand strike with a short cooldown. Use it every time it is ready.", it_notah: "Not on the auction house right now", it_teaches: "Teaches %1", it_req_skill: "Requires %1 (%2)", it_req_lvl: "Requires level %1", it_db: "Places and chances from the Classic database (cmangos), not Forever's own spawns.",
       hu_skin: "Skinning", hu_skin_note: "What skinning the beast gives, from the Classic database. Price is the auction house market price.", hu_skin_chance: "Chance", hu_skin_price: "Market price",
       dg_boss_loot: "Loot", dg_back: "‹ Back to the dungeon", dg_boss_noloot: "No loot of its own in the Classic database.",
       gs_ph: "Search everything: items, recipes, quests, NPCs, beasts, players…", gs_all: "All", gs_k_item: "Items", gs_k_rec: "Recipes", gs_k_quest: "Quests",
@@ -6327,7 +6339,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var btn = function (d, lbl, ch, off) { return '<button type="button" data-ggd="' + d + '" aria-label="' + esc(lbl) + '" title="' + esc(lbl) + '"' + (off ? " disabled" : "") + ">" + ch + "</button>"; };
     return "<h3>" + t("dgg_map") + "</h3>" + (st.any && !xy ? '<div class="dggany"><img src="' + dgGIcon(st.icon || g.icon) + '" alt=""><b>' + t("dgg_any") + "</b></div>" :
       '<div class="huzm qmap"><img src="' + huZUrl(z) + '" alt="' + esc(z + ", " + t("dgg_stepn", n, steps.length)) + '" width="1002" height="668" decoding="async">' + qmTaxi(z) +
-      (xy ? '<b class="dggm" style="left:' + st.at[1] + "%;top:" + st.at[2] + '%" data-way="' + esc(qmWay(z, st.at[1], st.at[2])) + '" title="' + esc((st.pin || st.h) + " · " + st.at[1] + ", " + st.at[2] + " · " + t("qm_click_copy")) + '">' + n + "</b>" : "") + "</div>") +
+      (xy ? '<b class="dggm" style="left:clamp(14px, ' + st.at[1] + "%, calc(100% - 14px));top:clamp(14px, " + st.at[2] + '%, calc(100% - 14px))" data-way="' + esc(qmWay(z, st.at[1], st.at[2])) + '" title="' + esc((st.pin || st.h) + " · " + st.at[1] + ", " + st.at[2] + " · " + t("qm_click_copy")) + '">' + n + "</b>" : "") + "</div>") +
       '<div class="dggnav">' + btn(-1, t("dgg_prev"), "‹", !i) + '<div><small>' + t("dgg_stepn", n, steps.length) + "</small><b>" + esc(st.h) + "</b></div>" + btn(1, t("dgg_next"), "›", i === steps.length - 1) + "</div>" +
       (st.any && !xy ? "" : '<div class="qmleg1">' + zoA(z) + (xy ? " " + qmChip(st.at, z) : "") + (st.pin || st.w ? ' <span class="dim">' + esc(st.pin || st.w) + "</span>" : "") + "</div>");
   }
@@ -6363,9 +6375,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         var q = QU.quests[x[0]], nm = (quDone(x[0]) ? '<span class="qok">✓</span> ' : "") + esc(q[0]);
         return '<tr' + (page ? "" : ' data-dgq="' + x[0] + '" tabindex="0"') + '><td class="nm">' + (page ? '<a class="wh" href="#quest=' + x[0] + '">' + nm + "</a>" : nm) + '<small class="quz">' + t("col_lvl") + " " + q[2] + " · " + t("dgg_from", q[3]) + (q[6] ? " · " + t("dgg_elite") : "") + '</small></td><td class="ds">' + esc(x[1]) + "</td></tr>";
       }).join("") + "</tbody></table>" : "") +
-      (g.faq && g.faq.length ? "<h3>" + t("dgg_faq") + '</h3><div class="dggq">' + g.faq.map(function (x) { return "<details><summary>" + esc(x[0]) + "</summary><p>" + esc(x[1]) + "</p></details>"; }).join("") + "</div>" : "") +
-      (dg && page ? '<p><a class="wh" href="#dungeon=' + dg.map + '">' + esc(dg.name) + " ›</a></p>" : "") +
-      (g.sources && g.sources.length ? '<p class="dggsrc">' + t("dgg_src") + " " + g.sources.map(function (x) { return '<a class="wh" href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + "</a>"; }).join(" · ") + "</p>" : "") + "</div>";
+      // Frågor och svar samt källor visas inte längre (Joakim 2026-12-18): de upprepar texten ovan. Finns kvar i json-filerna.
+      (dg && page ? '<p><a class="wh" href="#dungeon=' + dg.map + '">' + esc(dg.name) + " ›</a></p>" : "") + "</div>";
   }
   // Egen sida för guider utan dungeon (#howto=KEY), ritad i startsidans ruta som raid-sidan.
   var homeHow = "";
@@ -6374,6 +6385,11 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (!g) return '<div class="hwpage hw2"><div class="hwmain"><div class="dgcard hwhero"><div class="dgcrumb">' + t("h_howto") + "</div><h1>" + t("hw_title") + "</h1><p>" + t("hw_intro") + "</p></div>" + hwBox(t("hw_try"), true) + "</div>" + hwSideHtml("") + "</div>";
     return '<div class="hwpage hw2"><div class="hwmain"><div class="dgcard"><div class="dgcrumb"><a class="wh" href="#secrets">' + t("h_howto") + '</a></div><button class="lnk dgcopy" type="button" data-copyany="#howto=' + g.key + '" title="' + t("copy_link") + '">' + t("copy_link") + "</button></div>" + dgGHtml(g, true) + "</div>" + hwSideHtml(g.key) + "</div>";
   }
+  function hwHeadH() {   // rubrikens höjd: kartan klistras fast precis under den
+    var hd = document.querySelector(".hwmain .dgg > .dggh"); if (!hd) return;
+    document.documentElement.style.setProperty("--gghh", hd.offsetHeight + "px");
+  }
+  addEventListener("resize", function () { if (typeof homeOn !== "undefined" && homeOn && homePage === "howto") hwHeadH(); });
   function howtoOpen(key) {   // #howto=KEY: alltid egen sida med secrets-listan; sökrutan och föremålen går via dgGHash till dungeonen
     var g = DG_GUIDE[key]; if (!g) return false;
     homeHow = key; homeOpen("howto"); if (!QU) loadQuests().then(function () { if (homeOn && homePage === "howto") homeDraw(); }).catch(function () {});
@@ -9165,7 +9181,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function homeDraw() {
     var el = $("homev"); if (!el || !homeOn) return;
     if (homePage === "raids") { el.innerHTML = raidsHtml(); return; }
-    if (homePage === "howto") { el.innerHTML = howtoHtml(); return; }
+    if (homePage === "howto") { el.innerHTML = howtoHtml(); hwHeadH(); return; }
     var mk = house !== 113 ? "&m=" + house : "";
     var base = D ? rows.filter(function (r) { return !r.gear && r.qty >= TR_MIN; }) : [];
     var down = base.filter(function (r) { return r.dip > 0 && r.min > 0; });
@@ -11221,7 +11237,10 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     return best;
   }
   function kgTalByName(name) { var tc = clTal(), f = null; if (tc) tc.c.trees.forEach(function (tr) { tr.nodes.forEach(function (n) { if (n.name === name) f = n; }); }); return f; }
+  // [ikon i Forevers klient (0 = wandikonen), namn, beskrivning, level]
+  var KG_XSP = { "Shoot": [0, "kg_wand", "kg_wand_d", 5], "Holy Strike": [132325, "kg_hs", "kg_hs_d", 6], "Victory Rush": [132342, "kg_vr", "kg_vr_d", 20], "Shank": [132323, "kg_sh", "kg_sh_d", 24] };
   function kgTip(k) {
+    if (k.charAt(0) === "x" && KG_XSP[k.slice(1)]) { var xs = KG_XSP[k.slice(1)]; return '<div class="ln"><b class="q1">' + esc(xs[0] ? t(xs[1]) : t("kg_wand_n")) + '</b></div><div class="ln"><span class="tipy">' + esc(t(xs[2])) + '</span></div><div class="ln"><span>' + t("col_lvl") + " " + xs[3] + "</span></div>"; }
     if (k.charAt(0) === "s") {
       var f = clFind(+k.slice(1)); if (!f) return "";
       var s = f.sp;
@@ -11241,6 +11260,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (el) el.scrollIntoView({ block: "start", behavior: "smooth" });
   }
   function kgRotIc(name, lvl) {
+    var xs = KG_XSP[name];   // wanden och Forever-förmågor som saknas i spellistan (Joakim 2026-12-18)
+    if (xs) return '<span class="kgri" data-kgtip="x' + name + '"><img src="' + (xs[0] ? KG_IC + xs[0] : RICON + "ability_shootwand") + '.jpg" alt="" loading="lazy">' + esc(t(xs[1])) + "</span>";
     var s = kgSpell(name, lvl), n = s ? null : kgTalByName(name);
     var src = s ? (s.i ? KG_IC + s.i + ".jpg" : RICON + "inv_misc_questionmark.jpg") : n ? kgTalIc(n) : RICON + "inv_misc_questionmark.jpg";
     var tip = s ? ' data-kgtip="s' + s.id + '"' : n ? ' data-kgtip="t' + n.id + ':' + n.max + '"' : "";
