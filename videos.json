@@ -1,19 +1,12 @@
 {
- "t": "2026-12-18T05:07:42.396Z",
+ "t": "2026-12-18T11:35:28.831Z",
  "videos": [
   {
-   "id": "c8jGfa2ko8g",
-   "title": "HON KAN INTE PRATA i Shift at Midnight med UfoSXM",
+   "id": "olBzwLhcvJI",
+   "title": "BLÄCKFISKEN ÄTER OSS i A Game About Digging A Hole Together med UfoSXM",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
-   "at": "2026-12-17T14:30:39Z"
-  },
-  {
-   "id": "MFyqQtFZ2kw",
-   "title": "VÅRT FÖRSTA GULDBLOCK i How They Built the Pyramids med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-16T05:30:29Z"
+   "at": "2026-12-18T05:30:31Z"
   },
   {
    "id": "AkkqGEsQc2g",
@@ -21,6 +14,13 @@
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
    "at": "2026-12-17T05:30:13Z"
+  },
+  {
+   "id": "c8jGfa2ko8g",
+   "title": "HON KAN INTE PRATA i Shift at Midnight med UfoSXM",
+   "channel": "ChrisWhippit",
+   "handle": "@chriswhippit",
+   "at": "2026-12-17T14:30:39Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -38,9 +38,9 @@
   }
  ],
  "counts": {
-  "chriswhippit": 4695,
+  "chriswhippit": 4696,
   "whippitsson": 534,
-  "figgwhipp": 2886,
+  "figgwhipp": 2887,
   "whippitextra": 187
  },
  "subs": {
@@ -545,8 +545,8 @@
  "media": {
   "chriswhippit": {
    "views": 244966000,
-   "avgViews": 4600,
-   "avgSample": 11,
+   "avgViews": 4500,
+   "avgSample": 12,
    "uploads30": 50
   },
   "whippitsson": {
@@ -559,12 +559,12 @@
    "views": 97340000,
    "avgViews": 14000,
    "avgSample": 1,
-   "uploads30": 38
+   "uploads30": 39
   },
   "whippitextra": {
-   "views": 382000,
+   "views": 383000,
    "avgViews": 1400,
-   "avgSample": 12,
+   "avgSample": 13,
    "uploads30": 50
   }
  }
