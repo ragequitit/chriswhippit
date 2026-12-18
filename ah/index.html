@@ -1285,6 +1285,9 @@ body[data-home] #scanInfo { display: none; } @media (max-width: 1500px) { body[d
 .hxs.on { display: grid; }   /* ingen övertoning: i en dold flik stannar den halvvägs och kortet ser blekt ut */
 @keyframes hxfade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .hxs:focus-visible .hxbtn { outline: 2px solid var(--hx-acc); outline-offset: 2px; }
+.hxbig[data-hxk] { touch-action: pan-y; }
+@media (hover: hover) { [data-tip]:not(h2), [data-dgtip]:not(h2), [data-artip], [data-settip] { cursor: pointer; } }
+.hwit { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .hxdots { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 2px; }
 .hxdots button { all: unset; cursor: pointer; width: 22px; height: 22px; display: grid; place-content: center; border-radius: 50%; }
 .hxdots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hx-fg2); opacity: .45; transition: opacity .15s, background .15s; }
@@ -2500,7 +2503,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       it_find: "Where to find it", it_gather: "Gathered from", it_chests: "Also in chests", it_drop: "Dropped by", it_drop_more: "and %1 more mobs",
       it_skin: "Skinned from", it_pick: "Pickpocketed from", it_vendor: "Sold by", it_vendor_lim: "limited stock", it_in: "Found in", it_used: "Reagent for",
       it_made: "Created by", it_node_sum: "%1 in the world · %2 chance", it_inst: "Also in:", it_none: "No known source in the Classic database.",
-      kg_wand: "Wand", kg_wand_n: "Shoot (wand)", kg_wand_d: "Ranged attack with your wand. Costs no mana: use it to finish the mob while your mana comes back.", kg_hs: "Holy Strike", kg_hs_d: "Your next swing hits with extra Holy damage. Press it every time it is ready.", kg_vr: "Victory Rush", kg_vr_d: "Instant strike after you kill a mob that heals you for part of your health. Free healing between fights.", kg_sh: "Shank", kg_sh_d: "Quick off-hand strike with a short cooldown. Use it every time it is ready.", it_notah: "Not on the auction house right now", it_teaches: "Teaches %1", it_req_skill: "Requires %1 (%2)", it_req_lvl: "Requires level %1", it_db: "Places and chances from the Classic database (cmangos), not Forever's own spawns.",
+      kg_wand: "Wand", kg_wand_n: "Shoot (wand)", kg_wand_d: "Ranged attack with your wand. Costs no mana: use it to finish the mob while your mana comes back.", kg_hs: "Holy Strike", kg_hs_d: "Your next swing hits with extra Holy damage. Press it every time it is ready.", kg_vr: "Victory Rush", kg_vr_d: "Instant strike after you kill a mob that heals you for part of your health. Free healing between fights.", kg_sh: "Shank", kg_sh_d: "Quick off-hand strike with a short cooldown. Use it every time it is ready.", it_notah: "Not on the auction house right now", it_teaches: "Teaches %1", it_madew: "Made with %1 (%2)", it_qrew: "Quest reward", it_dgdrop: "Drops in dungeons and raids", it_coll: "Collections", it_open: "Open item page", it_k_mounts: "Mount", it_k_pets: "Pet", it_k_toys: "Toy", it_k_sets: "Set", it_reag: "Reagents: %1", it_req_skill: "Requires %1 (%2)", it_req_lvl: "Requires level %1", it_db: "Places and chances from the Classic database (cmangos), not Forever's own spawns.",
       hu_skin: "Skinning", hu_skin_note: "What skinning the beast gives, from the Classic database. Price is the auction house market price.", hu_skin_chance: "Chance", hu_skin_price: "Market price",
       dg_boss_loot: "Loot", dg_back: "‹ Back to the dungeon", dg_boss_noloot: "No loot of its own in the Classic database.",
       gs_ph: "Search everything: items, recipes, quests, NPCs, beasts, players…", gs_all: "All", gs_k_item: "Items", gs_k_rec: "Recipes", gs_k_quest: "Quests",
@@ -3024,7 +3027,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var h = '<table class="steps craft"><thead><tr><th style="text-align:left">' + t("ar_craft") + "</th><th>" + t("col_skill") + "</th><th>" + t("ar_sells") + "</th><th>" + t("ar_profit") + "</th></tr></thead><tbody>", last = -1;
     rows.forEach(function (r) {
       if (r.tier !== last) { last = r.tier; h += '<tr class="tierhd"><td colspan="4">' + (r.tier < 4 ? t("tier_" + (r.tier + 1)) + " · " + TIERS[r.tier][0] + "–" + TIERS[r.tier][1] : t("skill_unknown_h")) + "</td></tr>"; }
-      var tip = r.item && byId[r.item] ? ' data-tip="' + r.item + '"' : "";
+      var tip = tipA(r.item);
       h += "<tr" + tip + ' data-arrec="' + r.id + '" tabindex="0"' + (r.id === arRec ? ' aria-selected="true"' : "") + '><td class="nm ' + qcls(r.q) + '">' + esc(r.name) + "</td><td>" + (r.skill || '<span class="dim">–</span>') + "</td><td>" + (r.sell ? money(r.sell) : '<span class="dim">–</span>') + "</td><td>" +
         (r.profit == null ? '<span class="dim">' + (r.sell ? t("ar_noprice") : "–") + "</span>" : '<span class="' + (r.profit >= 0 ? "up" : "down") + '">' + (r.profit >= 0 ? "+" : "−") + money(Math.abs(r.profit)) + "</span>") + "</td></tr>";
     });
@@ -3800,7 +3803,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var ids = Object.keys(who).sort(function (a, b) { return FRX.recipes[a][0].localeCompare(FRX.recipes[b][0]); }).slice(0, 40);
       h += ids.length ? ids.map(function (id) {
         var fr = FRX.recipes[id], out = byId[fr[2]];
-        return '<div class="crrec"><div class="nm ' + (out ? qcls(out.q) : "") + '"' + (out ? ' data-tip="' + fr[2] + '"' : "") + ' data-gorec="' + id + '">' + esc(fr[0]) + ' <small class="dim">' + esc(FRX.profs[fr[1]] || "") + "</small></div><div class=\"who\">" +
+        return '<div class="crrec"><div class="nm ' + (out ? qcls(out.q) : "") + '"' + tipA(fr[2]) + ' data-gorec="' + id + '">' + esc(fr[0]) + ' <small class="dim">' + esc(FRX.profs[fr[1]] || "") + "</small></div><div class=\"who\">" +
           who[id].sort(function (a, b) { return b.skill - a.skill; }).map(function (w) { return '<a href="#player=' + esc(w.slug) + '" data-ar="char" data-slug="' + esc(w.slug) + '">' + esc(w.name) + "</a> <span class=\"dim\">" + w.skill + "</span>"; }).join(" · ") + "</div></div>";
       }).join("") : '<div class="note">' + t("ar_nobody") + "</div>";
     } else {
@@ -4103,7 +4106,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     shown = Math.min(pageSize(), view.length);
   }
   function gaRow(r) {
-    var name = (r.r ? iconHtml(r.r) : "") + "<span" + (r.r ? ' data-tip="' + r.id + '"' : "") + ' class="' + qcls(r.q) + '">' + esc(r.name) + "</span>" + ndPin(r.id);
+    var name = (r.r ? iconHtml(r.r) : "") + "<span" + tipA(r.id) + ' class="' + qcls(r.q) + '">' + esc(r.name) + "</span>" + ndPin(r.id);
     return '<tr tabindex="0" data-id="' + r.id + '"' + (r.id === selId ? ' aria-selected="true"' : "") + '><td class="fav">' + (r.r ? starHtml(r.id) : "") + '</td><td class="nm">' + name + "</td><td>" + r.skill +
       "</td><td>" + (r.min ? money(r.min) : DASH) + '</td><td title="' + esc(t("ga_share_tip", Math.round(r.share * 100))) + '">' + gaNum(r.units) + '</td><td class="pct">' + (r.gph >= 50 ? '<span class="down2">' + money(r.gph) + "</span>" : DASH) +
       '</td><td class="hide-s dcol">' + (r.day ? '<span class="est">' + num(r.day) + "</span>" : DASH) + "</td></tr>";
@@ -4119,7 +4122,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       '<div><dt title="' + esc(t("ga_units_tip")) + '">' + t("ga_units") + "</dt><dd>" + gaNum(c.units) + "</dd></div>" +
       (top[0] && top[0].gph > 0 ? "<div><dt>" + t("ga_top") + '</dt><dd class="' + qcls(top[0].q) + '" style="font-size:15px">' + esc(top[0].name) + "</dd></div>" : "") + "</dl>";
     var bars = top.filter(function (x) { return x.gph > 0; }).slice(0, 8).map(function (x) {
-      return '<div class="gabar"><span>' + (x.r ? iconHtml(x.r) : "") + '<a class="wh" href="#item=' + x.id + '" data-upgo="' + x.id + '"><span' + (x.r ? ' data-tip="' + x.id + '"' : "") + ' class="' + qcls(x.q) + '">' + esc(x.name) + "</span></a> <small>" + gaNum(x.units) + "/h</small></span>" +
+      return '<div class="gabar"><span>' + (x.r ? iconHtml(x.r) : "") + '<a class="wh" href="#item=' + x.id + '" data-upgo="' + x.id + '"><span' + tipA(x.id) + ' class="' + qcls(x.q) + '">' + esc(x.name) + "</span></a> <small>" + gaNum(x.units) + "/h</small></span>" +
         '<div class="bar" title="' + esc(t("ga_share_tip", Math.round(x.share * 100))) + '"><i style="width:' + (max ? Math.max(2, Math.round(x.gph / max * 100)) : 0) + '%"></i></div><b>' + gaMoney(x.gph) + "/h</b></div>";
     }).join("");
     var rest = top.filter(function (x) { return x.gph > 0; }).length - 8;
@@ -4639,7 +4642,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function quItems(list, choose) {
     return list.map(function (it) {
       var r = byId[it[0]], meta = QU.items[it[0]] || ["Item " + it[0], -1], q = r ? r.q : hasGameTip(it[0]) ? GQ[it[0]] : meta[1];
-      return '<tr><td class="st">' + (r ? starHtml(it[0]) : "") + "</td><td>" + (r && r.ic && ICON_BASE ? iconHtml(r) : xIcon(it[0], q)) + '<span class="' + qcls(q) + '"' + (r || hasGameTip(it[0]) ? ' data-tip="' + it[0] + '"' : DG && DG.items[it[0]] ? ' data-dgtip="' + it[0] + '"' : "") + ">" + esc(r && r.name ? r.name : meta[0]) + "</span>" +
+      return '<tr><td class="st">' + (r ? starHtml(it[0]) : "") + "</td><td>" + (r && r.ic && ICON_BASE ? iconHtml(r) : xIcon(it[0], q)) + '<span class="' + qcls(q) + '"' + tipA(it[0]) + ">" + esc(r && r.name ? r.name : meta[0]) + "</span>" +
         (choose ? ' <span class="tag v">' + t("qu_choose") + "</span>" : "") + "</td><td>" + it[1] + "</td><td>" + (r && r.min > 0 ? money(r.min * it[1]) : '<span class="dim">' + t("qu_notah") + "</span>") + "</td></tr>";
     }).join("");
   }
@@ -6326,6 +6329,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (S && S.length > 3) return { n: S[3], q: S[4], ic: S[5], lvl: S[6], sk: S[7], rk: S[8], rec: S[9] };
     var g = dgGItem(id); if (g) return { n: g[0], q: g[1] };
     var rc = RECEPT && RECEPT.items[id]; if (rc) return { n: rc[0], q: rc[1] };
+    var qi = typeof QU !== "undefined" && QU && QU.items && QU.items[id]; if (qi) return { n: qi[0], q: qi[1] };   // questbelöningar
     return null;
   }
   var RECIPE_OF = null;
@@ -6339,6 +6343,36 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (rc) out += '<div class="ln"><span class="q2">' + esc(t("it_teaches", rc.name)) + "</span></div>";
     if (li.sk) out += '<div class="ln"><span>' + esc(t("it_req_skill", skillName(li.sk), li.rk || 1)) + "</span></div>";
     if (li.lvl > 1) out += '<div class="ln"><span>' + esc(t("it_req_lvl", li.lvl)) + "</span></div>";
+    var mb = madeBy(id);   // tillverkade föremål utan spelets tooltip: vilket yrke och vad som går åt (Joakim 2026-12-18)
+    if (mb) {
+      out += '<div class="ln"><span class="tipy">' + esc(t("it_madew", skillName(mb.prof), mb.skill)) + "</span></div>";
+      var rg = (mb.reagents || []).map(function (x) { var it = RECEPT.items[x[0]]; return (x[1] > 1 ? x[1] + "× " : "") + (it ? it[0] : "#" + x[0]); });
+      if (rg.length) out += '<div class="ln"><span>' + esc(t("it_reag", rg.join(", "))) + "</span></div>";
+    }
+    return out;
+  }
+  // AH-varor som Blizzards API inte ger namn (Joakim 2026-12-18: "Item 12784" i stället för Arcanite Reaper): namnet ur
+  // sajtens övriga data, annars ur spelets tooltip. Sparas på varan så listorna också får det.
+  function itemNameGuess(id) {
+    var li = localItem(id), mb = madeBy(id), di = DG && DG.items[id];
+    return li ? li.n : mb ? mb.name : di ? di[0] : "";
+  }
+  function itemNameLater(id) {
+    var put = function (n) { var r = byId[id], h = $("detail").querySelector('h2[data-tip="' + id + '"]'); if (!n || !r || r.name) return; r.name = n; if (h && selId === id) h.textContent = n; };
+    loadRecept().catch(function () {}).then(function () { put(itemNameGuess(id)); });
+    if (TIP_BASE) tipFile(id % 100).then(function (m) { var d = document.createElement("div"); d.innerHTML = (m && m[id]) || ""; var b = d.querySelector(".ln b"); if (b) put(b.textContent); });
+  }
+  var MADE_BY = null;
+  function madeBy(id) {
+    if (!RECEPT) return null;
+    if (!MADE_BY) { MADE_BY = {}; Object.keys(RECEPT.recipes).forEach(function (k) { var rc = RECEPT.recipes[k]; if (rc.item > 0 && !MADE_BY[rc.item]) MADE_BY[rc.item] = rc; }); }
+    return MADE_BY[id] || null;
+  }
+  // Reservrutan när spelets tooltip saknas (Joakim 2026-12-18: "så att det verkligen syns att det finns tooltip på allting"):
+  // namn i kvalitetsfärg, recept/yrke/krav när sajten vet dem, och AH-priset. Tomt bara när sajten inte vet något alls.
+  function itemFbHtml(id) {
+    var li = localItem(id), r = byId[id], out = li ? localTipHtml(id, li) : r && r.name ? '<div class="ln"><b class="' + qcls(r.q) + '">' + esc(r.name) + "</b></div>" : "";
+    if (out && r && r.min > 0) out += '<div class="ah">' + t("tip_ah", moneyText(r.min), num(r.qty)) + "</div>";
     return out;
   }
   function itemFacts(id) {   // raden under namnet på varusidan: lär ut (länk till receptet), krav
@@ -6357,7 +6391,38 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function hwKeys() { var f = hwFac(); return Object.keys(DG_GUIDE).filter(function (k) { var g = DG_GUIDE[k]; return g.kind === "secret" && (!f || !g.fac || g.fac === f); }).sort(function (a, b) { return DG_GUIDE[a].name.localeCompare(DG_GUIDE[b].name); }); }
   var homeSecOrder = Object.keys(DG_GUIDE).sort(function () { return Math.random() - .5; }), homeSecPos = 0;   // blandas en gång per sidladdning
   function hwPick() { var ok = {}; hwKeys().forEach(function (k) { ok[k] = 1; }); var ord = homeSecOrder.filter(function (k) { return ok[k]; }), out = []; for (var i = 0; i < Math.min(3, ord.length); i++) out.push(ord[(homeSecPos + i) % ord.length]); return out; }
+  // Tooltip-attribut för ett föremål var det än står (Joakim 2026-12-18: "tooltip på allting"): data-tip när AH eller spelets
+  // tooltip känner det, annars data-dgtip som tar spelets tooltip om den finns och annars vad sajten vet (itemFbHtml).
+  function tipA(id) { id = +id; return id > 0 ? (byId[id] || hasGameTip(id) ? ' data-tip="' : ' data-dgtip="') + id + '"' : ""; }
   function hwTipAttr(id) { return id > 0 ? (byId[id] ? ' data-tip="' : ' data-dgtip="') + id + '"' : ""; }   // föremålets tooltip på ikonen (Joakim 2026-12-18: "grejerna man får är inte hovringsbara")
+  // Föremålsnamnen i guidens text går att hovra/trycka på (Joakim 2026-12-18, idé 3): guidens egna föremål (g.items),
+  // längsta namnet först så "Eluvi'tor, the Dawn Waker" inte delas. Rubrikerna (knappar) och korten (länkar) får inga.
+  var hwLinkRe = {};
+  function hwLink(g, s) {
+    var h = esc(s), it = g.items || {}, ids = Object.keys(it).filter(function (id) { return it[id][0] && it[id][0].length > 3; });
+    if (!ids.length) return h;
+    if (!hwLinkRe[g.key]) {
+      ids.sort(function (a, b) { return it[b][0].length - it[a][0].length; });
+      var map = {}; ids.forEach(function (id) { if (!map[esc(it[id][0])]) map[esc(it[id][0])] = +id; });
+      hwLinkRe[g.key] = { map: map, re: new RegExp("(^|[^\\w])(" + ids.map(function (id) { return esc(it[id][0]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")(?!\\w)", "g") };
+    }
+    var L = hwLinkRe[g.key];
+    return h.replace(L.re, function (m, pre, nm) { var id = L.map[nm]; return pre + '<span class="hwit ' + qcls(it[id][1]) + '"' + hwTipAttr(id) + ">" + nm + "</span>"; });
+  }
+  // Stegets bild: föremålet steget anger, annars guidens föremål som står i stegets rubrik ("Get the Night Watchman's Torch").
+  // Inte på NPC-porträtt (disp).
+  function hwStepItem(g, st) {
+    if (st.item) return st.item;
+    if (st.disp || !st.h) return 0;
+    var it = g.items || {}, best = 0, bl = 0;
+    Object.keys(it).forEach(function (id) { var n = it[id][0]; if (n && n.length > bl && st.h.indexOf(n) >= 0) { best = +id; bl = n.length; } });
+    if (best || !st.icon) return best;
+    if (g.item && st.icon === g.icon) return g.item;   // samma bild som guidens föremål ("Buy five more and combine")
+    // "Get the torch in Duskwood": namnets sista ord som eget ord i rubriken, bara när ett enda föremål passar
+    var hw = " " + st.h.toLowerCase().replace(/[^a-z' ]/g, " ") + " ", hit = [];
+    Object.keys(it).forEach(function (id) { var w = (it[id][0] || "").toLowerCase().split(" ").pop(); if (w.length >= 3 && hw.indexOf(" " + w + " ") >= 0) hit.push(+id); });
+    return hit.length === 1 ? hit[0] : 0;
+  }
   function hwCard(k) { var g = DG_GUIDE[k]; return '<a class="hxsc" href="#howto=' + k + '"><img src="' + dgGIcon(g.icon) + '"' + hwTipAttr(g.item) + ' alt="" loading="lazy"><span><b>' + esc(g.name) + "</b><p>" + esc(hwFirst(g.answer)) + "</p><small>" + t("hw_read") + " →</small></span></a>"; }
   function hwBox(title, noAll) { return '<section class="hxbox hwbox"><h3 class="hxhi">' + hxIcon("secrets") + "<span>" + title + '</span><span class="hwbtns"><button class="hwmore" type="button" data-hxsec="1">↻ ' + t("hw_more") + '</button>' + (noAll ? "" : '<a href="#secrets">' + t("hw_all") + ' →</a>') + '</span></h3><div class="hxsec">' + hwPick().map(hwCard).join("") + "</div></section>"; }
   function hwSideHtml(cur) {
@@ -6401,13 +6466,13 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var qs = QU ? (g.quests || []).filter(function (x) { var q = QU.quests[x[0]]; return q && (!q[5] || q[5] === fac); }) : [];
     var steps = dgGSteps(g), cur = dgGCur(g, steps);
     return '<div class="dgg"><div class="dggh"><img src="' + dgGIcon(g.icon) + '"' + hwTipAttr(g.item) + ' alt=""><div><h2>' + esc(g.title) + '</h2><div class="mgtags">' + g.tags.map(function (x) { return '<span class="mgtag">' + esc(x) + "</span>"; }).join("") + "</div></div></div>" +
-      '<div class="dggans"><b>' + t("dgg_short") + "</b> " + esc(g.answer) + "</div>" +
-      (g.pre ? '<div class="dggpre"><b>' + t("dgg_pre") + "</b><ul>" + g.pre.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" : "") +   // förquests (Joakim 2026-12-18)
-      "<p>" + esc(g.lead) + '</p><div class="dggw"><ol class="dggs">' + steps.map(function (st, i) {
+      '<div class="dggans"><b>' + t("dgg_short") + "</b> " + hwLink(g, g.answer) + "</div>" +
+      (g.pre ? '<div class="dggpre"><b>' + t("dgg_pre") + "</b><ul>" + g.pre.map(function (x) { return "<li>" + hwLink(g, x) + "</li>"; }).join("") + "</ul></div>" : "") +   // förquests (Joakim 2026-12-18)
+      "<p>" + hwLink(g, g.lead) + '</p><div class="dggw"><ol class="dggs">' + steps.map(function (st, i) {
         var src = st.disp ? "https://render.worldofwarcraft.com/eu/npcs/zoom/creature-display-" + st.disp + ".jpg" : dgGIcon(st.icon);
-        return '<li data-ggs="' + i + '"' + (i === cur ? ' class="on"' : "") + '><div class="dggp"><img src="' + src + '"' + (st.item ? hwTipAttr(st.item) : "") + ' alt="" onerror="this.style.visibility=\'hidden\'"><span class="dggn">' + (i + 1) + '</span></div><div><button type="button" class="h" aria-pressed="' + (i === cur) + '" title="' + esc(t("dgg_show")) + '">' + esc(st.h) + (st.fac ? ' <span class="dim">' + (st.fac === "A" ? "Alliance" : "Horde") + "</span>" : "") + '</button><div class="w">' + esc(st.w) + " " + (st.at.length === 3 ? qmChip(st.at, "") : st.any ? "" : "<small>" + esc(st.at[0]) + "</small>") + "</div><p>" + esc(st.p) + "</p></div></li>";
+        return '<li data-ggs="' + i + '"' + (i === cur ? ' class="on"' : "") + '><div class="dggp"><img src="' + src + '"' + hwTipAttr(hwStepItem(g, st)) + ' alt="" onerror="this.style.visibility=\'hidden\'"><span class="dggn">' + (i + 1) + '</span></div><div><button type="button" class="h" aria-pressed="' + (i === cur) + '" title="' + esc(t("dgg_show")) + '">' + esc(st.h) + (st.fac ? ' <span class="dim">' + (st.fac === "A" ? "Alliance" : "Horde") + "</span>" : "") + '</button><div class="w">' + esc(st.w) + " " + (st.at.length === 3 ? qmChip(st.at, "") : st.any ? "" : "<small>" + esc(st.at[0]) + "</small>") + "</div><p>" + hwLink(g, st.p) + "</p></div></li>";
       }).join("") + '</ol><div class="dggr"><div class="dggmap" data-ggk="' + g.key + '">' + dgGMap(g, steps, cur) + "</div></div></div>" +
-      "<h3>" + t("dgg_know") + '</h3><ul class="dggk">' + g.know.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      "<h3>" + t("dgg_know") + '</h3><ul class="dggk">' + g.know.map(function (x) { return "<li>" + hwLink(g, x) + "</li>"; }).join("") + "</ul>" +
       (qs.length ? '<div class="dglh"><h3>' + t("dgg_quests") + "</h3><span>" + t("dgg_quests_s") + '</span></div><table class="dggt"><tbody id="dgqrows">' + qs.map(function (x) {
         var q = QU.quests[x[0]], nm = (quDone(x[0]) ? '<span class="qok">✓</span> ' : "") + esc(q[0]);
         return '<tr' + (page ? "" : ' data-dgq="' + x[0] + '" tabindex="0"') + '><td class="nm">' + (page ? '<a class="wh" href="#quest=' + x[0] + '">' + nm + "</a>" : nm) + '<small class="quz">' + t("col_lvl") + " " + q[2] + " · " + t("dgg_from", q[3]) + (q[6] ? " · " + t("dgg_elite") : "") + '</small></td><td class="ds">' + esc(x[1]) + "</td></tr>";
@@ -6509,7 +6574,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var r = byId[it[0]], meta = QU.items[it[0]] || ["Item " + it[0], -1], ql = r ? r.q : hasGameTip(it[0]) ? GQ[it[0]] : meta[1];
       if (r && r.ic && ICON_BASE) return iconHtml(r);
       var ic = xIcon(it[0], ql);
-      return ic ? "<span" + (hasGameTip(it[0]) ? ' data-tip="' + it[0] + '"' : DG && DG.items[it[0]] ? ' data-dgtip="' + it[0] + '"' : ' title="' + esc(meta[0]) + '"') + ">" + ic + "</span>" : "";
+      return ic ? "<span" + tipA(it[0]) + ">" + ic + "</span>" : "";
     }).join("");
   }
   function dgQRows(L) {
@@ -6606,7 +6671,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     $("detail").innerHTML = '<div class="dgitem"><div class="dgih">' + big + '<div><h2 class="' + qcls(q) + '"' + (r || hasGameTip(id) ? ' data-tip="' + id + '"' : ' data-dgtip="' + id + '"') + ">" + esc(r && r.name ? r.name : m[0]) + '</h2><div class="dgiq">' + (q >= 0 ? '<span class="qb ' + qcls(q) + '">' + QNAME[q] + "</span>" : "") + (slot ? "<span>" + esc(slot) + "</span>" : "") + (styp ? "<span>" + esc(styp) + "</span>" : "") + (m[2] ? "<span>" + t("dg_ilvl") + " " + m[2] + "</span>" : "") + "</div></div></div>" +
       (r || hasGameTip(id) ? '<div id="dgtipbox">' + (lines ? '<div class="dgtip">' + lines + "</div>" : "") + "</div>" : lines ? '<div class="dgtip">' + lines + "</div>" : "") +
       (from.length ? "<h4>" + t("dg_drops_from") + "</h4>" + dgFromHtml(from) : "") +
-      '<div class="dgbtns">' + (r ? '<a class="dgview" href="#item=' + id + (house !== 113 ? "&m=" + house : "") + '">' + t("dg_view") + " →</a>" : '<a class="dgview" href="https://www.wowhead.com/forever/item=' + id + '" target="_blank" rel="noopener">' + t("qu_wowhead") + "</a>") +
+      '<div class="dgbtns">' + '<a class="dgview" href="#item=' + id + (house !== 113 ? "&m=" + house : "") + '" data-upgo="' + id + '">' + t("dg_view") + " →</a>" +
         (r ? '<button type="button" class="dgwatch" data-star="' + id + '" aria-pressed="' + watched(id) + '">' + (watched(id) ? "★ " + t("dg_watch_on") : "☆ " + t("dg_watch_add")) + "</button>" : "") + "</div>" +
       '<div class="dgah">' + (r && r.min > 0 ? t("dg_ah_on", money(r.min), num(r.qty)) : t("dg_ah_none")) + "</div></div>";
     if (TIP_BASE && (r || hasGameTip(id))) tipFile(id % 100).then(function (tm) {
@@ -6988,17 +7053,35 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     tipBox.style.left = ""; tipBox.style.top = "";
     if (!tipBox.querySelector(".tipx")) {
       tipBox.insertAdjacentHTML("afterbegin", '<button type="button" class="tipx" aria-label="' + esc(t("about_close")) + '">×</button>' + (tipPinImg ? '<img class="tipic" src="' + esc(tipPinImg) + '" alt="">' : ""));
-      if (tipPinId && byId[tipPinId] && !((mode === "ah" || mode === "tr") && selId === tipPinId && document.body.classList.contains("mdet"))) tipBox.insertAdjacentHTML("beforeend", '<button type="button" class="wowbtn tipgo" data-upgo="' + tipPinId + '">' + t("co_open_ah") + "</button>");
+      if (tipPinId > 0 && !((mode === "ah" || mode === "tr") && selId === tipPinId && document.body.classList.contains("mdet"))) tipBox.insertAdjacentHTML("beforeend", '<button type="button" class="wowbtn tipgo" data-itemgo="' + tipPinId + '">' + t(byId[tipPinId] ? "co_open_ah" : "it_open") + "</button>");
     }
     if (!tipBack) { tipBack = document.createElement("div"); tipBack.className = "tipbk"; document.body.appendChild(tipBack); tipBack.addEventListener("click", hideTip); }
     tipBack.hidden = false;
   }
+  function tipIdOf(el) {
+    var x = null;
+    if (el.hasAttribute("data-tip")) return +el.getAttribute("data-tip");
+    if (el.hasAttribute("data-settip") && SET_SHOW) { x = SET_SHOW.items[+el.getAttribute("data-settip")]; return x ? x.id : 0; }
+    if (el.hasAttribute("data-artip") && arData && arData.items) { x = (el.closest("[data-cmpb]") && arCmp ? arCmp.b : arData).items[+el.getAttribute("data-artip")]; return x ? x.id : 0; }
+    if (el.hasAttribute("data-dgtip")) return +el.getAttribute("data-dgtip");
+    return 0;
+  }
+  function itemGo(id) { homeClose(); gsGo("#item=" + id + (house !== 113 ? "&m=" + house : "")); }   // samma väg som sökrutan: stänger startsidan/guiden, egen historikrad
+  // Regel (Joakim 2026-12-18): ett föremål har alltid tooltip, och klick på det öppnar föremålets egen sida, var det än står.
+  // Dator: klicket. Touch: trycket visar rutan, och knappen "Open item page" i rutan öppnar sidan. Länkar, knappar, rader som
+  // redan öppnar något och sidans egen rubrik gör som förut.
+  var ITEM_CLICK_SKIP = "a[href], button, label, input, select, tr[tabindex], tr[data-id], [data-id], [data-dgitem], [data-upgo], [data-gorec], [data-recgo], [data-gobeast], [data-copy], [data-hxp], .wtip, h2";
+  document.addEventListener("click", function (e) {
+    if (NOHOVER.matches || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || !e.target.closest) return;
+    var el = e.target.closest(TIP_TAP);
+    if (!el || el.closest(ITEM_CLICK_SKIP)) return;
+    var id = tipIdOf(el);
+    if (!(id > 0) || (mode === "ah" && selId === id)) return;
+    e.preventDefault(); e.stopPropagation(); hideTip(); itemGo(id);
+  }, true);
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-itemgo]"); if (b) { e.preventDefault(); itemGo(+b.dataset.itemgo); } });
   function tipPinOpen(el) {
-    var id = 0, x = null;
-    if (el.hasAttribute("data-tip")) id = +el.getAttribute("data-tip");
-    else if (el.hasAttribute("data-settip") && SET_SHOW) { x = SET_SHOW.items[+el.getAttribute("data-settip")]; id = x ? x.id : 0; }
-    else if (el.hasAttribute("data-artip") && arData && arData.items) { x = (el.closest("[data-cmpb]") && arCmp ? arCmp.b : arData).items[+el.getAttribute("data-artip")]; id = x ? x.id : 0; }
-    else if (el.hasAttribute("data-dgtip")) id = +el.getAttribute("data-dgtip");
+    var id = tipIdOf(el);
     var img = el.tagName === "IMG" ? el : el.querySelector("img");
     if (!img && el.parentNode) { var pi = el.parentNode.querySelector(":scope > img.ic"); if (pi) img = pi; }   // varans rubrik: ikonen ligger bredvid
     hideTip(); tipPin = true; tipPinId = id; tipPinImg = img ? img.src : "";
@@ -7042,7 +7125,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function tipAt(e) {
     var el = e.target && e.target.closest ? e.target.closest("[data-tip]") : null;
     if (el && el.closest("[data-hxp]")) { hideTip(); return; }   // pris-tooltipen (startsidan, Rising) visas i stället
-    if (el) showTip(+el.getAttribute("data-tip"));
+    if (el) { var tid = +el.getAttribute("data-tip"); showTip(tid, itemFbHtml(tid) || undefined); }
     else {
       // Mount i Armory: stor bild i tooltip-rutan (Joakim 2026-11-17: "så man ser den bättre").
       var em = e.target && e.target.closest ? e.target.closest("[data-mountimg]") : null;
@@ -7072,16 +7155,18 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       }
       var ea = e.target && e.target.closest ? e.target.closest("[data-artip]") : null;
       var ed = e.target && e.target.closest ? e.target.closest("[data-dgtip]") : null;
-      if (ed && DG && DG.items[+ed.getAttribute("data-dgtip")]) {   // dungeon-drop som inte finns på AH: tooltip ur 1.12-databasen
+      if (ed && DG && DG.items[+ed.getAttribute("data-dgtip")]) {   // dungeon-drop som inte finns på AH: spelets tooltip om addonet läst den (Joakim 2026-12-18: Eluvi'tor visade bara namnet), annars 1.12-databasen
         var di = DG.items[+ed.getAttribute("data-dgtip")];
-        tipId = -1;
-        if (!tipBox) { tipBox = document.createElement("div"); tipBox.className = "wtip"; document.body.appendChild(tipBox); }
-        tipBox.innerHTML = '<div class="ln"><b class="' + qcls(di[1]) + '">' + esc(di[0]) + "</b></div>" + (di[2] ? '<div class="ln c"><span>Item Level ' + di[2] + "</span></div>" : "") +
+        var did = +ed.getAttribute("data-dgtip");
+        var dfb = '<div class="ln"><b class="' + qcls(di[1]) + '">' + esc(di[0]) + "</b></div>" + (di[2] ? '<div class="ln c"><span>Item Level ' + di[2] + "</span></div>" : "") +
           (di[4] || []).map(function (l) { return '<div class="ln"><span' + (l[2] === "g" ? ' class="q2"' : l[2] === "y" ? ' class="tipy"' : "") + ">" + esc(l[0]) + "</span>" + (l[1] ? '<span class="r">' + esc(l[1]) + "</span>" : "") + "</div>"; }).join("");
-        tipBox.hidden = false; placeTip();
+        showTip(did, dfb);
       } else if (ed && localItem(+ed.getAttribute("data-dgtip"))) {   // handlarnas varor och guidernas föremål: spelets tooltip om addonet läst den (ExtraTipIds.lua), annars vad sajten vet
         var lid = +ed.getAttribute("data-dgtip");
         showTip(lid, localTipHtml(lid, localItem(lid)));
+      } else if (ed && +ed.getAttribute("data-dgtip") > 0) {
+        var oid = +ed.getAttribute("data-dgtip"), onm = (ed.textContent || ed.getAttribute("alt") || "").trim();
+        showTip(oid, itemFbHtml(oid) || (onm ? '<div class="ln"><b class="' + esc(ed.className.match(/\bq\d\b/) ? ed.className.match(/\bq\d\b/)[0] : "q1") + '">' + esc(onm) + "</b></div>" : undefined));
       } else if (e.target && e.target.closest && e.target.closest("[data-settip]") && SET_SHOW && mode === "co") {
         var sp = SET_SHOW.items[+e.target.closest("[data-settip]").getAttribute("data-settip")];
         if (sp) { tipId = -1; if (!tipBox) { tipBox = document.createElement("div"); tipBox.className = "wtip"; document.body.appendChild(tipBox); } tipBox.innerHTML = setTipHtml(SET_SHOW, sp); tipBox.hidden = false; placeTip(); }
@@ -7555,7 +7640,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     for (var j = 0; j < trs.length; j++) {
       if (+trs[j].dataset.id === id) trs[j].setAttribute("aria-selected", "true"); else trs[j].removeAttribute("aria-selected");
     }
-    var name = r.name ? esc(r.name) : t("item_n", r.id);
+    var nn = r.name || itemNameGuess(r.id), name = nn ? esc(nn) : t("item_n", r.id);
+    if (!nn) itemNameLater(r.id);
     var best = "";
     if (!r.gear && r.bt) best = btClear(r) ? t("best_txt", t("bt_" + r.bt[0]), t("bt_" + r.bt[1]), r.bt[2], r.bt[3], r.bt[4]) : t("best_none");
     var facts = '<div><dt title="' + esc(t("col_min_tip")) + '">' + t("col_min") + "</dt><dd>" + money(r.min) + "</dd></div>" +
@@ -8084,6 +8170,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (o && o.c) h += "<div><h3>" + t("it_in") + '</h3><ul class="srcl">' + o.c.map(function (c) {
       return '<li><a class="wh" href="#item=' + c[0] + '" data-upgo="' + c[0] + '">' + esc(c[1]) + '</a> <span class="dim">' + srcPct(c[2]) + "</span></li>";
     }).join("") + "</ul></div>";
+    // Allt annat som hör till föremålet (Joakim 2026-12-18: "allting blir hopkopplat"): quests, bossar och samlingar
+    h += srcQuests(id) + srcDungeons(id) + srcColl(id);
     // Recepten: där föremålet är reagens, och de som gör det
     var used = [], made = [];
     if (RECEPT) RECEPT.recipes.forEach(function (rc) {
@@ -8098,6 +8186,31 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (!h) return '<div class="note">' + t("it_none") + "</div>";
     return '<div class="srcs2">' + h + '<div class="dim">' + t("it_db") + "</div></div>";
   }
+  var QREW = null;
+  function srcQuests(id) {
+    if (!QU) return "";
+    if (!QREW) { QREW = {}; Object.keys(QU.quests).forEach(function (qid) { var q = QU.quests[qid]; (q[9] || []).concat(q[10] || []).forEach(function (it) { (QREW[it[0]] = QREW[it[0]] || []).push(+qid); }); }); }
+    // alla quests, din sida först; den andra sidans märks (Alliance-questen syns också för en Horde-spelare)
+    var f = myFaction(), L = (QREW[id] || []).slice(), own = function (qid) { var q5 = QU.quests[qid][5]; return !q5 || !f || q5 === f ? 0 : 1; };
+    if (!L.length) return "";
+    L.sort(function (a, b) { return own(a) - own(b) || (QU.quests[a][2] || 0) - (QU.quests[b][2] || 0); });
+    return "<div><h3>" + t("it_qrew") + '</h3><ul class="srcl">' + L.slice(0, 12).map(function (qid) { var q = QU.quests[qid]; return '<li><a class="wh" href="#quest=' + qid + '">' + esc(q[0]) + '</a> <span class="dim">' + t("col_lvl") + " " + (q[2] || "?") + (own(qid) ? " · " + t(q[5] === "A" ? "fx_a" : "fx_h") : "") + "</span></li>"; }).join("") + "</ul></div>";
+  }
+  function srcDungeons(id) {
+    if (!DG || !dgList.length) return "";
+    var L = [];
+    dgList.forEach(function (d) { d.bosses.forEach(function (b) { dgBossItems(b).forEach(function (x) { if (x.item === id) L.push({ d: d, b: b, x: x }); }); }); });
+    if (!L.length) return "";
+    return "<div><h3>" + t("it_dgdrop") + '</h3><ul class="srcl">' + L.slice(0, 12).map(function (o) { return '<li><a class="wh" href="#dungeon=' + o.d.map + "&boss=" + o.b.id + '">' + esc(o.b.name) + '</a> <span class="dim">' + esc(o.d.name) + (o.x.ch ? " · " + o.x.ch + " %" : "") + "</span></li>"; }).join("") + "</ul></div>";
+  }
+  function srcColl(id) {
+    if (!CO) return "";
+    var L = [];
+    ["mounts", "pets", "toys"].forEach(function (k) { (CO[k] || []).forEach(function (x) { if (x.item && x.item.id === id) L.push([k, x]); }); });
+    (CO.sets || []).forEach(function (x) { if ((x.items || []).some(function (i) { return i.id === id; })) L.push(["sets", x]); });
+    if (!L.length) return "";
+    return "<div><h3>" + t("it_coll") + '</h3><ul class="srcl">' + L.map(function (p) { return '<li><a class="wh" href="#col=' + CO_LETTER[p[0]] + p[1].id + '">' + esc(p[1].name) + '</a> <span class="dim">' + t("it_k_" + p[0]) + "</span></li>"; }).join("") + "</ul></div>";
+  }
   function srcFill(id) {
     if (SRC.id !== id) { SRC = { id: id, n: 0, z: 0, vz: 0, d: null }; }
     Promise.all([kallLoad(id).catch(function () { return null; }), loadRecept().catch(function () { return null; }), loadZmap(), soldLoad()]).then(function (a) {
@@ -8105,6 +8218,12 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       if (SRC.id !== id || !box) return;
       SRC.d = a[0];
       box.innerHTML = srcHtml(id, a[0]);
+      // quests, dungeons och samlingar laddas efteråt: listan ritas om när de finns (cachade efter första gången)
+      if (QU && DG && CO) return;
+      Promise.all([loadQuests().catch(function () {}), loadDungeons().catch(function () {}), loadCo().catch(function () {})]).then(function () {
+        var b2 = $("srcBox");
+        if (SRC.id === id && b2) b2.innerHTML = srcHtml(id, SRC.d);
+      });
     });
   }
   // Föremål som inte ligger på AH (eller inte finns i datan): bara namnet och källorna.
@@ -8123,8 +8242,24 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var li2 = localItem(id), st = $("detail").querySelector(".strip");
       if (st && (li2 || recipeOf(id))) st.outerHTML = head(li2 ? li2.n : rn ? rn[0] : "Item " + id, li2 ? li2.q : rn ? rn[1] : 1);
     });
-    $("detail").innerHTML = head(rn ? rn[0] : "Item " + id, rn ? rn[1] : 1) + gl + '<div id="ndfarm" style="display:contents"></div><div id="srcBox"><div class="note">' + t("hist_loading") + "</div></div>";
+    $("detail").innerHTML = head(rn ? rn[0] : "Item " + id, rn ? rn[1] : 1) + gl + '<div id="mstats"></div><div id="ndfarm" style="display:contents"></div><div id="srcBox"><div class="note">' + t("hist_loading") + "</div></div>";
     ndFarmFill(id);
+    mobStats(id);
+    // Rubriken "Item 2562" får sitt namn när någon källa vet det: spelets tooltip, quests, dungeons eller samlingar (Joakim 2026-12-18)
+    var nameFix = function () {
+      var st = $("detail").querySelector(".strip h2 [data-tip], .strip h2 [data-dgtip]");
+      if (selId !== id || !st || st.textContent.indexOf("Item " + id) !== 0) return;
+      var li3 = localItem(id), di = DG && DG.items[id], co = null;
+      if (CO) ["mounts", "pets", "toys"].forEach(function (k) { (CO[k] || []).forEach(function (x) { if (x.item && x.item.id === id) co = x.item; }); });
+      var mb = madeBy(id), nm = li3 ? [li3.n, li3.q] : di ? [di[0], di[1]] : co ? [co.name, co.q != null ? co.q : 1] : mb ? [mb.name, hasGameTip(id) ? GQ[id] : 1] : null;
+      if (nm) { st.parentNode.parentNode.outerHTML = head(nm[0], nm[1]); return; }
+      if (TIP_BASE) tipFile(id % 100).then(function (m) {
+        var d = document.createElement("div"); d.innerHTML = (m && m[id]) || ""; var b = d.querySelector(".ln b"), st2 = $("detail").querySelector(".strip h2 [data-tip], .strip h2 [data-dgtip]");
+        if (b && selId === id && st2 && st2.textContent.indexOf("Item " + id) === 0) st2.parentNode.parentNode.outerHTML = head(b.textContent, hasGameTip(id) ? GQ[id] : 1);
+      });
+    };
+    nameFix();
+    Promise.all([loadRecept().catch(function () {}), loadQuests().catch(function () {}), loadDungeons().catch(function () {}), loadCo().catch(function () {})]).then(nameFix);
     kallLoad(id).then(function (o) {
       if (selId !== id || !o || !o.n || rn) return;
       var st = $("detail").querySelector(".strip");
@@ -8895,9 +9030,27 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var d = e.target.closest && e.target.closest("[data-hxdot]"); if (!d) return;
     e.preventDefault(); var p = d.getAttribute("data-hxdot").split(":"); hxShow(p[0], +p[1]);
   });
+  // Swipe (Joakim 2026-12-18: "swipa vänster/höger med fingret ... alla såna här sektioner"): vänster = nästa, höger = förra.
+  // Bara tydligt sidledes drag räknas, så vanlig scroll upp/ner går som förut; klicket efter draget stoppas så länken inte öppnas.
+  var hxSw = null, hxSwAt = {}, hxSwClick = 0;
+  document.addEventListener("touchstart", function (e) {
+    var bx = e.target.closest && e.target.closest(".hxbig[data-hxk]");
+    hxSw = bx && e.touches.length === 1 && bx.querySelectorAll(".hxs").length > 1 ? { bx: bx, x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (!hxSw || !e.changedTouches[0]) { hxSw = null; return; }
+    var dx = e.changedTouches[0].clientX - hxSw.x, dy = e.changedTouches[0].clientY - hxSw.y, kind = hxSw.bx.dataset.hxk;
+    hxSw = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    hxShow(kind, (homeSlide[kind] || 0) + (dx < 0 ? 1 : -1));
+    hxSwAt[kind] = Date.now(); hxSwClick = Date.now();
+  }, { passive: true });
+  document.addEventListener("touchcancel", function () { hxSw = null; }, { passive: true });
+  document.addEventListener("click", function (e) { if (Date.now() - hxSwClick < 500 && e.target.closest && e.target.closest(".hxbig")) { e.preventDefault(); e.stopPropagation(); } }, true);
   setInterval(function () {   // ett kort i taget, var 4:e sekund: varje kort står i 12 s
     if (!homeOn || homePage !== "home" || homePz || document.hidden || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     var kind = ["secret", "fresh", "market"][homeTick++ % 3], bx = document.querySelector('.hxbig[data-hxk="' + kind + '"]');
+    if (Date.now() - (hxSwAt[kind] || 0) < 20000) return;   // nyss swipat: kortet står kvar en stund
     if (bx && !bx.matches(":hover") && !bx.contains(document.activeElement)) hxShow(kind, (homeSlide[kind] || 0) + 1);
   }, 4000);
   document.addEventListener("click", function (e) {
@@ -9074,18 +9227,21 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         '<span class="nm"><b>' + esc(main) + "</b><small>" + sub + '</small></span><span class="ch">' + newsAgo(x.at) + "</span></a>";
     }).join("") + "</div>";
   }
+  function tickSpeed(tk) {   // fast fart i px/s oavsett hur långa posterna är (Joakim 2026-12-18: 30 % långsammare, ca 36 px/s)
+    var tt = tk.querySelector(".tkt"); if (tt && tt.scrollWidth && !tt.dataset.sp) tt.dataset.sp = 1, tt.style.setProperty("--tk-dur", Math.max(40, Math.round(tt.scrollWidth / 2 / 36)) + "s");
+  }
   function tickHtml() {   // blue posts från båda regionerna, nyast först; listan dubblerad så rullningen går runt utan skarv
     var seenTk = {}, L = (homeNews && homeNews.blue || []).slice().sort(function (a, b) { return b.at - a.at; })
       .filter(function (x) { var k = x.by + "|" + (x.ex || x.title); if (seenTk[k]) return false; return seenTk[k] = true; }).slice(0, 16);   // samma post i EU och US: en gång
     if (!L.length) return "";
-    var cut = function (x) { x = String(x || ""); return x.length > 110 ? x.slice(0, 108).replace(/\s+\S*$/, "") + "…" : x; };
+    var cut = function (x) { x = String(x || ""); return x.length > 72 ? x.slice(0, 70).replace(/\s+\S*$/, "") + "…" : x; };
     var one = function (x, dup) {
       var fresh = Date.now() - x.at < 864e5;
       return '<a class="' + (fresh ? "new" : "") + '" href="' + esc(x.url) + '" target="_blank" rel="noopener" title="' + esc(x.title + " · " + t("h_news_tip")) + '"' + (dup ? ' tabindex="-1" aria-hidden="true"' : "") + '>' +
         '<span class="by">' + esc(x.by) + "</span><span>" + esc(cut(x.ex || x.title)) + '</span><span class="ag">' + newsAgo(x.at) + "</span></a>";
     };
     var items = L.map(function (x) { return one(x, false); }).join(""), dup = L.map(function (x) { return one(x, true); }).join("");
-    return "<b>" + newsIcImg("inv_misc_note_01") + "<span>" + t("h_blue") + '</span></b><div class="tkv"><div class="tkt" style="--tk-dur:' + Math.max(60, L.length * 14) + 's">' + items + dup + "</div></div>";
+    return "<b>" + newsIcImg("inv_misc_note_01") + "<span>" + t("h_blue") + '</span></b><div class="tkv"><div class="tkt" style="--tk-dur:' + Math.max(60, L.length * 17) + 's">' + items + dup + "</div></div>";
   }
   function newsChips() {
     var q = homeFixQ.trim().toLowerCase();
@@ -9357,6 +9513,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (!rest || !el.querySelector(".atlas")) { el.innerHTML = '<div class="htick" id="htick" role="region" aria-label="' + esc(t("h_blue")) + '"></div><div class="hpart">' + atlasHtml() + '</div><div class="hpart" id="hrest"></div>'; rest = $("hrest"); }
     var tk = $("htick");
     if (tk && homeNews && tk.dataset.k !== String(homeNews.t)) { tk.innerHTML = tickHtml(); tk.dataset.k = String(homeNews.t); }
+    if (tk) tickSpeed(tk);
     rest.innerHTML =
       '<div class="hxtop">' + slideBox("secret", t("sl_secret"), "#secrets", slSecret) + slideBox("fresh", t("sl_fresh"), "#tab=dg", slFresh) + slideBox("market", t("sl_market"), "#tab=ah" + mk, slMarket) + "</div>" +
       '<div class="hxrow">' + newsBox("news") + newsBox("blue") + mkBox +
@@ -10290,7 +10447,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       "<div><h3>" + t("de_gives") + '</h3><table class="steps reag degive"><thead><tr><th style="text-align:left">' + t("de_mat") + "</th><th>" + t("de_chance") + "</th><th>" + t("de_worth") + "</th></tr></thead><tbody>" +
       o.rows.map(function (x) {
         var m = byId[x[0]], nm = m ? m.name : (DEX.mats[x[0]] || "#" + x[0]);
-        return '<tr><td style="text-align:left">' + (m ? iconHtml(m) : "") + '<span class="' + (m ? qcls(m.q) : "q1") + '"' + (m ? ' data-tip="' + x[0] + '"' : "") + ">" + esc(nm) + "</span> " + '<span class="dim">× ' + (Math.round(x[3] * 10) / 10) + "</span><br><small class=\"dim\">" + (x[4] ? t("de_each_x") + " " + money(x[4]) : t("de_noprice")) + "</small></td><td>" + Math.round(x[2] * 100) + " %</td><td>" + money(x[1] * x[4]) + "</td></tr>";
+        return '<tr><td style="text-align:left">' + (m ? iconHtml(m) : "") + '<span class="' + (m ? qcls(m.q) : "q1") + '"' + tipA(x[0]) + ">" + esc(nm) + "</span> " + '<span class="dim">× ' + (Math.round(x[3] * 10) / 10) + "</span><br><small class=\"dim\">" + (x[4] ? t("de_each_x") + " " + money(x[4]) : t("de_noprice")) + "</small></td><td>" + Math.round(x[2] * 100) + " %</td><td>" + money(x[1] * x[4]) + "</td></tr>";
       }).join("") + "</tbody></table></div>" +
       '<div class="note">' + t("de_src_" + o.src, o.n) + (o.own ? " · " + t("de_own_tip", o.own) : "") + "</div>" + (o.missing ? '<div class="note warn">' + t("de_missing") + "</div>" : "") +
       '<div class="note">' + t("de_cut") + "</div>";
@@ -10926,7 +11083,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       h += "<h4>" + t("mg_mats") + '</h4><table class="lbt mgmats"><tbody>' + g.mats.map(function (m) {
         var id = m[0], qty = m[1], r = byId[id], nm = r && r.name || m[2] || ("#" + id), on = r && r.qty > 0 && r.min > 0;
         if (m[4]) on = false; else { n++; if (on) { have++; sum += r.min * qty; } }
-        return '<tr><td class="nm">' + (r ? iconHtml(r) : "") + '<span class="' + qcls(r ? r.q : 1) + '"' + (r ? ' data-tip="' + id + '"' : "") + ">" + esc(nm) + "</span>" + (m[3] ? ' <small class="dim">' + esc(m[3]) + "</small>" : "") + "</td>" +
+        return '<tr><td class="nm">' + (r ? iconHtml(r) : "") + '<span class="' + qcls(r ? r.q : 1) + '"' + tipA(id) + ">" + esc(nm) + "</span>" + (m[3] ? ' <small class="dim">' + esc(m[3]) + "</small>" : "") + "</td>" +
           '<td class="mgq">×' + qty + "</td><td>" + (on ? moneyText(r.min) + (qty > 1 ? ' <small class="dim">= ' + moneyText(r.min * qty) + "</small>" : "") : '<small class="dim">' + t(m[4] ? "mg_farm" : "mg_mat_none") + "</small>") + "</td>" +
           "<td>" + (on ? '<button class="lnk" type="button" data-upgo="' + id + '">' + t("mg_open") + "</button>" : "") + "</td></tr>";
       }).join("") + "</tbody></table>";
@@ -10971,7 +11128,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       (req.length ? "<div><dt>" + t("co_col_req") + "</dt><dd>" + req.join(" · ") + "</dd></div>" : "") +
       (f.kind === "mounts" && coSpeed(x) ? "<div><dt>" + t("co_speed") + "</dt><dd>" + t("co_speed_v", coSpeed(x)) + "</dd></div>" : "") +
       (p[0] ? "<div><dt>" + t(p[1] === "ah" ? "co_price_ah" : "co_price_vendor") + "</dt><dd>" + money(p[0]) + "</dd></div>" : "") + "</dl>" +
-      (it ? "<div><h3>" + t("co_item") + '</h3><div class="coitem"><span class="' + qcls(it.q) + '"' + (r ? ' data-tip="' + it.id + '"' : "") + ">" + esc(it.name) + "</span>" + (r ? ' <button class="lnk" type="button" data-upgo="' + it.id + '">' + t("co_open_ah") + "</button>" : "") + "</div></div>" : "") +
+      (it ? "<div><h3>" + t("co_item") + '</h3><div class="coitem"><span class="' + qcls(it.q) + '"' + tipA(it.id) + ">" + esc(it.name) + "</span>" + (r ? ' <button class="lnk" type="button" data-upgo="' + it.id + '">' + t("co_open_ah") + "</button>" : "") + "</div></div>" : "") +
       (f.kind === "mounts" ? (mg = mgHtml(x)) : "") +
       (src ? "<div><h3>" + t("co_where") + '</h3><ul class="huwhere">' + src + "</ul></div>" : mg && /mgbox/.test(mg) ? "" : '<div class="note">' + t(f.kind === "mounts" && sk === "forever" ? "mg_unknown" : sk === "forever" ? "co_forever" : "co_nosrc") + "</div>") +
       (x.desc && f.kind !== "titles" ? '<div class="note">' + esc(x.desc) + "</div>" : "") +
