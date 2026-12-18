@@ -1057,7 +1057,7 @@ body[data-mode=qu] .cols { grid-template-columns: 224px minmax(0, 360px) minmax(
 .appseg button:focus-visible { outline: 2px solid var(--edge); outline-offset: 1px; }
 /* Titeln och boken från Atlas i båda stilarna (Joakim 2026-11-18: "skriv Azeroth Atlas där i stället samt ta bilden med boken") */
 .t-orig, #logo { display: none; }
-.alogo { display: block; flex: none; width: 112px; height: 88px; object-fit: contain; margin: -8px -4px -8px -8px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5)); }
+.alogo { display: block; flex: none; width: 150px; height: 118px; object-fit: contain; margin: -23px -8px -23px -12px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5)); }   /* fyller sidhuvudets höjd utan att höja det (Joakim 2026-12-18: gör boken stor) */
 .alogo:not([src]) { display: none; }
 /* ===== Flikraden i båda stilarna (Joakim 2026-11-18: Original ska ha Atlas layout – stora ikoner, tydliga flikar,
    sökningen under flikarna). Färgerna här är Originals; Atlas skriver över dem längre ner. ===== */
@@ -1117,7 +1117,7 @@ body[data-mode=qu] .cols { grid-template-columns: 224px minmax(0, 360px) minmax(
 }
 [data-appearance=atlas] .t-orig, [data-appearance=atlas] #logo, [data-appearance=atlas] .mode .mi { display: none; }
 [data-appearance=atlas] .t-atlas { display: inline; }
-[data-appearance=atlas] .alogo { display: block; flex: none; width: 112px; height: 88px; object-fit: contain; margin: -8px -4px -8px -8px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5)); }
+[data-appearance=atlas] .alogo { display: block; flex: none; width: 150px; height: 118px; object-fit: contain; margin: -23px -8px -23px -12px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5)); }   /* fyller sidhuvudets höjd utan att höja det (Joakim 2026-12-18: gör boken stor) */
 [data-appearance=atlas] .alogo:not([src]) { display: none; }
 [data-appearance=atlas] .title h1 { font-family: var(--display); font-weight: 400; text-transform: none; letter-spacing: 0; color: #F2EADB; }
 [data-appearance=atlas] .appseg button[aria-checked=true] { color: #EEF8F7; background: linear-gradient(#1C4850, #18343F); box-shadow: inset 0 -2px 0 var(--edge); }
@@ -2467,7 +2467,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       it_find: "Where to find it", it_gather: "Gathered from", it_chests: "Also in chests", it_drop: "Dropped by", it_drop_more: "and %1 more mobs",
       it_skin: "Skinned from", it_pick: "Pickpocketed from", it_vendor: "Sold by", it_vendor_lim: "limited stock", it_in: "Found in", it_used: "Reagent for",
       it_made: "Created by", it_node_sum: "%1 in the world · %2 chance", it_inst: "Also in:", it_none: "No known source in the Classic database.",
-      it_notah: "Not on the auction house right now", it_db: "Places and chances from the Classic database (cmangos), not Forever's own spawns.",
+      it_notah: "Not on the auction house right now", it_teaches: "Teaches %1", it_req_skill: "Requires %1 (%2)", it_req_lvl: "Requires level %1", it_db: "Places and chances from the Classic database (cmangos), not Forever's own spawns.",
       hu_skin: "Skinning", hu_skin_note: "What skinning the beast gives, from the Classic database. Price is the auction house market price.", hu_skin_chance: "Chance", hu_skin_price: "Market price",
       dg_boss_loot: "Loot", dg_back: "‹ Back to the dungeon", dg_boss_noloot: "No loot of its own in the Classic database.",
       gs_ph: "Search everything: items, recipes, quests, NPCs, beasts, players…", gs_all: "All", gs_k_item: "Items", gs_k_rec: "Recipes", gs_k_quest: "Quests",
@@ -4508,7 +4508,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     return xiconPromise;
   }
   function xIcon(id, q) {
-    var fd = XICON && XICON[id];
+    var fd = XICON && XICON[id], li = !fd && localItem(id);
+    if (!fd && li && li.ic) fd = li.ic;   // handlarnas varor (Joakim 2026-12-18)
     if (!fd) return "";
     var src = typeof fd === "number" ? "https://render.worldofwarcraft.com/forever-eu/icons/56/" + fd + ".jpg" : "https://render.worldofwarcraft.com/classic1x-eu/icons/56/" + fd + ".jpg";   // namn = från Classic Era
     return '<img class="ic ' + qcls(q) + '" src="' + src + '" width="18" height="18" alt="" loading="lazy">';
@@ -6267,6 +6268,37 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var g = DG_GUIDE[hit], h = dgGHash(hit);
     return '<a class="dgglink" href="' + h + '" data-dgguide="' + h + '"><img src="' + dgGIcon(g.icon) + '" alt=""><span><b>' + esc(g.link[0]) + "</b><small>" + esc(g.link[1]) + "</small></span><i>›</i></a>";
   }
+  // Vad sajten själv vet om ett föremål som inte ligger på AH: handlarnas varor (zonen eller saljs.json), guiderna, recepten.
+  // Används av tooltipen (data-dgtip) och varusidan (Joakim 2026-12-18: tooltip och egen sida för allt handlarna säljer).
+  function localItem(id) {
+    var w = ZO.d && ZO.d.wi && ZO.d.wi[id];
+    if (w) return { n: w[0], q: w[1], ic: w[4], lvl: w[5], sk: w[6], rk: w[7], rec: w[8] };
+    var S = SOLD && SOLD[id];
+    if (S && S.length > 3) return { n: S[3], q: S[4], ic: S[5], lvl: S[6], sk: S[7], rk: S[8], rec: S[9] };
+    var g = dgGItem(id); if (g) return { n: g[0], q: g[1] };
+    var rc = RECEPT && RECEPT.items[id]; if (rc) return { n: rc[0], q: rc[1] };
+    return null;
+  }
+  var RECIPE_OF = null;
+  function recipeOf(id) {   // receptet i Professions som föremålet (Recipe:, Plans: …) lär ut
+    if (!RECEPT) return null;
+    if (!RECIPE_OF) { RECIPE_OF = {}; Object.keys(RECEPT.recipes).forEach(function (k) { var rc = RECEPT.recipes[k]; if (rc.recipeItem > 0) RECIPE_OF[rc.recipeItem] = rc; }); }
+    return RECIPE_OF[id] || null;
+  }
+  function localTipHtml(id, li) {   // namn, vad ett recept lär ut och kraven
+    var rc = recipeOf(id), out = '<div class="ln"><b class="' + qcls(li.q) + '">' + esc(li.n) + "</b></div>";
+    if (rc) out += '<div class="ln"><span class="q2">' + esc(t("it_teaches", rc.name)) + "</span></div>";
+    if (li.sk) out += '<div class="ln"><span>' + esc(t("it_req_skill", skillName(li.sk), li.rk || 1)) + "</span></div>";
+    if (li.lvl > 1) out += '<div class="ln"><span>' + esc(t("it_req_lvl", li.lvl)) + "</span></div>";
+    return out;
+  }
+  function itemFacts(id) {   // raden under namnet på varusidan: lär ut (länk till receptet), krav
+    var li = localItem(id), rc = recipeOf(id), L = [];
+    if (rc) L.push('<a class="wh" href="#recipe=' + rc.spell + '" data-gorec="' + rc.spell + '">' + esc(t("it_teaches", rc.name)) + "</a>");
+    if (li && li.sk) L.push(esc(t("it_req_skill", skillName(li.sk), li.rk || 1)));
+    if (li && li.lvl > 1) L.push(esc(t("it_req_lvl", li.lvl)));
+    return L.length ? " · " + L.join(" · ") : "";
+  }
   function dgGItem(id) { var it = null; Object.keys(DG_GUIDE).forEach(function (k) { it = it || DG_GUIDE[k].items[id] || null; }); return it; }   // namn och kvalitet för föremål som bara guiderna känner
   // Secrets-listan och korten (Joakim 2026-12-17). hwFacSel: "H"/"A"/"" (alla) sparat i webbläsaren, null = husets fraktion.
   var hwFacSel = null; try { hwFacSel = localStorage.getItem("hwFac"); } catch (e) {}
@@ -6994,9 +7026,9 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         tipBox.innerHTML = '<div class="ln"><b class="' + qcls(di[1]) + '">' + esc(di[0]) + "</b></div>" + (di[2] ? '<div class="ln c"><span>Item Level ' + di[2] + "</span></div>" : "") +
           (di[4] || []).map(function (l) { return '<div class="ln"><span' + (l[2] === "g" ? ' class="q2"' : l[2] === "y" ? ' class="tipy"' : "") + ">" + esc(l[0]) + "</span>" + (l[1] ? '<span class="r">' + esc(l[1]) + "</span>" : "") + "</div>"; }).join("");
         tipBox.hidden = false; placeTip();
-      } else if (ed && dgGItem(+ed.getAttribute("data-dgtip"))) {   // guidernas föremål: spelets tooltip om addonet läst den (ExtraTipIds.lua), annars namn och kvalitet
-        var gi = dgGItem(+ed.getAttribute("data-dgtip"));
-        showTip(+ed.getAttribute("data-dgtip"), '<div class="ln"><b class="' + qcls(gi[1]) + '">' + esc(gi[0]) + "</b></div>");
+      } else if (ed && localItem(+ed.getAttribute("data-dgtip"))) {   // handlarnas varor och guidernas föremål: spelets tooltip om addonet läst den (ExtraTipIds.lua), annars vad sajten vet
+        var lid = +ed.getAttribute("data-dgtip");
+        showTip(lid, localTipHtml(lid, localItem(lid)));
       } else if (e.target && e.target.closest && e.target.closest("[data-settip]") && SET_SHOW && mode === "co") {
         var sp = SET_SHOW.items[+e.target.closest("[data-settip]").getAttribute("data-settip")];
         if (sp) { tipId = -1; if (!tipBox) { tipBox = document.createElement("div"); tipBox.className = "wtip"; document.body.appendChild(tipBox); } tipBox.innerHTML = setTipHtml(SET_SHOW, sp); tipBox.hidden = false; placeTip(); }
@@ -7790,6 +7822,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function zoWares(nid) {
     var d = ZO.d, L = d.w && d.w[nid];
     if (!L) return "";
+    if (L.some(function (w) { return d.wi[w[0]] && d.wi[w[0]][8]; })) loadRecept().catch(function () {});   // recepten: "Teaches …" i tooltipen (Joakim 2026-12-18)
     var cheap = 0;
     var cells = L.map(function (w) {
       var id = w[0], it = d.wi[id], r = byId[id], n = it[3] || 1, ah = r && r.min > 0 ? r.min * n : 0, good = ah && ah > it[2];
@@ -7797,12 +7830,12 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       var req = [];
       if (it[5] > 1) req.push(t("col_lvl") + " " + it[5]);
       if (it[6]) req.push(skillName(it[6]) + (it[7] ? " " + it[7] : ""));
-      var tip = r || hasGameTip(id) ? ' data-tip="' + id + '"' : "";
+      var tip = r || hasGameTip(id) ? ' data-tip="' + id + '"' : ' data-dgtip="' + id + '"';   // spelets tooltip, annars vad sajten vet (Joakim 2026-12-18)
       var inner = '<span class="zowic">' + zoWIc(id, it[1]) + (n > 1 ? "<em>" + n + "</em>" : "") + (w[1] ? '<i title="' + esc(t("zo_lim", w[1])) + '">' + w[1] + "</i>" : "") + "</span>" +
         '<span class="zown"><b class="' + qcls(it[1]) + '"' + tip + ">" + esc(it[0]) + "</b><span>" + money(it[2]) + "</span>" +
         (ah ? '<small class="' + (good ? "zowup" : "") + '"' + (good ? ' title="' + esc(t("zo_cheaper")) + '"' : "") + ">" + t("zo_ah") + " " + money(ah) + "</small>" : "") +
         (req.length ? '<small class="zowreq">' + esc(req.join(" · ")) + "</small>" : "") + "</span>";
-      return r ? '<a class="zowi" href="#item=' + id + '" data-upgo="' + id + '">' + inner + "</a>" : '<div class="zowi">' + inner + "</div>";
+      return '<a class="zowi" href="#item=' + id + '" data-upgo="' + id + '">' + inner + "</a>";   // alla varor har en egen sida (Joakim 2026-12-18)
     }).join("");
     return '<h3 class="zowh">' + t("zo_sells") + " <small>" + t("zo_n_w", L.length) + (cheap ? " · " + '<span class="zowup">' + t("zo_n_cheap", cheap) + "</span>" : "") + "</small></h3>" + '<div class="zow">' + cells + "</div>";
   }
@@ -7855,7 +7888,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     ["m", "h"].forEach(function (k) { if (zoOn(k)) sec(k, d[k].filter(function (n) { return hit(n[1]); }).map(function (n) { var r = byId[n[3]]; return zoRow(k + ":" + n[0], zoItemIc(n[3]), n[1], t("zo_skill", n[2]) + " · " + t("zo_spawns", num(n[4].length / 2)) + (r && r.min > 0 ? " · " + money(r.min) : "")); }).join("")); });
     if (zoOn("r")) sec("r", d.r.filter(function (r) { return hit(r[1]); }).map(function (r) { return zoRow("r:" + r[0], "", r[1], t("col_lvl") + " " + r[2] + (r[3] > r[2] ? "–" + r[3] : "") + " · " + HU_RANK[r[4]], "hurn"); }).join(""));
     if (zoOn("b")) sec("b", d.b.filter(function (b) { return hit(b[1]) || hit(HU && HU.families[b[2]] ? HU.families[b[2]].name : ""); }).map(function (b) { var rare = b[5] === 2 || b[5] === 4; return zoRow("b:" + b[0], '<img class="ci" src="' + huFamIcon(b[2]) + '" alt="">', b[1], (HU && HU.families[b[2]] ? HU.families[b[2]].name + " · " : "") + t("col_lvl") + " " + b[3] + (b[4] > b[3] ? "–" + b[4] : ""), rare ? "hurn" : ""); }).join(""));
-    if (zoOn("k")) sec("k", d.k.filter(function (c) { return hit(c[0]); }).map(function (c) { return zoRow("k:" + c[0], "", c[0], t("zo_spawns", num(c[1].length / 2))); }).join(""));
+    if (zoOn("k")) sec("k", d.k.filter(function (c) { return hit(c[0]); }).map(function (c) { return zoRow("k:" + c[0], zoIc("inv_box_02"), c[0], t("zo_spawns", num(c[1].length / 2))); }).join(""));
     if (zoOn("v")) sec("v", zoRecV().filter(function (v) { return hit(v[0][1]) || hit(zoRecProfs(v[1])) || zoSells(v[0][0], q); }).map(function (v) { return zoRow("s:" + v[0][0], zoIc("inv_scroll_03"), v[0][1], esc(zoRecProfs(v[1])) + ' <span class="zowc' + (v[2] ? " lim" : "") + '" title="' + esc(t("zo_n_rec", v[3]) + (v[2] ? " · " + t("zo_lim_rec") : "")) + '">' + v[3] + "</span>"); }).join(""));
     if (zoOn("s")) sec("s", zoNpcs().filter(function (s) { return hit(s[1]) || hit(s[2]) || zoSells(s[0], q); }).map(function (s) { var r = zoRole(s[3]), w = !hit(s[1]) && !hit(s[2]) && zoSells(s[0], q), n = ZO.d.w && ZO.d.w[s[0]]; return zoRow("s:" + s[0], zoIc(r[2]), s[1], w ? '<span class="zowup">' + esc(w) + "</span>" : esc(s[2] || t("zo_s_" + r[1])) + (n ? ' <span class="zowc" title="' + esc(t("zo_n_w", n.length)) + '">' + n.length + "</span>" : "")); }).join(""));
     return h;
@@ -8028,9 +8061,15 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var trs = $("rows").children;
     for (var j = 0; j < trs.length; j++) trs[j].removeAttribute("aria-selected");
     $("detail").scrollTop = 0;
-    var head = function (nm, q) { return '<div class="strip"><h2>' + xIcon(id, q) + '<span class="' + qcls(q) + '" data-tip="' + id + '">' + esc(nm) + "</span></h2><small>" + t("it_notah") + "</small></div>"; };
-    var rn = RECEPT && RECEPT.items[id], gl = dgGLink("item", id);
+    var head = function (nm, q) { return '<div class="strip"><h2>' + xIcon(id, q) + '<span class="' + qcls(q) + '"' + (hasGameTip(id) ? ' data-tip="' : ' data-dgtip="') + id + '">' + esc(nm) + "</span></h2><small>" + t("it_notah") + itemFacts(id) + "</small></div>"; };
+    var rn = RECEPT && RECEPT.items[id], gl = dgGLink("item", id), li0 = localItem(id);
     if (!rn && gl) rn = dgGItem(id);   // klubban, skalet och moroten saknas i källdatan: namnet och guiden räcker
+    if (!rn && li0) rn = [li0.n, li0.q];   // handlarnas varor (Joakim 2026-12-18)
+    Promise.all([loadRecept().catch(function () { return null; }), soldLoad()]).then(function () {   // namn, krav och "lär ut" när recepten och saljs.json finns
+      if (selId !== id) return;
+      var li2 = localItem(id), st = $("detail").querySelector(".strip");
+      if (st && (li2 || recipeOf(id))) st.outerHTML = head(li2 ? li2.n : rn ? rn[0] : "Item " + id, li2 ? li2.q : rn ? rn[1] : 1);
+    });
     $("detail").innerHTML = head(rn ? rn[0] : "Item " + id, rn ? rn[1] : 1) + gl + '<div id="ndfarm" style="display:contents"></div><div id="srcBox"><div class="note">' + t("hist_loading") + "</div></div>";
     ndFarmFill(id);
     kallLoad(id).then(function (o) {
