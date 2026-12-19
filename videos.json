@@ -1,19 +1,12 @@
 {
- "t": "2026-12-18T21:05:12.531Z",
+ "t": "2026-12-19T05:41:57.139Z",
  "videos": [
   {
-   "id": "olBzwLhcvJI",
-   "title": "BLÄCKFISKEN ÄTER OSS i A Game About Digging A Hole Together med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-18T05:30:31Z"
-  },
-  {
-   "id": "AkkqGEsQc2g",
-   "title": "Min egen HÖFABRIK i Find the Needle",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-17T05:30:13Z"
+   "id": "rPUyaMIu6O4",
+   "title": "ETT BLOCK FEL? i Minecraft med Mammaspelar",
+   "channel": "Whippit",
+   "handle": "@whippitextra",
+   "at": "2026-12-19T05:30:28Z"
   },
   {
    "id": "c8jGfa2ko8g",
@@ -21,6 +14,13 @@
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
    "at": "2026-12-17T14:30:39Z"
+  },
+  {
+   "id": "olBzwLhcvJI",
+   "title": "BLÄCKFISKEN ÄTER OSS i A Game About Digging A Hole Together med UfoSXM",
+   "channel": "ChrisWhippit",
+   "handle": "@chriswhippit",
+   "at": "2026-12-18T05:30:31Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -88,6 +88,12 @@
  "seriesVids": {
   "minecraft": [
    {
+    "id": "rPUyaMIu6O4",
+    "title": "ETT BLOCK FEL? i Minecraft med Mammaspelar",
+    "at": "2026-12-19T05:30:28Z",
+    "list": ""
+   },
+   {
     "id": "EyUZTJjS_sc",
     "title": "BARA 7 BLOCK? i Minecraft med Mammaspelar och Pappaspelar",
     "at": "2026-12-17T05:30:37Z",
@@ -151,12 +157,6 @@
     "id": "xf03q0Pusyk",
     "title": "GIGANTISKT RYMDSVÄRD i Minecraft med Jnx",
     "at": "2026-12-01T05:30:26Z",
-    "list": ""
-   },
-   {
-    "id": "ovvCVYa17WU",
-    "title": "OÄNDLIG LAVA? i Minecraft med Mammaspelar",
-    "at": "2026-11-30T05:30:35Z",
     "list": ""
    }
   ],
@@ -544,8 +544,8 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244971000,
-   "avgViews": 4600,
+   "views": 244979000,
+   "avgViews": 4700,
    "avgSample": 11,
    "uploads30": 50
   },
@@ -556,7 +556,7 @@
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97341000,
+   "views": 97343000,
    "avgViews": 14000,
    "avgSample": 1,
    "uploads30": 41
@@ -564,7 +564,7 @@
   "whippitextra": {
    "views": 383000,
    "avgViews": 1400,
-   "avgSample": 13,
+   "avgSample": 14,
    "uploads30": 50
   }
  }
