@@ -1082,9 +1082,9 @@ body[data-mode=qu] .cols { grid-template-columns: 224px minmax(0, 360px) minmax(
 .subrow button:focus-visible { outline: 2px solid var(--edge); outline-offset: -2px; }
 .subrow .fi { width: 22px; height: 22px; object-fit: contain; } .subrow .fi.bw { border-radius: 50%; }
 [data-appearance=atlas] .subrow { background: #0F1821; }
-/* Tradings egen flikrad under underflikarna */
-.sub2 { margin-top: -14px; background: #100D0B; } .sub2 button { height: 36px; font-size: 13.5px; font-weight: 500; padding: 0 14px; } .sub2 .ci { width: 18px; height: 18px; border-radius: 3px; }
-[data-appearance=atlas] .sub2 { background: #0C131A; }
+/* Tradings egen flikrad under underflikarna (bara .subrow.sub2: AH-listans tredje nivå heter också .cat.sub2 och fick annars minus-marginalen, Joakim 2026-12-18 "ah sidan buggar") */
+.subrow.sub2 { margin-top: -14px; background: #100D0B; } .subrow.sub2 button { height: 36px; font-size: 13.5px; font-weight: 500; padding: 0 14px; } .subrow.sub2 .ci { width: 18px; height: 18px; border-radius: 3px; }
+[data-appearance=atlas] .subrow.sub2 { background: #0C131A; }
 .subrow .segs { margin-left: auto; display: inline-flex; gap: 10px; align-items: center; padding-left: 10px; }
 .seg { display: inline-flex; border: 1px solid var(--line); background: var(--inset); }
 .seg button { all: unset; cursor: pointer; height: 26px; padding: 0 11px; font-size: 13px; color: var(--grey); display: inline-flex; align-items: center; border-left: 1px solid var(--line); }
@@ -1474,6 +1474,22 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
 .kghead { display: flex; gap: 14px; align-items: flex-start; }
 .kghead > .ri { width: 58px; height: 58px; border-radius: 8px; border: 1px solid #000; box-shadow: 0 0 0 1px var(--cc), 0 6px 14px rgba(0, 0, 0, .45); flex: none; }
 .kghead h2 { margin: 0; font: 400 24px/1.2 var(--display); color: var(--fg); text-transform: none; }
+/* Best in slot (Joakim 2026-12-18): spec-chips, Pre-raid/Raid, en rad per plats med alternativen under */
+.bisbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; position: sticky; top: 0; z-index: 2; padding: 6px 0; background: var(--panel); }
+.bisbar .huchips { gap: 5px; } .bisbar .huchip .ri { width: 18px; height: 18px; }
+.bistier { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; } .bistier button { all: unset; cursor: pointer; padding: 6px 16px; font: 500 13px var(--display); letter-spacing: .04em; color: var(--grey); }
+.bistier button[aria-pressed=true] { background: var(--cc, var(--gold)); color: #15100b; } .bistier button:hover:not([aria-pressed=true]) { color: var(--gold); background: var(--hover); }
+.bistbl { width: 100%; border-collapse: collapse; font-size: 13.5px; } .bistbl tr.bisrow > * { padding: 8px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.bistbl th { width: 86px; text-align: left; font: 500 12px var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--grey); white-space: nowrap; padding-top: 11px !important; }
+.bistbl td { text-align: left; white-space: normal; } .bistbl .bismain { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; } .bistbl .bisit { display: inline-flex; align-items: center; gap: 0; } .bistbl .bisit .ic { width: 22px; height: 22px; vertical-align: -6px; margin-right: 5px; border-radius: 4px; border: 1px solid #000; }
+.bistbl .bisnm { font-weight: 600; } .bistbl .bissrc { color: var(--grey); font-size: 12.5px; } .bistbl .bisah { color: var(--gold); font-size: 12.5px; white-space: nowrap; }
+.bistbl .bisrank { display: inline-block; min-width: 34px; padding: 1px 7px; border-radius: 4px; font: 600 11px/17px var(--display); letter-spacing: .04em; text-align: center; color: #15100b; background: var(--grey); vertical-align: 1px; }
+.bistbl .bisrank.r0 { background: var(--cc, var(--gold)); } .bistbl .bisrank.r1 { background: #d8b86b; } .bistbl .bisrank.r2 { background: #9fb98f; } .bistbl .bisrank.r3, .bistbl .bisrank.r4 { background: #8f9aa6; } .bistbl .bisrank.r5, .bistbl .bisrank.r6 { background: #6b6b6b; color: #eee; }
+.bistbl .bisalt { display: grid; gap: 3px; margin-top: 6px; } .bistbl .bisalt > div { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; font-size: 13px; } .bistbl .bisalt .bisnm { font-weight: 400; } .bistbl .bisalt .ic { width: 18px; height: 18px; vertical-align: -5px; }
+.bistbl .bisx { all: unset; cursor: pointer; font-size: 12.5px; color: var(--gold); padding: 2px 0; } .bistbl .bisx:hover { text-decoration: underline; } .bistbl .bistag { color: var(--grey); font-size: 12px; }
+.bisench { display: grid; gap: 4px; } .bisench > div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; } .bisench > div > b { font: 500 12px var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--grey); padding-top: 2px; }
+.bisench .ic { width: 18px; height: 18px; vertical-align: -5px; margin-right: 4px; border-radius: 3px; } .bisench small { display: block; color: var(--grey); }
+@media (max-width: 760px) { .bistbl th { width: 64px; font-size: 11px; } .bistbl tr.bisrow > * { padding: 7px 4px; } .bisench > div { grid-template-columns: 72px 1fr; } }
 .kghead p { margin: 6px 0 0; color: var(--fg); font-size: 14.5px; line-height: 1.5; max-width: 72ch; }
 .kgfacts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .kgfacts > div { padding: 9px 12px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255, 255, 255, .03); min-width: 0; }
@@ -1599,21 +1615,23 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
 .hxnw .ch { min-width: 0; font-size: 12.5px; color: var(--hx-fg2); }
 .hxnw .bl { color: #4fa3ff; }
 /* Blue posts-bandet överst på startsidan (Joakim 2026-12-18: "de senaste blue postsen som rullar där, nästan lite som en
-   aktiesida"): rubriken står still till vänster, posterna rullar, musen över stoppar bandet. */
+   aktiesida"): rubriken står still till vänster, posterna rullar, musen över stoppar bandet. Bandet går att dra med mus
+   eller finger åt båda hållen (Joakim 2026-12-18: "dra i den vänster och höger för att den skall kunna gå fortare eller
+   backa bandet"), släpper man med fart glider det vidare och saktar in innan det rullar själv igen. */
 .htick { display: flex; align-items: stretch; height: 38px; border: 1px solid var(--hx-line); border-radius: 10px; background: var(--hx-card); overflow: hidden; }
 .htick:empty { display: none; }
 .htick > b { flex: 0 0 auto; display: flex; align-items: center; gap: 7px; padding: 0 14px 0 12px; color: #4fa3ff; font-size: 13px; font-weight: 700; border-right: 1px solid var(--hx-line); white-space: nowrap; }
 .htick > b img { width: 20px; height: 20px; border-radius: 4px; }
-.htick .tkv { flex: 1 1 auto; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
-.htick .tkt { display: flex; width: max-content; height: 100%; animation: tkroll var(--tk-dur, 240s) linear infinite; }
-.htick:hover .tkt, .htick:focus-within .tkt { animation-play-state: paused; }
-@keyframes tkroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.htick a { display: flex; align-items: center; gap: 8px; padding: 0 22px; color: var(--hx-fg); text-decoration: none; white-space: nowrap; font-size: 13px; border-right: 1px solid var(--hx-line); }
+.htick .tkv { flex: 1 1 auto; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.htick .tkt { display: flex; width: max-content; height: 100%; will-change: transform; }
+.htick .tkv.drag { cursor: grabbing; } .htick .tkv.drag a { pointer-events: none; }
+.htick a { display: flex; align-items: center; gap: 8px; padding: 0 22px; color: var(--hx-fg); text-decoration: none; white-space: nowrap; font-size: 13px; border-right: 1px solid var(--hx-line); -webkit-user-drag: none; }
+.htick a img { pointer-events: none; }
 .htick a:hover, .htick a:focus-visible { background: rgba(79, 163, 255, .10); }
 .htick a .by { color: #4fa3ff; font-weight: 600; }
 .htick a .ag { color: var(--hx-fg2); font-size: 12px; }
 .htick a.new .ag { color: var(--hx-up); }
-@media (prefers-reduced-motion: reduce) { .htick .tkt { animation: none; } .htick .tkv { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } }
+@media (prefers-reduced-motion: reduce) { .htick .tkv { -webkit-mask-image: none; mask-image: none; } }
 @media (max-width: 700px) { .htick { height: 34px; } .htick > b span { display: none; } .htick > b { padding: 0 10px; } }
 .hxblue .hxnw .nm b { color: #3fb4ff; }
 .hxblue h3 { flex-wrap: wrap; }
@@ -1720,8 +1738,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   .mbar .navb { padding: 0 14px; }
   /* rader som rullar i sidled: en pil i den kant där det finns mer (data-sx sätts i JS; Joakim 2026-12-05 "en pil åt höger så
      man förstår att man kan scrolla"). Pilen står kvar i kanten (sticky) med en toning i radens bakgrund (--sxbg). */
-  .cats { --sxbg: var(--inset); } .mode { --sxbg: #17120F; } .subrow { --sxbg: #130F0D; } .sub2 { --sxbg: #100D0B; } .cltal .ttrees { --sxbg: #120d09; }
-  [data-appearance=atlas] .mode { --sxbg: #121B26; } [data-appearance=atlas] .subrow { --sxbg: #0F1821; } [data-appearance=atlas] .sub2 { --sxbg: #0C131A; } [data-appearance=atlas] .cltal .ttrees { --sxbg: #0E151E; }
+  .cats { --sxbg: var(--inset); } .mode { --sxbg: #17120F; } .subrow { --sxbg: #130F0D; } .subrow.sub2 { --sxbg: #100D0B; } .cltal .ttrees { --sxbg: #120d09; }
+  [data-appearance=atlas] .mode { --sxbg: #121B26; } [data-appearance=atlas] .subrow { --sxbg: #0F1821; } [data-appearance=atlas] .subrow.sub2 { --sxbg: #0C131A; } [data-appearance=atlas] .cltal .ttrees { --sxbg: #0E151E; }
   [data-sx=start]::after, [data-sx=mid]::after, [data-sx=mid]::before, [data-sx=end]::before {
     position: sticky; z-index: 2; flex: none; align-self: stretch; display: flex; align-items: center; width: 40px; pointer-events: none;
     font: 700 26px/1 var(--body); color: var(--edge); text-shadow: 0 1px 3px rgba(0, 0, 0, .8); }
@@ -1767,8 +1785,8 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   /* flikraden, rubriken med antalet, sökfältet med knappen på samma rad */
   .bar, [data-appearance=atlas] .bar { padding: 0 10px 10px; row-gap: 8px; column-gap: 8px; }
   .mode, [data-appearance=atlas] .mode { margin: 0 -10px; }
-  .subrow { margin: -8px -10px 0; } .sub2 { margin-top: -8px; }
-  .subrow button, .sub2 button { height: 44px; padding: 0 12px; }
+  .subrow { margin: -8px -10px 0; } .subrow.sub2 { margin-top: -8px; }
+  .subrow button, .subrow.sub2 button { height: 44px; padding: 0 12px; }
   .seg button, .seg .lbl { height: 36px; }
   .sect, [data-appearance=atlas] .sect { flex: 1 1 auto; min-width: 0; font-size: 20px; overflow: hidden; text-overflow: ellipsis; }
   .bar .count, [data-appearance=atlas] .bar .count { order: 0; min-width: 0; font-size: 12.5px; }
@@ -1817,7 +1835,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   .mode button > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mode .mdots { display: block; height: 28px; font-size: 26px; line-height: 26px; }
   .top > .gs { order: 3; }
-  .subrow { margin-top: 0; } .sub2 { margin-top: -8px; }
+  .subrow { margin-top: 0; } .subrow.sub2 { margin-top: -8px; }
   .top > .mmore { order: 2; flex: 1 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; padding: 8px; background: #1B140F; border: 1px solid #7A5739; border-radius: 8px; }
   [data-appearance=atlas] .top > .mmore { background: #142130; border-color: #3F5D6E; }
   .mmore[hidden] { display: none; }
@@ -2398,8 +2416,10 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       mg_note: "Prices are the lowest on your auction house right now. Quest steps in our own words, facts checked against Warcraft Wiki and Wowhead.", co_price_ah: "On the AH", co_price_vendor: "Vendor price", co_pvprank: "PvP rank %1",
       co_forever: "New on Forever: not in the Classic database, so the source is unknown here.", co_nosrc: "No known source in the Classic database.",
       co_place: "Place = nearest graveyard or the dungeon.",
-      mode_cl: "Classes", mode_cl_tip: "Every class: beginner guide 1–60, talent calculator, spells with level and trainer cost, pet spells, class quests and trainers.", search_cl: "Search spell, quest or trainer",
+      mode_cl: "Classes", mode_cl_tip: "Every class: beginner guide 1–60, best in slot gear pre-raid and raid with enchants, talent calculator, spells with level and trainer cost, pet spells, class quests and trainers.", search_cl: "Search spell, quest or trainer",
       cl_classes: "Classes", cl_v_guide: "Beginner guide", cl_v_tal: "Talent calculator",
+      cl_v_bis: "Best in slot", bis_pre: "Pre-raid", bis_raid: "Raid", bis_h: "Best in slot · %1", bis_sub: "Best in slot · %1", bis_src: "The lists follow Wowhead's WoW: Forever guides, updated %1. Pre-raid = before Onyxia, Hyjal Summit and Barrow Deeps.",
+      bis_ench: "Enchants", bis_more: "%1 more", bis_less: "Fewer", bis_set: "Set", bis_for: "Best in slot for", bis_style: "Playstyle", bis_loading: "Loading the best in slot lists…", bis_none: "No best in slot list for %1 yet.", bis_other: "Other", bis_alt: "Alternative", bis_src_short: "Wowhead · %1", bis_right: "Pick a class on the left, then Best in slot. Enchants for the chosen list show here.",
       kg_h: "%1 from level 1 to 60", kg_diff: "For beginners", kg_diff_1: "Easy", kg_diff_2: "Medium", kg_diff_3: "Hard", kg_spec: "Leveling spec", kg_stats: "Look for", kg_role: "Roles",
       kg_rot: "On a normal mob", kg_cost: "Training %1", kg_tal_at: "Talents at %1: %2", kg_none: "The beginner guide for %1 is on its way. The talent calculator and spells are in the list meanwhile.",
       kg_sub: "Beginner guide · level 1–60", kg_lvbuild: "Leveling build", kg_open: "Open in talent calculator", kg_order: "Talent order, first point first", kg_back: "Guide",
@@ -4562,6 +4582,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function xIcon(id, q) {
     var fd = XICON && XICON[id], li = !fd && localItem(id);
     if (!fd && li && li.ic) fd = li.ic;   // handlarnas varor (Joakim 2026-12-18)
+    if (!fd && BIS && BIS.items && BIS.items[id] && BIS.items[id][2]) return '<img class="ic ' + qcls(q) + '" src="https://wow.zamimg.com/images/wow/icons/medium/' + BIS.items[id][2] + '.jpg" width="18" height="18" alt="" loading="lazy">';   // nya Forever-föremål som Blizzards media saknar: ikonnamnet från guiden
     if (!fd) return "";
     var src = typeof fd === "number" ? "https://render.worldofwarcraft.com/forever-eu/icons/56/" + fd + ".jpg" : "https://render.worldofwarcraft.com/classic1x-eu/icons/56/" + fd + ".jpg";   // namn = från Classic Era
     return '<img class="ic ' + qcls(q) + '" src="' + src + '" width="18" height="18" alt="" loading="lazy">';
@@ -6330,6 +6351,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var g = dgGItem(id); if (g) return { n: g[0], q: g[1] };
     var rc = RECEPT && RECEPT.items[id]; if (rc) return { n: rc[0], q: rc[1] };
     var qi = typeof QU !== "undefined" && QU && QU.items && QU.items[id]; if (qi) return { n: qi[0], q: qi[1] };   // questbelöningar
+    var bi = BIS && BIS.items && BIS.items[id]; if (bi && bi[0]) return { n: bi[0], q: bi[1] };   // best in slot-listorna
     return null;
   }
   var RECIPE_OF = null;
@@ -7410,7 +7432,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     $("empty").textContent = t(mode === "fx" ? "fx_empty" : mode === "de" ? "de_empty" : mode === "co" ? "co_empty" : mode === "cl" ? "cl_empty" : mode === "hu" ? "hu_empty" : mode === "cr" ? (gaSel >= 0 ? "ga_empty" : "cr_empty") : mode === "qu" ? "qu_empty" : mode === "dg" ? (query || dgSel >= 0 ? "dg_empty" : "dg_pick") : "empty");
     drawMoreBtn();
     $("count").textContent = t(mode === "fx" ? "fx_count" : mode === "de" ? "de_count" : mode === "co" ? "co_count" : mode === "cl" ? "cl_count" : mode === "hu" ? "hu_count" : mode === "cr" ? (gaSel >= 0 ? "ga_count" : "cr_count") : mode === "qu" ? "qu_count" : mode === "dg" ? "dg_count" : "count", num(mode === "dg" ? view.filter(function (x) { return !x.hd && !x.sub; }).length : view.length));
-    $("head").innerHTML = mode === "ar" || (mode === "cl" && (clView === "tal" || clView === "guide")) || (mode === "cr" && (sgSel || fmOn)) ? "" : headHtml();
+    $("head").innerHTML = mode === "ar" || (mode === "cl" && (clView === "tal" || clView === "guide" || clView === "bis")) || (mode === "cr" && (sgSel || fmOn)) ? "" : headHtml();
     $("dghead").hidden = mode !== "dg"; if (mode === "dg") $("dghead").innerHTML = DG ? dgHeadHtml() : "";
     if (mode === "dg" && DG && !query && dgGOn()) { $("count").textContent = ""; $("empty").hidden = true; document.querySelector(".left .scroll").classList.remove("noitems"); }
     if (mode === "dg" && DG && dgQOn()) {   // fliken Quests: ingen tom-rad, räknaren visar questen
@@ -7418,7 +7440,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       $("count").textContent = dql ? dgQCount(dql) : ""; $("empty").hidden = true; document.querySelector(".left .scroll").classList.remove("noitems");
     }
     $("list").className = mode === "tr" || mode === "cr" || mode === "qu" || mode === "dg" || mode === "hu" || mode === "co" || mode === "cl" || mode === "de" || mode === "fx" ? mode + (mode === "cr" && gaSel >= 0 ? " ga" : "") + (mode === "dg" && DG && (dgQOn() || (!query && dgGOn())) ? " dgqon" : "") : "";
-    var ar = mode === "ar" || mode === "zo" || (mode === "cl" && (clView === "tal" || clView === "guide")) || (mode === "cr" && (!!sgSel || fmOn));   // Classes: talangräknaren och skillguiden ritas i samma ruta som Armory
+    var ar = mode === "ar" || mode === "zo" || (mode === "cl" && (clView === "tal" || clView === "guide" || clView === "bis")) || (mode === "cr" && (!!sgSel || fmOn));   // Classes: talangräknaren och skillguiden ritas i samma ruta som Armory
     $("armory").hidden = !ar;
     document.querySelector(".left .scroll").hidden = ar;
     if (ar) { $("empty").hidden = true; $("more").hidden = true; $("count").textContent = ""; }
@@ -8171,7 +8193,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       return '<li><a class="wh" href="#item=' + c[0] + '" data-upgo="' + c[0] + '">' + esc(c[1]) + '</a> <span class="dim">' + srcPct(c[2]) + "</span></li>";
     }).join("") + "</ul></div>";
     // Allt annat som hör till föremålet (Joakim 2026-12-18: "allting blir hopkopplat"): quests, bossar och samlingar
-    h += srcQuests(id) + srcDungeons(id) + srcColl(id);
+    h += srcQuests(id) + srcDungeons(id) + srcColl(id) + srcBis(id);
     // Recepten: där föremålet är reagens, och de som gör det
     var used = [], made = [];
     if (RECEPT) RECEPT.recipes.forEach(function (rc) {
@@ -8213,7 +8235,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   }
   function srcFill(id) {
     if (SRC.id !== id) { SRC = { id: id, n: 0, z: 0, vz: 0, d: null }; }
-    Promise.all([kallLoad(id).catch(function () { return null; }), loadRecept().catch(function () { return null; }), loadZmap(), soldLoad()]).then(function (a) {
+    Promise.all([kallLoad(id).catch(function () { return null; }), loadRecept().catch(function () { return null; }), loadZmap(), soldLoad(), loadBis().catch(function () { return null; })]).then(function (a) {
       var box = $("srcBox");
       if (SRC.id !== id || !box) return;
       SRC.d = a[0];
@@ -8237,7 +8259,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var rn = RECEPT && RECEPT.items[id], gl = dgGLink("item", id), li0 = localItem(id);
     if (!rn && gl) rn = dgGItem(id);   // klubban, skalet och moroten saknas i källdatan: namnet och guiden räcker
     if (!rn && li0) rn = [li0.n, li0.q];   // handlarnas varor (Joakim 2026-12-18)
-    Promise.all([loadRecept().catch(function () { return null; }), soldLoad()]).then(function () {   // namn, krav och "lär ut" när recepten och saljs.json finns
+    Promise.all([loadRecept().catch(function () { return null; }), soldLoad(), loadBis().catch(function () { return null; })]).then(function () {   // namn, krav och "lär ut" när recepten och saljs.json finns
       if (selId !== id) return;
       var li2 = localItem(id), st = $("detail").querySelector(".strip");
       if (st && (li2 || recipeOf(id))) st.outerHTML = head(li2 ? li2.n : rn ? rn[0] : "Item " + id, li2 ? li2.q : rn ? rn[1] : 1);
@@ -8381,17 +8403,25 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var tde = e.target.closest("tbody tr[data-de]");
     if (tde) { showTab("item"); deDetail(+tde.dataset.de); return; }
     // Classes (2026-11-19): klass, vy, segment, rader, rangerna i rutan, talangplanens knappar
+    var bisb = e.target.closest("[data-bist],[data-biss],[data-bisv],[data-bisx]");
+    if (bisb && mode === "cl" && clView === "bis") {
+      if (bisb.dataset.bisx) { clBisOpen[bisb.dataset.bisx] = !clBisOpen[bisb.dataset.bisx]; $("armory").innerHTML = clBisHtml(); return; }
+      if (bisb.dataset.bist) clBisTier = bisb.dataset.bist;
+      if (bisb.dataset.biss != null) { clBisSpec = bisb.dataset.biss; clBisVar = ""; }
+      if (bisb.dataset.bisv != null) clBisVar = bisb.dataset.bisv;
+      clBisOpen = {}; clRedraw(); toTop(); return;
+    }
     var clfly = e.target.closest("[data-clfly]");
     if (clfly && mode === "cl") {
       var fp = clfly.dataset.clfly.split("|");
       clView = fp[0]; clFold = false; clSp = 0; clQ = 0; clTr = 0;
-      if (fp[1] === "ln") clLine = fp[2]; else if (fp[1] === "kg") clKgGo = +fp[2]; else if (fp[1] === "pet") clPet = fp[2]; else if (fp[1] === "fa") { clFa = fp[2]; clFaSet = true; } else if (fp[1] === "tk") clTk = fp[2];
+      if (fp[1] === "ln") clLine = fp[2]; else if (fp[1] === "kg") clKgGo = +fp[2]; else if (fp[1] === "pet") clPet = fp[2]; else if (fp[1] === "bs") { clBisSpec = fp[2]; clBisVar = ""; } else if (fp[1] === "fa") { clFa = fp[2]; clFaSet = true; } else if (fp[1] === "tk") clTk = fp[2];
       clFlyHide(); qFlush(); query = ""; $("q").value = ""; clShow(true); showTab("item"); return;
     }
     if (!e.target.closest("#clfly")) clFlyHide();
     var clc = e.target.closest("[data-clc]");
     if (clc && mode === "cl" && clLand) { clLand = false; clFold = false; clView = KG_ON ? "guide" : "tal"; if (clc.dataset.clc === clSel) { clShow(true); showTab("item"); return; } }
-    if (clc && mode === "cl") { if (clc.dataset.clc === clSel) { clFold = !clFold; drawCats(); return; } clFold = false; if (clc.dataset.clc !== clSel) { clSel = clc.dataset.clc; clRanks = clLoadSaved(); clKgLv = 0; clSp = 0; clQ = 0; clTr = 0; clLine = ""; clPet = ""; if (clView === "pets" && !(clC() && clC().pets.length)) clView = "spells"; try { localStorage.setItem(CL_SEL_KEY, clSel); } catch (e9) {} } qFlush(); query = ""; $("q").value = ""; clShow(true); showTab("item"); return; }
+    if (clc && mode === "cl") { if (clc.dataset.clc === clSel) { clFold = !clFold; drawCats(); return; } clFold = false; if (clc.dataset.clc !== clSel) { clSel = clc.dataset.clc; clRanks = clLoadSaved(); clKgLv = 0; clSp = 0; clQ = 0; clTr = 0; clLine = ""; clPet = ""; clBisSpec = ""; clBisVar = ""; if (clView === "pets" && !(clC() && clC().pets.length)) clView = "spells"; try { localStorage.setItem(CL_SEL_KEY, clSel); } catch (e9) {} } qFlush(); query = ""; $("q").value = ""; clShow(true); showTab("item"); return; }
     var clv = e.target.closest("[data-clv]");
     if (clv && mode === "cl") { clView = clv.dataset.clv; clFold = false; qFlush(); query = ""; $("q").value = ""; clShow(true); showTab("item"); return; }
     var clln = e.target.closest("[data-clln]"), clpet = e.target.closest("[data-clpet]"), clfa = e.target.closest("[data-clfa]"), cltk = e.target.closest("[data-cltk]");
@@ -9227,8 +9257,59 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         '<span class="nm"><b>' + esc(main) + "</b><small>" + sub + '</small></span><span class="ch">' + newsAgo(x.at) + "</span></a>";
     }).join("") + "</div>";
   }
-  function tickSpeed(tk) {   // fast fart i px/s oavsett hur långa posterna är (Joakim 2026-12-18: 30 % långsammare, ca 36 px/s)
-    var tt = tk.querySelector(".tkt"); if (tt && tt.scrollWidth && !tt.dataset.sp) tt.dataset.sp = 1, tt.style.setProperty("--tk-dur", Math.max(40, Math.round(tt.scrollWidth / 2 / 36)) + "s");
+  // Bandet rullar 36 px/s av sig självt (Joakim 2026-12-18: 30 % långsammare). Listan är dubblerad, så läget räknas modulo halva
+  // bredden och går runt utan skarv. Dra med mus/finger åt båda hållen; släpp med fart = glider vidare och bromsar in, sedan
+  // tar autorullen över igen. Ett drag som rört sig mer än 6 px öppnar inte länken man råkade släppa på. Horisontell
+  // scroll (styrplatta, shift+hjul) flyttar också bandet. Musen över pausar som förut. Vid "reduced motion" står bandet
+  // still tills man drar i det.
+  var TICK_SPEED = 36;
+  function tickRun(tk) {
+    var tv = tk.querySelector(".tkv"), tt = tk.querySelector(".tkt");
+    if (!tv || !tt || tv.dataset.run) return;
+    tv.dataset.run = 1;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var pos = 0, vel = 0, hover = false, drag = null, last = 0, moved = false, lastT = 0, moveT = 0;
+    var half = function () { return tt.scrollWidth / 2 || 1; };
+    var put = function () { var h = half(); pos = ((pos % h) + h) % h; tt.style.transform = "translateX(" + (-pos).toFixed(1) + "px)"; };
+    var step = function (now) {
+      if (!tv.isConnected) return;
+      var dt = Math.min(0.1, (now - (lastT || now)) / 1000); lastT = now;
+      if (!drag) {
+        if (Math.abs(vel) > 2) { pos += vel * dt; vel *= Math.pow(0.08, dt); }   // slängen bromsar in på ungefär en sekund
+        else { vel = 0; if (!hover && !still) pos += TICK_SPEED * dt; }
+        put();
+      }
+      requestAnimationFrame(step);
+    };
+    tk.addEventListener("mouseenter", function () { hover = true; });
+    tk.addEventListener("mouseleave", function () { hover = false; });
+    tv.addEventListener("pointerdown", function (e) {
+      if (e.button && e.button !== 0) return;
+      drag = { x: e.clientX, t: e.timeStamp, id: e.pointerId }; last = e.clientX; vel = 0; moved = false;
+      try { tv.setPointerCapture(e.pointerId); } catch (e2) { /* äldre webbläsare */ }
+    });
+    tv.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - last, dt = Math.max(1, e.timeStamp - drag.t);
+      if (Math.abs(e.clientX - drag.x) > 6 && !moved) { moved = true; tv.classList.add("drag"); }
+      pos -= dx; put();
+      vel = vel * 0.6 + (-dx / dt * 1000) * 0.4;   // px/s, utjämnad
+      last = e.clientX; drag.t = e.timeStamp; moveT = e.timeStamp;
+    });
+    var end = function (e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      drag = null; lastT = 0;
+      if (!e || e.timeStamp - moveT > 120 || Math.abs(vel) < 60) vel = 0;   // stod stilla innan släpp: ingen släng
+      vel = Math.max(-2400, Math.min(2400, vel));
+      setTimeout(function () { tv.classList.remove("drag"); }, 0);
+    };
+    tv.addEventListener("pointerup", end); tv.addEventListener("pointercancel", end); tv.addEventListener("lostpointercapture", end);
+    tv.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    tv.addEventListener("wheel", function (e) {
+      var dx = e.deltaX || (e.shiftKey ? e.deltaY : 0); if (!dx) return;
+      e.preventDefault(); pos += dx; vel = 0; put();
+    }, { passive: false });
+    requestAnimationFrame(step);
   }
   function tickHtml() {   // blue posts från båda regionerna, nyast först; listan dubblerad så rullningen går runt utan skarv
     var seenTk = {}, L = (homeNews && homeNews.blue || []).slice().sort(function (a, b) { return b.at - a.at; })
@@ -9241,7 +9322,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
         '<span class="by">' + esc(x.by) + "</span><span>" + esc(cut(x.ex || x.title)) + '</span><span class="ag">' + newsAgo(x.at) + "</span></a>";
     };
     var items = L.map(function (x) { return one(x, false); }).join(""), dup = L.map(function (x) { return one(x, true); }).join("");
-    return "<b>" + newsIcImg("inv_misc_note_01") + "<span>" + t("h_blue") + '</span></b><div class="tkv"><div class="tkt" style="--tk-dur:' + Math.max(60, L.length * 17) + 's">' + items + dup + "</div></div>";
+    return "<b>" + newsIcImg("inv_misc_note_01") + "<span>" + t("h_blue") + '</span></b><div class="tkv"><div class="tkt">' + items + dup + "</div></div>";
   }
   function newsChips() {
     var q = homeFixQ.trim().toLowerCase();
@@ -9513,7 +9594,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if (!rest || !el.querySelector(".atlas")) { el.innerHTML = '<div class="htick" id="htick" role="region" aria-label="' + esc(t("h_blue")) + '"></div><div class="hpart">' + atlasHtml() + '</div><div class="hpart" id="hrest"></div>'; rest = $("hrest"); }
     var tk = $("htick");
     if (tk && homeNews && tk.dataset.k !== String(homeNews.t)) { tk.innerHTML = tickHtml(); tk.dataset.k = String(homeNews.t); }
-    if (tk) tickSpeed(tk);
+    if (tk) tickRun(tk);
     rest.innerHTML =
       '<div class="hxtop">' + slideBox("secret", t("sl_secret"), "#secrets", slSecret) + slideBox("fresh", t("sl_fresh"), "#tab=dg", slFresh) + slideBox("market", t("sl_market"), "#tab=ah" + mk, slMarket) + "</div>" +
       '<div class="hxrow">' + newsBox("news") + newsBox("blue") + mkBox +
@@ -11145,8 +11226,9 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   // Roller som i Classic (Joakim 2026-11-20, idé 1): vad varje klass brukar göra i grupp och raid
   var CL_ROLES = { Warrior: ["tank", "dps"], Paladin: ["heal", "tank", "dps"], Hunter: ["dps"], Rogue: ["dps"], Priest: ["heal", "dps"], Shaman: ["heal", "dps"], Mage: ["dps"], Warlock: ["dps"], Druid: ["tank", "heal", "dps"] };
   var CL_ROLE_IC = { tank: "ability_warrior_defensivestance", heal: "spell_holy_flashheal", dps: "inv_sword_04" };   // Classes-fliken utan vald klass i adressen: startvyn med boken och de nio klasserna (Joakim 2026-11-20)
+  var BIS = null, bisPromise = null, clBisSpec = "", clBisTier = "pre", clBisVar = "", clBisOpen = {};   // Best in slot (Joakim 2026-12-18): spec, pre-raid/raid, spelstil, utfällda platser
   var CL = null, clPromise = null, clSel = "", clView = "tal", clPet = "", clLine = "", clSp = 0, clQ = 0, clTr = 0, clRanks = {}, clFa = "", clFaSet = false, clTk = "", clFold = false;   // clFold: vald klass ihopfälld (klick på den igen, Joakim 2026-11-19)
-  var CL_ORDER = ["Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid"], CL_VIEWS = ["guide", "tal", "spells", "pets", "quests", "trainers"];
+  var CL_ORDER = ["Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid"], CL_VIEWS = ["guide", "bis", "tal", "spells", "pets", "quests", "trainers"];
   // Nybörjarguiden 1–60 per klass (Joakim 2026-11-21): klassguide.json, ihopskriven av klassguide-koll.js ur klassguide/<klass>.json
   // efter att talangordningen kollats mot Forevers träd. Egen text, inte kopierad ur andra guider (Joakim).
   var KG = null, kgPromise = null, clKgGo = 0, clKgLv = 0;   // clKgLv: räknaren visar guidens build på den leveln (0 = egen plan)
@@ -11195,6 +11277,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     if ((clView === "spells" || clView === "pets") && clSp) h += "&sp=" + clSp;
     if (clView === "quests" && clQ) h += "&cq=" + clQ;
     if (clView === "trainers" && clTr) h += "&tr=" + clTr;
+    if (clView === "bis") h += (clBisSpec ? "&bs=" + clBisSpec : "") + (clBisTier !== "pre" ? "&bt=" + clBisTier : "") + (clBisVar ? "&bv=" + encodeURIComponent(clBisVar) : "");
     return h;
   }
   function clSave() { try { localStorage.setItem(CL_KEY + clSel, JSON.stringify(clRanks)); } catch (e) { /* gäller tills sidan stängs */ } }
@@ -11202,15 +11285,16 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function clStart(hp, keep) {
     hp = hp || {};
     if (!keep) $("detail").innerHTML = '<div class="note">' + t("ar_loading") + "</div>";
-    Promise.all([loadCl(), loadTal().catch(function () {}), loadQuests().catch(function () {}), loadKg().catch(function () {})]).then(function () {
+    Promise.all([loadCl(), loadTal().catch(function () {}), loadQuests().catch(function () {}), loadKg().catch(function () {}), loadBis().catch(function () {})]).then(function () {
       if (mode !== "cl") return;   // bytt flik medan filen laddades
       if (!keep) clLand = !hp.cls;
       var want = (hp.cls || "").toLowerCase(), saved = "";
       try { saved = localStorage.getItem(CL_SEL_KEY) || ""; } catch (e) { saved = ""; }
       if (!CL_ORDER.some(function (n) { return n.toLowerCase() === want; })) want = clSel || (CL_ORDER.some(function (n) { return n.toLowerCase() === saved; }) ? saved : "warrior");
-      if (want !== clSel) { clSel = want; clRanks = clLoadSaved(); clKgLv = 0; clSp = 0; clQ = 0; clTr = 0; clLine = ""; clPet = ""; }
+      if (want !== clSel) { clSel = want; clRanks = clLoadSaved(); clKgLv = 0; clSp = 0; clQ = 0; clTr = 0; clLine = ""; clPet = ""; clBisSpec = ""; clBisVar = ""; }
       if (!clFa && !clFaSet) { clFa = myFaction(); clFaSet = true; }   // din sida förvald i quests och tränare
       if (hp.cv && CL_VIEWS.indexOf(hp.cv) >= 0) clView = hp.cv; else if (hp.cls) clView = "tal";
+      if (hp.cv === "bis") { clBisSpec = hp.bs || ""; clBisTier = hp.bt === "raid" ? "raid" : "pre"; clBisVar = hp.bv || ""; }
       if (hp.cls && hp.cls.toLowerCase() === clSel) {   // samma klass i adressen (bakåt/framåt, länk): adressen gäller helt
         if (hp.t) { clRanks = clPlanParse(hp.t); clSave(); } else if (navRestoring) clRanks = {};
         clLine = hp.ln || ""; clPet = hp.pet || ""; clSp = +hp.sp || 0; clQ = +hp.cq || 0; clTr = +hp.tr || 0;
@@ -11226,7 +11310,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       clShow(!keep);
     }).catch(function () { if (mode === "cl") $("detail").innerHTML = '<div class="note">' + t("qu_fail") + "</div>"; });
   }
-  function clShow(scroll) { if (clLand) clView = "tal"; drawCats(); refresh(); if (clView === "tal" || clView === "guide") $("armory").innerHTML = clLand ? clLandHtml() : clView === "guide" ? clGuideHtml() : clTalPanel(); if (scroll) toTop(); clDetail(); setHash(clLand ? "#tab=cl" : clHash()); if (clKgGo) setTimeout(kgJump, 0); }
+  function clShow(scroll) { if (clLand) clView = "tal"; drawCats(); refresh(); if (clView === "tal" || clView === "guide" || clView === "bis") $("armory").innerHTML = clLand ? clLandHtml() : clView === "guide" ? clGuideHtml() : clView === "bis" ? clBisHtml() : clTalPanel(); if (scroll) toTop(); clDetail(); setHash(clLand ? "#tab=cl" : clHash()); if (clKgGo) setTimeout(kgJump, 0); }
   function clLandHtml() {
     var bk = ASSET_BASE ? '<img class="cllbook" src="' + ASSET_BASE + 'icons/nav-classes.png" alt="">' : "";
     return '<div class="clland"><div class="cllhead">' + bk + "<div><h2>" + t("cl_land_h") + "</h2><p>" + t("cl_land_tip") + '</p></div></div><div class="cllgrid">' +
@@ -11244,7 +11328,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   }
   function clRedraw(rep) {   // rep: talangpoäng ändrade adressen utan nytt historiksteg (51 poäng gav 51 steg)
     if (clLand) { clShow(false); return; }
-    if (clView === "tal") $("armory").innerHTML = clTalPanel(); else if (clView === "guide") $("armory").innerHTML = clGuideHtml(); drawCats(); clDetail();
+    if (clView === "tal") $("armory").innerHTML = clTalPanel(); else if (clView === "guide") $("armory").innerHTML = clGuideHtml(); else if (clView === "bis") $("armory").innerHTML = clBisHtml(); drawCats(); clDetail();
     if (rep) { try { if (!sameHash(location.hash, clHash())) history.replaceState(Object.assign({}, history.state, { i: navPos }), "", clHash()); } catch (e) {} } else setHash(clHash());
   }
   function clQuestsAll(name) { var bit = CL_BIT[name] || 0, out = []; if (!QU || !bit) return out; Object.keys(QU.quests).forEach(function (id) { var q = QU.quests[id]; if (q[15] & bit) out.push({ q: q, id: +id }); }); return out; }
@@ -11337,6 +11421,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       };
       var tc = clTal(), used = tc ? talTotal(tc.c, clRanks) : 0;
       if (KG_ON) h += sub("guide", t("cl_v_guide"), KG && KG.classes && KG.classes[n] ? "1–60" : null);
+      h += sub("bis", t("cl_v_bis"), BIS ? bisSpecsFor(n).length : null, BIS && clView === "bis" ? clLineIc(bisSpecBase(clBisKey())) + esc(bisSpecName(clBisKey())) + " · " + t(clBisTier === "raid" ? "bis_raid" : "bis_pre") : "");
       h += sub("tal", t("cl_v_tal"), used + "/" + TAL_MAX);
       h += sub("spells", t("cl_v_spells"), live, clLine === "x" ? t("cl_changed_short") : clLine ? clLineIc(clLine) + esc(clLine) : "");
       if (c.pets.length) h += sub("pets", t("cl_v_pets"), c.pets.reduce(function (a, p) { return a + p.spells.length; }, 0), clPet ? clPetIc(clPet) + esc(clPet) : "");
@@ -11353,6 +11438,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
   function clFlyItems(v) {
     var c = clC(), it = [], fa = function (f) { return f === "H" ? faIcon("HORDE") + "Horde" : f === "A" ? faIcon("ALLIANCE") + "Alliance" : t("lb_both"); };
     if (!c) return it;
+    if (v === "bis" && BIS) bisSpecsFor(c.name).forEach(function (k) { it.push(["bs", k.split("-").slice(1).join("-"), clLineIc(bisSpecBase(k)) + esc(bisSpecName(k)), null, k === clBisKey()]); });
     if (v === "guide") { var kg = kgC(); if (kg) kg.levels.forEach(function (b) { it.push(["kg", b.from, "<b>" + (b.from === 1 ? 1 : b.from + 1) + "–" + b.to + "</b>&nbsp; " + esc(b.title), null, false]); }); }
     if (v === "spells") {
       var live = c.spells.filter(function (s) { return !s.x; }), xs = c.spells.length - live.length;
@@ -11568,6 +11654,102 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     return h;
   }
   // Högerrutan
+  // Best in slot (Joakim 2026-12-18: "varje class och spec, varenda gear och varenda enchant, pre raid och raid"). bis.json
+  // byggs av bis/bis-bygg.js ur Wowheads Forever-guider: specs[klass-spec] = { cls, spec, upd, url, variants, raid: { order,
+  // slots: { plats: [ { ids, rank, tag, src: [text, länkar], w, set } ] , set, ench }, pre: { … } }, items[id] = [namn, kvalitet, ikonnamn].
+  function loadBis() {
+    if (!bisPromise) bisPromise = fetch(DATA_BASE + "bis.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { BIS = j; loadRecept().then(function () { if (mode === "cl" && clView === "bis") clDetail(); }).catch(function () {}); return j; });   // recepten: enchant-formlerna blir länkar till Professions
+    return bisPromise;
+  }
+  function bisSpecsFor(cls) { return BIS ? Object.keys(BIS.specs).filter(function (k) { return BIS.specs[k].cls === cls; }) : []; }
+  function bisSpecName(k) { var s = BIS && BIS.specs[k]; return s ? s.spec : ""; }
+  function bisSpecBase(k) { return bisSpecName(k).replace(/\s*\(.*$/, ""); }   // "Feral (DPS)" → ikonen för Feral
+  function clBisKey() {   // vald spec för klassen, annars första
+    var L = bisSpecsFor(clName()); if (!L.length) return "";
+    var want = clSel + "-" + clBisSpec;
+    return clBisSpec && L.indexOf(want) >= 0 ? want : L[0];
+  }
+  function bisRankCls(e) { return "bisrank r" + (e.w > 6 ? 6 : e.w < 0 ? 0 : e.w); }
+  function bisRankTxt(e) { var r = e.set ? "BiS" : e.rank; if (/^option/i.test(r)) r = "Option"; else if (/budget/i.test(r)) r = "Budget"; else if (r === "Other") r = t("bis_other"); else if (/^alternative/i.test(r)) r = t("bis_alt"); else if (/^pre/i.test(r) || /BoE/.test(r)) r = "BiS"; return esc(r.replace(/\s*BiS$/i, " BiS")); }
+  function bisIcon(id, q) { var h = xIcon(id, q); return h || '<img class="ic ' + qcls(q) + '" src="' + RICON + 'inv_misc_questionmark.jpg" width="18" height="18" alt="" loading="lazy">'; }
+  function bisItemHtml(id, small) {   // ikon + namn med tooltip; klick öppnar föremålets sida (den allmänna regeln)
+    var bi = BIS.items[id] || [], r = byId[id], li = localItem(id), q = bi[1] != null ? bi[1] : r ? r.q : li ? li.q : null, nm = bi[0] || (r && r.name) || (li && li.n) || itemNameGuess(id);
+    return '<span class="bisit"' + tipA(id) + '>' + bisIcon(id, q) + '<span class="' + (small ? "" : "bisnm ") + qcls(q) + '">' + esc(nm) + "</span></span>";
+  }
+  function bisSrcHtml(src) {   // källtexten; bossen/questen blir länk när Wowhead länkade den
+    if (!src || !src[0] || /^unkn?own$/i.test(src[0])) return "";
+    var txt = esc(src[0]), L = src[1] || [], npc = L.filter(function (l) { return l[0] === "npc"; })[0], qu = L.filter(function (l) { return l[0] === "quest"; })[0];
+    if (npc && src[0].indexOf(npc[2]) >= 0) txt = txt.replace(esc(npc[2]), '<a class="wh" href="#npc=' + npc[1] + '" data-npc="' + npc[1] + '">' + esc(npc[2]) + "</a>");
+    else if (qu && src[0].indexOf(qu[2]) >= 0) txt = txt.replace(esc(qu[2]), '<a class="wh" href="#quest=' + qu[1] + '" data-goquest="' + qu[1] + '">' + esc(qu[2]) + "</a>");
+    return '<span class="bissrc">' + txt + "</span>";
+  }
+  function bisAhHtml(ids) { var r = null; ids.forEach(function (id) { if (!r && byId[id] && byId[id].min > 0) r = byId[id]; }); return r ? '<span class="bisah" title="' + esc(t("tip_ah", moneyText(r.min), num(r.qty)).replace(/<[^>]+>/g, "")) + '">' + moneyText(r.min) + "</span>" : ""; }
+  function bisEntryHtml(e, small) { return e.ids.map(function (id) { return bisItemHtml(id, small); }).join('<span class="dim">/</span>') + (e.tag ? '<span class="bistag">' + esc(e.tag) + "</span>" : "") + bisSrcHtml(e.src) + bisAhHtml(e.ids); }
+  function clBisHtml() {
+    var n = clName();
+    if (!BIS) { loadBis().then(function () { if (mode === "cl" && clView === "bis") clRedraw(true); }).catch(function () {}); return '<div class="clguide"><div class="note">' + t("bis_loading") + "</div></div>"; }
+    var k = clBisKey(), s = k && BIS.specs[k];
+    if (!s) return '<div class="clguide"><div class="note">' + t("bis_none", esc(n)) + "</div></div>";
+    var T = s[clBisTier] || s.pre, vars = s.variants || [], v = clBisVar && vars.indexOf(clBisVar) >= 0 ? clBisVar : vars[0] || "";
+    var h = '<div class="clguide bis cls-' + clSel + '" style="--cc:' + clCol(n) + '">';
+    h += '<div class="kghead">' + classIcon(n) + "<div><h2>" + t("bis_h", '<span style="color:' + clCol(n) + '">' + esc(s.spec) + " " + n + "</span>") + "</h2><p>" + esc(t("bis_src", s.upd || "")) + "</p></div></div>";
+    h += '<div class="bisbar"><div class="huchips">' + bisSpecsFor(n).map(function (kk) { return '<button type="button" class="huchip' + (kk === k ? " on" : "") + '" data-biss="' + esc(kk.split("-").slice(1).join("-")) + '" aria-pressed="' + (kk === k) + '">' + clLineIc(bisSpecBase(kk)) + esc(bisSpecName(kk)) + "</button>"; }).join("") + "</div>";
+    h += '<div class="bistier"><button type="button" data-bist="pre" aria-pressed="' + (clBisTier !== "raid") + '">' + t("bis_pre") + '</button><button type="button" data-bist="raid" aria-pressed="' + (clBisTier === "raid") + '">' + t("bis_raid") + "</button></div>";
+    if (vars.length) h += '<div class="huchips" title="' + t("bis_style") + '">' + vars.map(function (x) { return '<button type="button" class="huchip' + (x === v ? " on" : "") + '" data-bisv="' + esc(x) + '" aria-pressed="' + (x === v) + '">' + esc(x) + "</button>"; }).join("") + "</div>";
+    h += "</div>";
+    h += '<table class="bistbl"><tbody>';
+    (T.order || []).forEach(function (slot) {
+      var L = (T.slots[slot] || []).filter(function (e) { return !e.v || e.v === v; });
+      if (!L.length) return;
+      var top = L[0], rest = L.slice(1), key = clBisTier + "|" + slot, open = !!clBisOpen[key], show = open ? rest : rest.slice(0, 2), hid = rest.length - show.length;
+      h += '<tr class="bisrow"><th>' + esc(slot) + '</th><td><div class="bismain"><span class="' + bisRankCls(top) + '">' + bisRankTxt(top) + "</span>" + bisEntryHtml(top) + "</div>" +
+        (rest.length ? '<div class="bisalt">' + show.map(function (e) { return '<div><span class="' + bisRankCls(e) + '">' + bisRankTxt(e) + "</span>" + bisEntryHtml(e, true) + "</div>"; }).join("") +
+          (hid > 0 ? '<div><button class="bisx" type="button" data-bisx="' + esc(key) + '">' + t("bis_more", hid) + "</button></div>" : open && rest.length > 2 ? '<div><button class="bisx" type="button" data-bisx="' + esc(key) + '">' + t("bis_less") + "</button></div>" : "") + "</div>" : "") + "</td></tr>";
+    });
+    h += "</tbody></table>";
+    if (MOB.matches) h += "<h3>" + t("bis_ench") + "</h3>" + bisEnchHtml(T.ench);   // på datorn ligger de i högerrutan
+    return h + "</div>";
+  }
+  var BIS_REC = null;
+  function bisRecipe(spell) {   // enchant-formeln i Professions, så klick ger receptet med reagenspriser
+    if (!RECEPT) return null;
+    if (!BIS_REC) { BIS_REC = {}; RECEPT.recipes.forEach(function (rc) { if (rc.spell > 0) BIS_REC[rc.spell] = rc; }); }
+    return BIS_REC[spell] || null;
+  }
+  function bisEnchOne(x) {
+    if (x[0] === "i") return bisItemHtml(x[1], true);
+    var nm = BIS.spells[x[1]] || "", rc = bisRecipe(x[1]);
+    return rc ? '<a class="wh" href="#recipe=' + rc.spell + '" data-gorec="' + rc.spell + '">' + esc(nm || rc.name) + "</a>" : esc(nm);
+  }
+  function bisEnchHtml(list) {
+    if (!list || !list.length) return '<div class="note">' + t("qu_fail") + "</div>";
+    return '<div class="bisench">' + list.map(function (e) {
+      var main = e.ids && e.ids.length ? e.ids.map(bisEnchOne).join('<span class="dim"> / </span>') : esc(e.text || "");
+      var alt = e.alt && e.alt.length ? "<small>" + t("bis_alt") + ": " + e.alt.map(bisEnchOne).join(", ") + "</small>" : "";
+      return "<div><b>" + esc(e.slot) + "</b><span>" + main + (e.src ? '<small class="dim">' + esc(e.src) + "</small>" : "") + alt + "</span></div>";
+    }).join("") + "</div>";
+  }
+  function clBisDetail() {
+    if (!BIS) return '<div class="note">' + t("bis_loading") + "</div>";
+    var k = clBisKey(), s = k && BIS.specs[k];
+    if (!s) return clStrip(t("cl_v_bis")) + '<div class="note">' + t("bis_right") + "</div>";
+    var T = s[clBisTier] || s.pre;
+    return clStrip(t("bis_sub", esc(s.spec) + " · " + t(clBisTier === "raid" ? "bis_raid" : "bis_pre"))) + '<div class="kgcard"><h3>' + t("bis_ench") + "</h3>" + bisEnchHtml(T.ench) + "</div>" +
+      '<div class="note">' + esc(t("bis_src", s.upd || "")) + "</div>";
+  }
+  var BIS_FOR = null;
+  function srcBis(id) {   // varusidan: vilka specs som har föremålet i sin lista (regeln "allt hopkopplat")
+    if (!BIS) return "";
+    if (!BIS_FOR) {
+      BIS_FOR = {};
+      Object.keys(BIS.specs).forEach(function (k) { var s = BIS.specs[k]; ["pre", "raid"].forEach(function (tier) { Object.keys(s[tier].slots).forEach(function (slot) { s[tier].slots[slot].forEach(function (e) { e.ids.forEach(function (i) { (BIS_FOR[i] = BIS_FOR[i] || []).push([k, tier, e]); }); }); }); }); });
+    }
+    var L = BIS_FOR[id]; if (!L || !L.length) return "";
+    return "<div><h3>" + t("bis_for") + '</h3><ul class="srcl">' + L.slice(0, 12).map(function (p) {
+      var s = BIS.specs[p[0]], cls = s.cls.toLowerCase();
+      return '<li><a class="wh" href="#cls=' + cls + "&cv=bis&bs=" + p[0].slice(cls.length + 1) + (p[1] === "raid" ? "&bt=raid" : "") + '" style="color:' + clCol(s.cls) + '">' + esc(s.spec + " " + s.cls) + '</a> <span class="dim">· ' + t(p[1] === "raid" ? "bis_raid" : "bis_pre") + " · " + bisRankTxt(p[2]) + (p[2].tag ? " " + esc(p[2].tag) : "") + "</span></li>";
+    }).join("") + (L.length > 12 ? "<li>" + t("bis_more", L.length - 12) + "</li>" : "") + "</ul></div>";
+  }
   function clStrip(sub, hash) {
     var n = clName();
     return '<div class="strip"><button class="lnk" type="button" data-copyany="' + esc(hash || clHash()) + '" title="' + t("copy_link") + '">' + t("copy_link") + "</button><h2>" + classIcon(n) + ' <span style="color:' + clCol(n) + '">' + n + "</span></h2><small>" + sub + "</small></div>";
@@ -11702,6 +11884,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     $("detail").scrollTop = 0;
     if (clLand) { $("detail").innerHTML = '<div class="strip"><h2>' + t("cl_land_h") + "</h2></div><div class=\"note\">" + t("cl_land_right") + "</div>"; return; }
     if (clView === "tal") { $("detail").innerHTML = clTalDetail(); return; }
+    if (clView === "bis") { $("detail").innerHTML = clBisDetail(); return; }
     if (clView === "guide" && !clSp) { $("detail").innerHTML = clGuideDetail(); return; }
     if (clView === "guide") { clSpDetail(clSp); return; }
     if (clView === "spells" || clView === "pets") { if (clSp && clFind(clSp)) clSpDetail(clSp); else { clSp = 0; $("detail").innerHTML = clOverview(); } return; }
