@@ -1,12 +1,12 @@
 {
- "t": "2026-12-19T20:12:55.405Z",
+ "t": "2026-12-20T08:43:18.573Z",
  "videos": [
   {
-   "id": "rPUyaMIu6O4",
-   "title": "ETT BLOCK FEL? i Minecraft med Mammaspelar",
+   "id": "iegYKuu3SEg",
+   "title": "AUTOSMÄLTER KLAR i Minecraft med Mammaspelar och Pappaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-19T05:30:28Z"
+   "at": "2026-12-20T05:30:31Z"
   },
   {
    "id": "c8jGfa2ko8g",
@@ -30,11 +30,11 @@
    "at": "2026-10-10T04:30:24Z"
   },
   {
-   "id": "EyUZTJjS_sc",
-   "title": "BARA 7 BLOCK? i Minecraft med Mammaspelar och Pappaspelar",
+   "id": "rPUyaMIu6O4",
+   "title": "ETT BLOCK FEL? i Minecraft med Mammaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-17T05:30:37Z"
+   "at": "2026-12-19T05:30:28Z"
   }
  ],
  "counts": {
@@ -87,6 +87,12 @@
  },
  "seriesVids": {
   "minecraft": [
+   {
+    "id": "iegYKuu3SEg",
+    "title": "AUTOSMÄLTER KLAR i Minecraft med Mammaspelar och Pappaspelar",
+    "at": "2026-12-20T05:30:31Z",
+    "list": ""
+   },
    {
     "id": "rPUyaMIu6O4",
     "title": "ETT BLOCK FEL? i Minecraft med Mammaspelar",
@@ -151,12 +157,6 @@
     "id": "UYg_6PVHmvc",
     "title": "INGEN DÖRR?! Vi bygger TORN i Minecraft med Mammaspelar och Pappaspelar",
     "at": "2026-12-03T05:30:14Z",
-    "list": ""
-   },
-   {
-    "id": "xf03q0Pusyk",
-    "title": "GIGANTISKT RYMDSVÄRD i Minecraft med Jnx",
-    "at": "2026-12-01T05:30:26Z",
     "list": ""
    }
   ],
@@ -544,25 +544,25 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244984000,
+   "views": 244989000,
    "avgViews": 4500,
    "avgSample": 10,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50392000,
+   "views": 50393000,
    "avgViews": 15000,
    "avgSample": 3,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97344000,
+   "views": 97346000,
    "avgViews": 12000,
    "avgSample": 2,
    "uploads30": 45
   },
   "whippitextra": {
-   "views": 384000,
+   "views": 386000,
    "avgViews": 1400,
    "avgSample": 13,
    "uploads30": 50
