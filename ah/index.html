@@ -1476,6 +1476,9 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
 .kghead h2 { margin: 0; font: 400 24px/1.2 var(--display); color: var(--fg); text-transform: none; }
 /* Best in slot (Joakim 2026-12-18): spec-chips, Pre-raid/Raid, en rad per plats med alternativen under */
 .bisbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; position: sticky; top: 0; z-index: 2; padding: 6px 0; background: var(--panel); }
+/* Byggen inom specen (Joakim 2026-12-20: SM Ruin, Combat Backstab, Weaving …): namn + poängfördelning, länk till talangerna */
+.bisbar .bisbld .huchip .bsp { margin-left: 6px; font-size: 11px; opacity: .7; font-variant-numeric: tabular-nums; }
+.bisbar .bistal { font-size: 12.5px; white-space: nowrap; }
 .bisbar .huchips { gap: 5px; } .bisbar .huchip .ri { width: 18px; height: 18px; }
 .bistier { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; } .bistier button { all: unset; cursor: pointer; padding: 6px 16px; font: 500 13px var(--display); letter-spacing: .04em; color: var(--grey); }
 .bistier button[aria-pressed=true] { background: var(--cc, var(--gold)); color: #15100b; } .bistier button:hover:not([aria-pressed=true]) { color: var(--gold); background: var(--hover); }
@@ -2419,7 +2422,7 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
       mode_cl: "Classes", mode_cl_tip: "Every class: beginner guide 1–60, best in slot gear pre-raid and raid with enchants, talent calculator, spells with level and trainer cost, pet spells, class quests and trainers.", search_cl: "Search spell, quest or trainer",
       cl_classes: "Classes", cl_v_guide: "Beginner guide", cl_v_tal: "Talent calculator",
       cl_v_bis: "Best in slot", bis_pre: "Pre-raid", bis_raid: "Raid", bis_h: "Best in slot · %1", bis_sub: "Best in slot · %1", bis_src: "The lists follow Wowhead's WoW: Forever guides, updated %1. Pre-raid = before Onyxia, Hyjal Summit and Barrow Deeps.",
-      bis_ench: "Enchants", bis_more: "%1 more", bis_less: "Fewer", bis_set: "Set", bis_for: "Best in slot for", bis_style: "Playstyle", bis_loading: "Loading the best in slot lists…", bis_none: "No best in slot list for %1 yet.", bis_other: "Other", bis_alt: "Alternative", bis_src_short: "Wowhead · %1", bis_right: "Pick a class on the left, then Best in slot. Enchants for the chosen list show here.",
+      bis_ench: "Enchants", bis_more: "%1 more", bis_less: "Fewer", bis_set: "Set", bis_for: "Best in slot for", bis_style: "Playstyle", bis_build: "Build", bis_tal: "Talents for %1 ›", bis_loading: "Loading the best in slot lists…", bis_none: "No best in slot list for %1 yet.", bis_other: "Other", bis_alt: "Alternative", bis_src_short: "Wowhead · %1", bis_right: "Pick a class on the left, then Best in slot. Enchants for the chosen list show here.",
       kg_h: "%1 from level 1 to 60", kg_diff: "For beginners", kg_diff_1: "Easy", kg_diff_2: "Medium", kg_diff_3: "Hard", kg_spec: "Leveling spec", kg_stats: "Look for", kg_role: "Roles",
       kg_rot: "On a normal mob", kg_cost: "Training %1", kg_tal_at: "Talents at %1: %2", kg_none: "The beginner guide for %1 is on its way. The talent calculator and spells are in the list meanwhile.",
       kg_sub: "Beginner guide · level 1–60", kg_lvbuild: "Leveling build", kg_open: "Open in talent calculator", kg_order: "Talent order, first point first", kg_back: "Guide",
@@ -11691,15 +11694,19 @@ body[data-mode=dg] .left .scroll th { top: -12px; }
     var k = clBisKey(), s = k && BIS.specs[k];
     if (!s) return '<div class="clguide"><div class="note">' + t("bis_none", esc(n)) + "</div></div>";
     var T = s[clBisTier] || s.pre, vars = s.variants || [], v = clBisVar && vars.indexOf(clBisVar) >= 0 ? clBisVar : vars[0] || "";
+    var blds = s.builds || [], bld = blds.filter(function (b) { return b.n === clBisVar || (b.v && b.v === clBisVar); })[0] || blds[0] || null;   // valt bygge; gamla länkar med spelstil hittar sitt bygge
+    if (bld && bld.v && vars.indexOf(bld.v) >= 0) v = bld.v;
     var h = '<div class="clguide bis cls-' + clSel + '" style="--cc:' + clCol(n) + '">';
     h += '<div class="kghead">' + classIcon(n) + "<div><h2>" + t("bis_h", '<span style="color:' + clCol(n) + '">' + esc(s.spec) + " " + n + "</span>") + "</h2><p>" + esc(t("bis_src", s.upd || "")) + "</p></div></div>";
     h += '<div class="bisbar"><div class="huchips">' + bisSpecsFor(n).map(function (kk) { return '<button type="button" class="huchip' + (kk === k ? " on" : "") + '" data-biss="' + esc(kk.split("-").slice(1).join("-")) + '" aria-pressed="' + (kk === k) + '">' + clLineIc(bisSpecBase(kk)) + esc(bisSpecName(kk)) + "</button>"; }).join("") + "</div>";
     h += '<div class="bistier"><button type="button" data-bist="pre" aria-pressed="' + (clBisTier !== "raid") + '">' + t("bis_pre") + '</button><button type="button" data-bist="raid" aria-pressed="' + (clBisTier === "raid") + '">' + t("bis_raid") + "</button></div>";
-    if (vars.length) h += '<div class="huchips" title="' + t("bis_style") + '">' + vars.map(function (x) { return '<button type="button" class="huchip' + (x === v ? " on" : "") + '" data-bisv="' + esc(x) + '" aria-pressed="' + (x === v) + '">' + esc(x) + "</button>"; }).join("") + "</div>";
+    if (blds.length > 1) h += '<div class="huchips bisbld" title="' + t("bis_build") + '">' + blds.map(function (b) { return '<button type="button" class="huchip' + (b === bld ? " on" : "") + '" data-bisv="' + esc(b.n) + '" aria-pressed="' + (b === bld) + '">' + esc(b.n) + '<span class="bsp">' + esc(b.sp) + "</span></button>"; }).join("") + "</div>";
+    if (bld && bld.t) h += '<a class="wh bistal" href="#cls=' + clSel + "&t=" + bld.t + '">' + t("bis_tal", esc(blds.length > 1 ? bld.n : s.spec)) + "</a>";
+    if (vars.length && !(bld && bld.v)) h += '<div class="huchips" title="' + t("bis_style") + '">' + vars.map(function (x) { return '<button type="button" class="huchip' + (x === v ? " on" : "") + '" data-bisv="' + esc(x) + '" aria-pressed="' + (x === v) + '">' + esc(x) + "</button>"; }).join("") + "</div>";
     h += "</div>";
     h += '<table class="bistbl"><tbody>';
     (T.order || []).forEach(function (slot) {
-      var L = (T.slots[slot] || []).filter(function (e) { return !e.v || e.v === v; });
+      var L = (T.slots[slot] || []).filter(function (e) { return (!e.v || e.v === v) && !(bld && bld.mw && e.mw && e.mw !== bld.mw); });
       if (!L.length) return;
       var top = L[0], rest = L.slice(1), key = clBisTier + "|" + slot, open = !!clBisOpen[key], show = open ? rest : rest.slice(0, 2), hid = rest.length - show.length;
       h += '<tr class="bisrow"><th>' + esc(slot) + '</th><td><div class="bismain"><span class="' + bisRankCls(top) + '">' + bisRankTxt(top) + "</span>" + bisEntryHtml(top) + "</div>" +
