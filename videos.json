@@ -1,19 +1,19 @@
 {
- "t": "2026-12-20T19:34:00.281Z",
+ "t": "2026-12-21T08:46:00.326Z",
  "videos": [
+  {
+   "id": "CV9ZH5RARi8",
+   "title": "DÄR ÄR HAN! Sista natten i Shift at Midnight med UfoSXM",
+   "channel": "ChrisWhippit",
+   "handle": "@chriswhippit",
+   "at": "2026-12-21T05:30:32Z"
+  },
   {
    "id": "iegYKuu3SEg",
    "title": "AUTOSMÄLTER KLAR i Minecraft med Mammaspelar och Pappaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
    "at": "2026-12-20T05:30:31Z"
-  },
-  {
-   "id": "c8jGfa2ko8g",
-   "title": "HON KAN INTE PRATA i Shift at Midnight med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-17T14:30:39Z"
   },
   {
    "id": "olBzwLhcvJI",
@@ -30,11 +30,11 @@
    "at": "2026-10-10T04:30:24Z"
   },
   {
-   "id": "rPUyaMIu6O4",
-   "title": "ETT BLOCK FEL? i Minecraft med Mammaspelar",
+   "id": "FCM5eteY-e8",
+   "title": "MENDING för 1 EMERALD i Minecraft med Mammaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-19T05:30:28Z"
+   "at": "2026-12-21T05:30:16Z"
   }
  ],
  "counts": {
@@ -87,6 +87,12 @@
  },
  "seriesVids": {
   "minecraft": [
+   {
+    "id": "FCM5eteY-e8",
+    "title": "MENDING för 1 EMERALD i Minecraft med Mammaspelar",
+    "at": "2026-12-21T05:30:16Z",
+    "list": ""
+   },
    {
     "id": "iegYKuu3SEg",
     "title": "AUTOSMÄLTER KLAR i Minecraft med Mammaspelar och Pappaspelar",
@@ -151,12 +157,6 @@
     "id": "SeH8DifBk44",
     "title": "DET BRINNER, JNX i Minecraft med Jnx",
     "at": "2026-12-04T05:30:19Z",
-    "list": ""
-   },
-   {
-    "id": "UYg_6PVHmvc",
-    "title": "INGEN DÖRR?! Vi bygger TORN i Minecraft med Mammaspelar och Pappaspelar",
-    "at": "2026-12-03T05:30:14Z",
     "list": ""
    }
   ],
@@ -544,25 +544,25 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 244994000,
-   "avgViews": 4600,
+   "views": 245003000,
+   "avgViews": 4500,
    "avgSample": 10,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50393000,
+   "views": 50394000,
    "avgViews": 15000,
    "avgSample": 3,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97348000,
+   "views": 97351000,
    "avgViews": 12000,
    "avgSample": 2,
    "uploads30": 48
   },
   "whippitextra": {
-   "views": 386000,
+   "views": 388000,
    "avgViews": 1400,
    "avgSample": 13,
    "uploads30": 50
