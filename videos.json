@@ -1,12 +1,12 @@
 {
- "t": "2026-12-22T01:19:35.763Z",
+ "t": "2026-12-22T07:55:23.994Z",
  "videos": [
   {
-   "id": "CV9ZH5RARi8",
-   "title": "DÄR ÄR HAN! Sista natten i Shift at Midnight med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-21T05:30:32Z"
+   "id": "ejlhVxk5axw",
+   "title": "REDSTONE PÅ 5 SEKUNDER i Minecraft med Mammaspelar och Pappaspelar",
+   "channel": "Whippit",
+   "handle": "@whippitextra",
+   "at": "2026-12-22T05:30:11Z"
   },
   {
    "id": "iegYKuu3SEg",
@@ -16,11 +16,11 @@
    "at": "2026-12-20T05:30:31Z"
   },
   {
-   "id": "olBzwLhcvJI",
-   "title": "BLÄCKFISKEN ÄTER OSS i A Game About Digging A Hole Together med UfoSXM",
+   "id": "CV9ZH5RARi8",
+   "title": "DÄR ÄR HAN! Sista natten i Shift at Midnight med UfoSXM",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
-   "at": "2026-12-18T05:30:31Z"
+   "at": "2026-12-21T05:30:32Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -88,6 +88,12 @@
  "seriesVids": {
   "minecraft": [
    {
+    "id": "ejlhVxk5axw",
+    "title": "REDSTONE PÅ 5 SEKUNDER i Minecraft med Mammaspelar och Pappaspelar",
+    "at": "2026-12-22T05:30:11Z",
+    "list": ""
+   },
+   {
     "id": "FCM5eteY-e8",
     "title": "MENDING för 1 EMERALD i Minecraft med Mammaspelar",
     "at": "2026-12-21T05:30:16Z",
@@ -151,12 +157,6 @@
     "id": "SaXCA2Dgbec",
     "title": "Whippit och Mammaspelar gör BARN i Minecraft",
     "at": "2026-12-05T05:30:28Z",
-    "list": ""
-   },
-   {
-    "id": "SeH8DifBk44",
-    "title": "DET BRINNER, JNX i Minecraft med Jnx",
-    "at": "2026-12-04T05:30:19Z",
     "list": ""
    }
   ],
@@ -544,27 +544,27 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 245007000,
+   "views": 245015000,
    "avgViews": 4600,
-   "avgSample": 10,
+   "avgSample": 11,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50394000,
+   "views": 50395000,
    "avgViews": 15000,
    "avgSample": 3,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97352000,
+   "views": 97354000,
    "avgViews": 9300,
    "avgSample": 1,
    "uploads30": 50
   },
   "whippitextra": {
-   "views": 389000,
-   "avgViews": 1400,
-   "avgSample": 13,
+   "views": 391000,
+   "avgViews": 1500,
+   "avgSample": 12,
    "uploads30": 50
   }
  }
