@@ -1,19 +1,19 @@
 {
- "t": "2026-12-22T21:24:51.877Z",
+ "t": "2026-12-23T08:41:58.766Z",
  "videos": [
   {
-   "id": "ejlhVxk5axw",
-   "title": "REDSTONE PÅ 5 SEKUNDER i Minecraft med Mammaspelar och Pappaspelar",
-   "channel": "Whippit",
-   "handle": "@whippitextra",
-   "at": "2026-12-22T05:30:11Z"
+   "id": "SvLUxGS9gIU",
+   "title": "LAVA! Det BRINNER i A Game About Digging A Hole Together med UfoSXM",
+   "channel": "ChrisWhippit",
+   "handle": "@chriswhippit",
+   "at": "2026-12-23T05:30:10Z"
   },
   {
-   "id": "iegYKuu3SEg",
-   "title": "AUTOSMÄLTER KLAR i Minecraft med Mammaspelar och Pappaspelar",
+   "id": "FCM5eteY-e8",
+   "title": "MENDING för 1 EMERALD i Minecraft med Mammaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-20T05:30:31Z"
+   "at": "2026-12-21T05:30:16Z"
   },
   {
    "id": "CV9ZH5RARi8",
@@ -30,11 +30,11 @@
    "at": "2026-10-10T04:30:24Z"
   },
   {
-   "id": "FCM5eteY-e8",
-   "title": "MENDING för 1 EMERALD i Minecraft med Mammaspelar",
+   "id": "ejlhVxk5axw",
+   "title": "REDSTONE PÅ 5 SEKUNDER i Minecraft med Mammaspelar och Pappaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-21T05:30:16Z"
+   "at": "2026-12-22T05:30:11Z"
   }
  ],
  "counts": {
@@ -544,25 +544,25 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 245020000,
+   "views": 245026000,
    "avgViews": 4600,
-   "avgSample": 11,
+   "avgSample": 12,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50395000,
+   "views": 50396000,
    "avgViews": 9000,
    "avgSample": 2,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97355000,
+   "views": 97357000,
    "avgViews": 9500,
    "avgSample": 1,
    "uploads30": 50
   },
   "whippitextra": {
-   "views": 392000,
+   "views": 394000,
    "avgViews": 1500,
    "avgSample": 11,
    "uploads30": 50
