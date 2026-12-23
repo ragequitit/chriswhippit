@@ -1,5 +1,5 @@
 {
- "t": "2026-12-23T16:30:08.537Z",
+ "t": "2026-12-23T21:31:32.854Z",
  "videos": [
   {
    "id": "SvLUxGS9gIU",
@@ -40,8 +40,8 @@
  "counts": {
   "chriswhippit": 4707,
   "whippitsson": 534,
-  "figgwhipp": 2904,
-  "whippitextra": 195
+  "figgwhipp": 2905,
+  "whippitextra": 196
  },
  "subs": {
   "chriswhippit": 299000,
@@ -557,12 +557,12 @@
   },
   "figgwhipp": {
    "views": 97358000,
-   "avgViews": 9700,
+   "avgViews": 9800,
    "avgSample": 1,
    "uploads30": 50
   },
   "whippitextra": {
-   "views": 394000,
+   "views": 395000,
    "avgViews": 1500,
    "avgSample": 11,
    "uploads30": 50
