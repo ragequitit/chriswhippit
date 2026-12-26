@@ -1,19 +1,12 @@
 {
- "t": "2026-12-25T21:33:09.564Z",
+ "t": "2026-12-26T08:32:48.653Z",
  "videos": [
   {
-   "id": "yKrOYGSKSKo",
-   "title": "Vi bygger VATTENHJUL i How They Built the Pyramids med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-25T05:30:31Z"
-  },
-  {
-   "id": "CV9ZH5RARi8",
-   "title": "DÄR ÄR HAN! Sista natten i Shift at Midnight med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-21T05:30:32Z"
+   "id": "p7-EUWCiFuo",
+   "title": "GHAST RAKT FRAMFÖR mig i Minecraft med Mammaspelar",
+   "channel": "Whippit",
+   "handle": "@whippitextra",
+   "at": "2026-12-26T05:30:14Z"
   },
   {
    "id": "SvLUxGS9gIU",
@@ -21,6 +14,13 @@
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
    "at": "2026-12-23T05:30:10Z"
+  },
+  {
+   "id": "yKrOYGSKSKo",
+   "title": "Vi bygger VATTENHJUL i How They Built the Pyramids med UfoSXM",
+   "channel": "ChrisWhippit",
+   "handle": "@chriswhippit",
+   "at": "2026-12-25T05:30:31Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -88,6 +88,12 @@
  "seriesVids": {
   "minecraft": [
    {
+    "id": "p7-EUWCiFuo",
+    "title": "GHAST RAKT FRAMFÖR mig i Minecraft med Mammaspelar",
+    "at": "2026-12-26T05:30:14Z",
+    "list": ""
+   },
+   {
     "id": "ejlhVxk5axw",
     "title": "REDSTONE PÅ 5 SEKUNDER i Minecraft med Mammaspelar och Pappaspelar",
     "at": "2026-12-22T05:30:11Z",
@@ -151,12 +157,6 @@
     "id": "-SHono0eEXU",
     "title": "VEM CRAFTAR FÖRST? i Minecraft med Mammaspelar och Pappaspelar",
     "at": "2026-12-06T05:30:09Z",
-    "list": ""
-   },
-   {
-    "id": "SaXCA2Dgbec",
-    "title": "Whippit och Mammaspelar gör BARN i Minecraft",
-    "at": "2026-12-05T05:30:28Z",
     "list": ""
    }
   ],
@@ -544,27 +544,27 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 245047000,
+   "views": 245054000,
    "avgViews": 4500,
    "avgSample": 14,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50397000,
+   "views": 50398000,
    "avgViews": 9000,
    "avgSample": 2,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97363000,
+   "views": 97364000,
    "avgViews": 10000,
    "avgSample": 1,
    "uploads30": 50
   },
   "whippitextra": {
-   "views": 398000,
+   "views": 399000,
    "avgViews": 1400,
-   "avgSample": 11,
+   "avgSample": 12,
    "uploads30": 50
   }
  }
