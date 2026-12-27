@@ -1,12 +1,12 @@
 {
- "t": "2026-12-27T02:51:15.264Z",
+ "t": "2026-12-27T10:05:47.387Z",
  "videos": [
   {
-   "id": "p7-EUWCiFuo",
-   "title": "GHAST RAKT FRAMFÖR mig i Minecraft med Mammaspelar",
+   "id": "f8p0IOFOqJk",
+   "title": "ÄNTLIGEN en BYBO i Minecraft med Mammaspelar och Pappaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-26T05:30:14Z"
+   "at": "2026-12-27T05:30:19Z"
   },
   {
    "id": "SvLUxGS9gIU",
@@ -30,11 +30,11 @@
    "at": "2026-10-10T04:30:24Z"
   },
   {
-   "id": "ejlhVxk5axw",
-   "title": "REDSTONE PÅ 5 SEKUNDER i Minecraft med Mammaspelar och Pappaspelar",
+   "id": "p7-EUWCiFuo",
+   "title": "GHAST RAKT FRAMFÖR mig i Minecraft med Mammaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-22T05:30:11Z"
+   "at": "2026-12-26T05:30:14Z"
   }
  ],
  "counts": {
@@ -87,6 +87,12 @@
  },
  "seriesVids": {
   "minecraft": [
+   {
+    "id": "f8p0IOFOqJk",
+    "title": "ÄNTLIGEN en BYBO i Minecraft med Mammaspelar och Pappaspelar",
+    "at": "2026-12-27T05:30:19Z",
+    "list": ""
+   },
    {
     "id": "p7-EUWCiFuo",
     "title": "GHAST RAKT FRAMFÖR mig i Minecraft med Mammaspelar",
@@ -151,12 +157,6 @@
     "id": "UkFAznr3go4",
     "title": "VÅR FÖRSTA IRON FARM i Minecraft med Mammaspelar",
     "at": "2026-12-07T05:30:39Z",
-    "list": ""
-   },
-   {
-    "id": "-SHono0eEXU",
-    "title": "VEM CRAFTAR FÖRST? i Minecraft med Mammaspelar och Pappaspelar",
-    "at": "2026-12-06T05:30:09Z",
     "list": ""
    }
   ],
@@ -544,7 +544,7 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 245058000,
+   "views": 245064000,
    "avgViews": 4500,
    "avgSample": 13,
    "uploads30": 50
@@ -557,14 +557,14 @@
   },
   "figgwhipp": {
    "views": 97367000,
-   "avgViews": 6900,
+   "avgViews": 7000,
    "avgSample": 2,
    "uploads30": 50
   },
   "whippitextra": {
-   "views": 399000,
+   "views": 400000,
    "avgViews": 1400,
-   "avgSample": 12,
+   "avgSample": 13,
    "uploads30": 50
   }
  }
