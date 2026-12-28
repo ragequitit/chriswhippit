@@ -1,26 +1,26 @@
 {
- "t": "2026-12-27T21:24:47.064Z",
+ "t": "2026-12-28T09:41:23.224Z",
  "videos": [
   {
-   "id": "f8p0IOFOqJk",
-   "title": "ÄNTLIGEN en BYBO i Minecraft med Mammaspelar och Pappaspelar",
+   "id": "tpv_Tnu83r4",
+   "title": "NY RÖD Ö och en VATTENHISS i Minecraft med Mammaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-27T05:30:19Z"
+   "at": "2026-12-28T05:30:06Z"
   },
   {
-   "id": "SvLUxGS9gIU",
-   "title": "LAVA! Det BRINNER i A Game About Digging A Hole Together med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2026-12-23T05:30:10Z"
+   "id": "p7-EUWCiFuo",
+   "title": "GHAST RAKT FRAMFÖR mig i Minecraft med Mammaspelar",
+   "channel": "Whippit",
+   "handle": "@whippitextra",
+   "at": "2026-12-26T05:30:14Z"
   },
   {
-   "id": "yKrOYGSKSKo",
-   "title": "Vi bygger VATTENHJUL i How They Built the Pyramids med UfoSXM",
+   "id": "V7_jJ-AdYk8",
+   "title": "Vi SPRÄNGER ASTEROIDEN i No Asteroids med UfoSXM",
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
-   "at": "2026-12-25T05:30:31Z"
+   "at": "2026-12-28T05:30:00Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -30,11 +30,11 @@
    "at": "2026-10-10T04:30:24Z"
   },
   {
-   "id": "p7-EUWCiFuo",
-   "title": "GHAST RAKT FRAMFÖR mig i Minecraft med Mammaspelar",
+   "id": "f8p0IOFOqJk",
+   "title": "ÄNTLIGEN en BYBO i Minecraft med Mammaspelar och Pappaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-26T05:30:14Z"
+   "at": "2026-12-27T05:30:19Z"
   }
  ],
  "counts": {
@@ -87,6 +87,12 @@
  },
  "seriesVids": {
   "minecraft": [
+   {
+    "id": "tpv_Tnu83r4",
+    "title": "NY RÖD Ö och en VATTENHISS i Minecraft med Mammaspelar",
+    "at": "2026-12-28T05:30:06Z",
+    "list": ""
+   },
    {
     "id": "f8p0IOFOqJk",
     "title": "ÄNTLIGEN en BYBO i Minecraft med Mammaspelar och Pappaspelar",
@@ -151,12 +157,6 @@
     "id": "H2ck_4lPjYo",
     "title": "REGNBÅGSBANAN med lucky blocks i Minecraft med Jnx",
     "at": "2026-12-10T05:30:27Z",
-    "list": ""
-   },
-   {
-    "id": "UkFAznr3go4",
-    "title": "VÅR FÖRSTA IRON FARM i Minecraft med Mammaspelar",
-    "at": "2026-12-07T05:30:39Z",
     "list": ""
    }
   ],
@@ -544,9 +544,9 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 245068000,
+   "views": 245076000,
    "avgViews": 4500,
-   "avgSample": 13,
+   "avgSample": 14,
    "uploads30": 50
   },
   "whippitsson": {
@@ -556,14 +556,14 @@
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97369000,
-   "avgViews": 7000,
+   "views": 97371000,
+   "avgViews": 7100,
    "avgSample": 2,
    "uploads30": 50
   },
   "whippitextra": {
-   "views": 400000,
-   "avgViews": 1400,
+   "views": 401000,
+   "avgViews": 1300,
    "avgSample": 13,
    "uploads30": 50
   }
