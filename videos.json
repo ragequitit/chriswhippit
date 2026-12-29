@@ -1,5 +1,5 @@
 {
- "t": "2026-12-28T20:45:43.464Z",
+ "t": "2026-12-29T03:37:43.576Z",
  "videos": [
   {
    "id": "tpv_Tnu83r4",
@@ -544,20 +544,20 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 245079000,
+   "views": 245086000,
    "avgViews": 4500,
    "avgSample": 14,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50399000,
+   "views": 50400000,
    "avgViews": 9100,
    "avgSample": 2,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97372000,
-   "avgViews": 3800,
+   "views": 97374000,
+   "avgViews": 3900,
    "avgSample": 1,
    "uploads30": 50
   },
