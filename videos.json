@@ -1,5 +1,5 @@
 {
- "t": "2026-12-29T12:21:20.697Z",
+ "t": "2026-12-29T20:25:46.162Z",
  "videos": [
   {
    "id": "tpv_Tnu83r4",
@@ -38,10 +38,10 @@
   }
  ],
  "counts": {
-  "chriswhippit": 4710,
+  "chriswhippit": 4713,
   "whippitsson": 534,
-  "figgwhipp": 2921,
-  "whippitextra": 199
+  "figgwhipp": 2923,
+  "whippitextra": 201
  },
  "subs": {
   "chriswhippit": 299000,
@@ -168,12 +168,6 @@
     "list": ""
    },
    {
-    "id": "rbNuJgzDPfA",
-    "title": "GTA 6 #10: VI HÄMTAR LUCIA i fängelset i Grand Theft Auto VI",
-    "at": "2026-12-05T05:30:31Z",
-    "list": ""
-   },
-   {
     "id": "EPaaedOzFYs",
     "title": "GTA 5 *JUL-UPDATE* SÅ FÅR NI 125'000 SNABBT & GRATIS",
     "at": "2023-12-29T08:00:07Z",
@@ -231,6 +225,12 @@
     "id": "7j1GkHNt4l4",
     "title": "TVÅ 40-ÅRINGAR GNÄLLAR I GTA V *Race med figgehn & Sowi*",
     "at": "2023-08-04T07:00:06Z",
+    "list": "PLpinm9x4zUokXmRLV02nlqJUlFDnRn9vB"
+   },
+   {
+    "id": "PWjmf5XIq9g",
+    "title": "JAG GLITCHAR & BUGGAR GENOM VÄGEN I GTA V",
+    "at": "2023-07-26T07:00:12Z",
     "list": "PLpinm9x4zUokXmRLV02nlqJUlFDnRn9vB"
    }
   ],
@@ -544,9 +544,9 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 245086000,
-   "avgViews": 4500,
-   "avgSample": 14,
+   "views": 245090000,
+   "avgViews": 4600,
+   "avgSample": 13,
    "uploads30": 50
   },
   "whippitsson": {
@@ -556,8 +556,8 @@
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97374000,
-   "avgViews": 3900,
+   "views": 97376000,
+   "avgViews": 4000,
    "avgSample": 1,
    "uploads30": 50
   },
