@@ -1,19 +1,12 @@
 {
- "t": "2027-01-01T22:12:00.161Z",
+ "t": "2027-01-02T10:11:40.192Z",
  "videos": [
   {
-   "id": "7XLwodCE7RM",
-   "title": "SOLAR FLARE slår till i No Asteroids med UfoSXM",
-   "channel": "ChrisWhippit",
-   "handle": "@chriswhippit",
-   "at": "2027-01-01T05:30:30Z"
-  },
-  {
-   "id": "tpv_Tnu83r4",
-   "title": "NY RÖD Ö och en VATTENHISS i Minecraft med Mammaspelar",
+   "id": "BNlybjsLjgM",
+   "title": "REDSTONE-KAOS i Minecraft Skyblock #25 med Mammaspelar",
    "channel": "Whippit",
    "handle": "@whippitextra",
-   "at": "2026-12-28T05:30:06Z"
+   "at": "2027-01-02T05:30:39Z"
   },
   {
    "id": "l92gUQq4_M4",
@@ -21,6 +14,13 @@
    "channel": "ChrisWhippit",
    "handle": "@chriswhippit",
    "at": "2026-12-30T05:30:26Z"
+  },
+  {
+   "id": "7XLwodCE7RM",
+   "title": "SOLAR FLARE slår till i No Asteroids med UfoSXM",
+   "channel": "ChrisWhippit",
+   "handle": "@chriswhippit",
+   "at": "2027-01-01T05:30:30Z"
   },
   {
    "id": "9XSzCQFFMyc",
@@ -88,6 +88,12 @@
  "seriesVids": {
   "minecraft": [
    {
+    "id": "BNlybjsLjgM",
+    "title": "REDSTONE-KAOS i Minecraft Skyblock #25 med Mammaspelar",
+    "at": "2027-01-02T05:30:39Z",
+    "list": ""
+   },
+   {
     "id": "rEcEjFbzxSs",
     "title": "LIBRARIAN TILL EXPERT i Minecraft med Mammaspelar och Pappaspelar",
     "at": "2026-12-30T05:30:38Z",
@@ -151,12 +157,6 @@
     "id": "60SM6ApMwCw",
     "title": "Portalen HAMNADE I FARMEN i Minecraft med Mammaspelar",
     "at": "2026-12-12T05:30:27Z",
-    "list": ""
-   },
-   {
-    "id": "AhuVY3qz3yU",
-    "title": "Först att BREEDA TVÅ FÅR i Minecraft med Mammaspelar och Pappaspelar",
-    "at": "2026-12-11T05:30:13Z",
     "list": ""
    }
   ],
@@ -544,25 +544,25 @@
  },
  "media": {
   "chriswhippit": {
-   "views": 245119000,
+   "views": 245127000,
    "avgViews": 4400,
    "avgSample": 14,
    "uploads30": 50
   },
   "whippitsson": {
-   "views": 50402000,
+   "views": 50403000,
    "avgViews": 9100,
    "avgSample": 2,
    "uploads30": 0
   },
   "figgwhipp": {
-   "views": 97384000,
+   "views": 97386000,
    "avgViews": 4200,
    "avgSample": 1,
    "uploads30": 50
   },
   "whippitextra": {
-   "views": 410000,
+   "views": 412000,
    "avgViews": 1400,
    "avgSample": 12,
    "uploads30": 50
